@@ -142,6 +142,7 @@ export function Inspector({ id }: { id: string }) {
   const reachedModel = idx(ir.stage) >= 2
   return (
     <div className="insp">
+      <div className="sheet-h"><span>Item inspection</span><span>{id}</span></div>
       <header className="dr-h">
         <div>
           <span className="eyebrow">{src.name} · {it.kind} · {it.id}</span>

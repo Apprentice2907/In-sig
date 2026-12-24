@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Concept 2 · Map control room</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#0a1017; --panel:#101924; --rule:#1e2c3b; --text:#cfd9e3; --dim:#6f8296; --hot:#ff6a3d; --warm:#f2b23e; --cold:#4aa3d8; --ok:#3ddc97; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--text); font:13px/1.4 "Segoe UI", system-ui, sans-serif; }
+  .mono { font-family:Consolas, "Cascadia Mono", monospace; }
+  .app { height:100vh; min-height:760px; display:grid; grid-template-rows:48px 1fr 74px; }
+  header { display:flex; align-items:center; gap:22px; padding:0 18px; border-bottom:1px solid var(--rule); }
+  header b { letter-spacing:.22em; font-size:14px; }
+  header nav { display:flex; gap:4px; }
+  header nav a { color:var(--dim); text-decoration:none; padding:6px 14px; border-radius:3px; font-size:12.5px; }
+  header nav a.on { color:#fff; background:#182536; }
+  .live { margin-left:auto; color:var(--ok); font:12px Consolas, monospace; }
+  .live i { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--ok); margin-right:7px; animation:blink 1.2s infinite; }
+  @keyframes blink { 50% { opacity:.25; } }
+  .main { display:grid; grid-template-columns:250px 1fr 350px; min-height:0; }
+  aside { background:var(--panel); padding:14px; overflow:auto; }
+  aside.l { border-right:1px solid var(--rule); } aside.r { border-left:1px solid var(--rule); padding:0; }
+  h4 { margin:0 0 8px; font:500 10.5px Consolas, monospace; letter-spacing:.14em; color:var(--dim); text-transform:uppercase; }
+  .chip { display:inline-block; padding:3px 9px; border:1px solid var(--rule); border-radius:12px; margin:0 4px 6px 0; font-size:12px; color:var(--dim); }
+  .chip.on { border-color:#2f6f95; color:#d6ecfa; background:#13283a; }
+  .kpi { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:18px; }
+  .kpi div { background:#0c141d; border:1px solid var(--rule); padding:8px 10px; }
+  .kpi b { display:block; font-size:24px; font-weight:600; }
+  .kpi span { font:10px Consolas, monospace; color:var(--dim); letter-spacing:.1em; }
+  .map { position:relative; overflow:hidden; background:radial-gradient(ellipse at 45% 45%, #122031 0%, #0a1017 70%); }
+  .map svg { width:100%; height:100%; }
+  .land { fill:#111d2b; stroke:#2b4258; stroke-width:1.2; }
+  .ring { fill:none; stroke-width:1.5; transform-box:fill-box; transform-origin:center; animation:ping 2.4s ease-out infinite; }
+  @keyframes ping { from { transform:scale(.4); opacity:.9; } to { transform:scale(2.6); opacity:0; } }
+  .city { font:11px "Segoe UI", sans-serif; fill:#aebccb; }
+  .cnt { font:600 11px Consolas, monospace; fill:#0a1017; }
+  .corr { stroke:#2f6f95; stroke-width:1; stroke-dasharray:3 5; fill:none; opacity:.7; }
+  .legend { position:absolute; left:16px; bottom:14px; font:11px Consolas, monospace; color:var(--dim); display:flex; gap:16px; }
+  .legend i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; }
+  .callout { position:absolute; right:22px; top:20px; width:272px; background:rgba(16,25,36,.94); border:1px solid #3a2a22; border-left:3px solid var(--hot); padding:12px 14px; }
+  .callout .s { float:right; font:600 30px/1 "Segoe UI", sans-serif; color:var(--hot); }
+  .callout p { margin:8px 0 0; color:#aebccb; font-size:12.5px; }
+  .feed .row { display:grid; grid-template-columns:44px 1fr; gap:10px; padding:10px 14px; border-bottom:1px solid var(--rule); }
+  .feed .row:first-child { background:#16202c; }
+  .sc { font:600 19px/1 "Segoe UI", sans-serif; text-align:center; padding-top:2px; }
+  .sc small { display:block; font:9px Consolas, monospace; letter-spacing:.12em; margin-top:4px; }
+  .hot { color:var(--hot); } .warm { color:var(--warm); } .cold { color:var(--cold); }
+  .feed b { font-weight:600; } .feed span { display:block; color:var(--dim); font-size:12px; }
+  .rh { padding:12px 14px; border-bottom:1px solid var(--rule); display:flex; justify-content:space-between; }
+  .bottom { border-top:1px solid var(--rule); display:grid; grid-template-columns:repeat(6, 1fr); }
+  .bottom div { padding:11px 16px; border-right:1px solid var(--rule); position:relative; }
+  .bottom b { font-size:24px; font-weight:600; display:block; line-height:1.1; }
+  .bottom span { font:10px Consolas, monospace; color:var(--dim); letter-spacing:.12em; }
+  .bottom div::after { content:""; position:absolute; left:16px; right:16px; bottom:8px; height:2px; background:linear-gradient(90deg, var(--cold) var(--p), #1e2c3b var(--p)); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <b>UPSTREAM</b><span class="mono" style="color:var(--dim);font-size:11px">Rex Edge · signal operations</span>
+    <nav><a class="on" href="#">Delivery</a><a href="#">Sales desk</a><a href="#">CRM</a></nav>
+    <span class="live"><i></i>SCAN #7 · 11 sources · 12.4 s</span>
+  </header>
+  <div class="main">
+    <aside class="l">
+      <div class="kpi"><div><b class="hot">5</b><span>HOT</span></div><div><b class="warm">20</b><span>WARM</span></div><div><b class="cold">5</b><span>COLD</span></div><div><b>133</b><span>CREDITS</span></div></div>
+      <h4>Verticals</h4>
+      <span class="chip on">Data centers</span><span class="chip on">CDU makers</span><span class="chip on">EPC</span><span class="chip on">Oil &amp; gas</span><span class="chip">Defense</span>
+      <h4 style="margin-top:16px">Signal types</h4>
+      <span class="chip on">Land</span><span class="chip on">Expansion</span><span class="chip on">Hiring</span><span class="chip on">Partner</span><span class="chip on">Tender</span>
+      <h4 style="margin-top:16px">Priority corridors</h4>
+      <span class="chip on">Navi Mumbai</span><span class="chip on">Chennai</span><span class="chip on">Hyderabad</span><span class="chip on">Noida</span><span class="chip on">Pune</span><span class="chip">Bengaluru</span>
+      <h4 style="margin-top:16px">Thresholds</h4>
+      <div class="mono" style="font-size:12px;color:var(--dim);line-height:1.9">hot ≥ <b style="color:var(--hot)">70</b> &nbsp; warm ≥ <b style="color:var(--warm)">45</b><br>freshness 30 d · floor 45</div>
+    </aside>
+
+    <div class="map">
+      <svg viewBox="0 0 640 600" preserveAspectRatio="xMidYMid meet">
+        <!-- simplified outline; x=(lon-67)*20, y=(37-lat)*20 -->
+        <path class="land" d="M30 266 L40 294 L66 324 L112 318 L116 360 L126 420 L156 482 L186 550 L210 578 L224 562 L246 534 L266 478 L262 430 L306 406 L360 350 L398 324 L410 306 L438 308 L424 212 L456 216 L500 220 L570 194 L600 176 L570 160 L500 186 L456 200 L432 182 L422 208 L360 206 L320 192 L262 164 L280 136 L240 116 L232 90 L250 50 L210 30 L150 40 L136 80 L166 96 L150 124 L128 142 L80 184 L52 206 L66 228 L78 252 Z"/>
+        <path class="corr" d="M120 360 Q200 330 230 392"/><path class="corr" d="M230 392 Q270 440 266 478"/><path class="corr" d="M120 360 Q140 250 208 170"/>
+        <!-- Hyderabad -->
+        <g transform="translate(230 392)"><circle class="ring" r="16" stroke="#ff6a3d"/><circle class="ring" r="16" stroke="#ff6a3d" style="animation-delay:1.2s"/><circle r="13" fill="#ff6a3d"/><text class="cnt" y="4" text-anchor="middle">80</text><text class="city" x="20" y="4">Hyderabad · 4</text></g>
+        <!-- Navi Mumbai -->
+        <g transform="translate(120 360)"><circle class="ring" r="15" stroke="#ff6a3d" style="animation-delay:.5s"/><circle r="12" fill="#ff6a3d"/><text class="cnt" y="4" text-anchor="middle">79</text><text class="city" x="-18" y="4" text-anchor="end">Navi Mumbai · 5</text></g>
+        <!-- Pune -->
+        <g transform="translate(138 384)"><circle r="9" fill="#ff6a3d"/><text class="cnt" y="4" text-anchor="middle" font-size="9">71</text><text class="city" x="-14" y="20" text-anchor="end">Pune · 3</text></g>
+        <!-- Chennai -->
+        <g transform="translate(266 478)"><circle class="ring" r="15" stroke="#ff6a3d" style="animation-delay:.9s"/><circle r="12" fill="#ff6a3d"/><text class="cnt" y="4" text-anchor="middle">71</text><text class="city" x="18" y="4">Chennai · 5</text></g>
+        <!-- Noida -->
+        <g transform="translate(208 170)"><circle r="10" fill="#f2b23e"/><text class="cnt" y="4" text-anchor="middle">62</text><text class="city" x="16" y="4">Greater Noida · 3</text></g>
+        <!-- Bengaluru -->
+        <g transform="translate(212 480)"><circle r="8" fill="#f2b23e"/><text class="city" x="-12" y="4" text-anchor="end">Bengaluru · 2</text></g>
+        <!-- Vizag -->
+        <g transform="translate(326 386)"><circle r="8" fill="#f2b23e"/><text class="city" x="13" y="4">Visakhapatnam · 2</text></g>
+        <!-- Ahmedabad -->
+        <g transform="translate(112 280)"><circle r="7" fill="#4aa3d8"/><text class="city" x="-11" y="4" text-anchor="end">Ahmedabad · 2</text></g>
+        <!-- Paradip -->
+        <g transform="translate(392 336)"><circle r="7" fill="#f2b23e"/><text class="city" x="12" y="4">Paradip · 1</text></g>
+      </svg>
+      <div class="callout">
+        <span class="s">80</span><b>Indus Edge Compute</b><br><span class="mono" style="font-size:11px;color:var(--dim)">HYDERABAD · FACILITY &amp; EXPANSION</span>
+        <p>120 MW AI campus, all direct-to-chip. CDU suppliers are being evaluated this quarter.</p>
+        <p class="mono" style="font-size:11px;color:var(--ok)">✓ brief emailed · 5 contacts · 2 sources</p>
+      </div>
+      <div class="legend"><span><i style="background:var(--hot)"></i>hot</span><span><i style="background:var(--warm)"></i>warm</span><span><i style="background:var(--cold)"></i>cold</span><span>— — priority corridor</span><span>synthetic data</span></div>
+    </div>
+
+    <aside class="r feed">
+      <div class="rh"><h4 style="margin:0">Incoming signals</h4><span class="mono" style="font-size:11px;color:var(--dim)">25 delivered</span></div>
+      <div class="row"><div class="sc hot">80<small>HOT</small></div><div><b>Indus Edge Compute</b><span>120 MW AI campus at Chandanvelly · 14 h ago</span></div></div>
+      <div class="row"><div class="sc hot">79<small>HOT</small></div><div><b>Vayuna Data Parks</b><span>38 acres allotted at Mahape · 3 sources</span></div></div>
+      <div class="row"><div class="sc hot">71<small>HOT</small></div><div><b>Thermacore Fluid Systems</b><span>Qualifying two more stainless tube vendors</span></div></div>
+      <div class="row"><div class="sc hot">71<small>HOT</small></div><div><b>Kaveri Colo Infrastructure</b><span>₹2,100 cr approved for Siruseri halls</span></div></div>
+      <div class="row"><div class="sc hot">70<small>HOT</small></div><div><b>Arcot Cloud Estates</b><span>36 MW retrofit, no mechanical contractor named</span></div></div>
+      <div class="row"><div class="sc warm">69<small>WARM</small></div><div><b>Zephyr Liquid Cooling</b><span>40 MW CDU order to fill</span></div></div>
+      <div class="row"><div class="sc warm">69<small>WARM</small></div><div><b>Trishul Infra EPC</b><span>72 MW award, scope names technology cooling</span></div></div>
+      <div class="row"><div class="sc warm">64<small>WARM</small></div><div><b>Deccan Turnkey Projects</b><span>Bids due next month, 120 MW</span></div></div>
+      <div class="row"><div class="sc cold">43<small>COLD</small></div><div><b>Coolant Dynamics Asia</b><span>Stored, not sent</span></div></div>
+    </aside>
+  </div>
+  <div class="bottom">
+    <div style="--p:100%"><span>FETCHED</span><b>64</b></div><div style="--p:75%"><span>PASSED RULES</span><b>48</b></div><div style="--p:53%"><span>PASSED MODEL</span><b>34</b></div>
+    <div style="--p:47%"><span>UNIQUE EVENTS</span><b>30</b></div><div style="--p:47%"><span>ENRICHED</span><b>30</b></div><div style="--p:39%"><span>TO SALES DESK</span><b style="color:var(--hot)">25</b></div>
+  </div>
+</div>
+</body>
+</html>

@@ -246,6 +246,7 @@ function CompanyPanel({ id, recs, onClose }: { id: string; recs: Rec[]; onClose:
   const timeline = [...acts.map((a) => ({ t: a.t, who: a.actor, text: a.text, kind: a.type })), ...r.map((x) => ({ t: x.t, who: 'Engine', text: `Signal detected · ${tLabel(x.trigger)} · score ${x.score} (${x.band})`, kind: 'signal' }))].sort((a, b) => b.t - a.t)
   return (
     <>
+      <div className="sheet-h"><span>Account record</span><span>CRM</span></div>
       <header className="dr-h">
         <div><span className="eyebrow">Company record · {vLabel(co.v)}</span><h2>{co.name}</h2><p className="dr-sub">{co.sub ?? vLabel(co.v)} · {co.city}, {co.state}</p></div>
         <div className={`bigscore b-${band}`}><b>{heat}</b><BandTag band={band} solid /></div>

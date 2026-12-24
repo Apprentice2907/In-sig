@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Concept 3 · Terminal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#000; --amb:#ffb000; --grn:#35d07f; --red:#ff5a4f; --cy:#5fd7ff; --dim:#7a6a3a; --rule:#3a2f10; --wh:#f2ead8; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--amb); font:13px/1.35 Consolas, "Cascadia Mono", "Lucida Console", monospace; }
+  .t { height:100vh; min-height:760px; display:grid; grid-template-rows:auto auto 1fr auto; }
+  .bar { display:flex; gap:0; border-bottom:1px solid var(--rule); }
+  .bar span { padding:4px 12px; border-right:1px solid var(--rule); white-space:nowrap; }
+  .bar .inv { background:var(--amb); color:#000; font-weight:700; }
+  .cmd { padding:6px 12px; border-bottom:1px solid var(--rule); color:var(--wh); display:flex; gap:10px; }
+  .cmd b { color:#000; background:var(--grn); padding:0 6px; }
+  .cur { display:inline-block; width:8px; height:15px; background:var(--wh); vertical-align:-2px; animation:b 1s steps(2) infinite; }
+  @keyframes b { 50% { opacity:0; } }
+  .grid { display:grid; grid-template-columns:1.45fr 1fr; grid-template-rows:1fr 210px; min-height:0; }
+  .pane { border-right:1px solid var(--rule); border-bottom:1px solid var(--rule); overflow:hidden; display:flex; flex-direction:column; min-height:0; }
+  .pane h5 { margin:0; padding:3px 10px; background:#1a1400; color:var(--wh); font:inherit; display:flex; justify-content:space-between; border-bottom:1px solid var(--rule); }
+  .pane h5 i { color:var(--dim); font-style:normal; }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; color:var(--dim); font-weight:400; padding:3px 10px; border-bottom:1px solid var(--rule); }
+  td { padding:3px 10px; white-space:nowrap; }
+  tr.sel td { background:#2a1f00; color:var(--wh); }
+  .r { text-align:right; } .g { color:var(--grn); } .rd { color:var(--red); } .c { color:var(--cy); } .w { color:var(--wh); } .d { color:var(--dim); }
+  .kv { display:grid; grid-template-columns:118px 1fr; padding:8px 10px; row-gap:3px; }
+  .kv span:nth-child(odd) { color:var(--dim); }
+  .bd { padding:0 10px 8px; }
+  .bd div { display:grid; grid-template-columns:150px 1fr 40px; align-items:center; gap:8px; }
+  .bd u { display:block; height:8px; background:var(--amb); text-decoration:none; }
+  .log { padding:6px 10px; overflow:hidden; }
+  .keys { display:flex; border-top:1px solid var(--rule); }
+  .keys span { flex:1; padding:4px 8px; border-right:1px solid var(--rule); color:var(--wh); white-space:nowrap; }
+  .keys b { color:#000; background:var(--amb); padding:0 4px; margin-right:6px; }
+  .big { font-size:40px; line-height:1; color:var(--red); font-weight:700; }
+</style>
+</head>
+<body>
+<div class="t">
+  <div class="bar">
+    <span class="inv">UPSTREAM</span><span class="w">REX EDGE</span><span>1&lt;DLV&gt; DELIVERY</span><span class="inv">2&lt;SIG&gt; SALES DESK</span><span>3&lt;CRM&gt; CRM</span>
+    <span class="g">● SCAN #7 DONE 17.9s</span><span>IN 64</span><span>RULE 48</span><span>MODEL 34</span><span>UNIQ 30</span><span class="w">DESK 25</span><span class="rd">HOT 5</span><span style="margin-left:auto;border-right:0" class="d">24 DEC 2026 21:06 IST · SYNTHETIC DATA</span>
+  </div>
+  <div class="cmd"><b>SIG</b><span>BAND:HOT,WARM  VERT:ALL  SORT:SCORE↓  &lt;GO&gt; <span class="cur"></span></span><span style="margin-left:auto" class="d">25 rows · press ↵ to open · C claim · B brief · P push to CRM · X dismiss</span></div>
+
+  <div class="grid">
+    <div class="pane">
+      <h5><span>SIGNALS — SCAN #7</span><i>score · Δ vs last scan</i></h5>
+      <table>
+        <tr><th class="r">SCR</th><th>Δ</th><th>BAND</th><th>ACCOUNT</th><th>VERT</th><th>CITY</th><th>TRIGGER</th><th class="r">SCALE</th><th class="r">AGE</th><th class="r">CT</th><th>ST</th></tr>
+        <tr class="sel"><td class="r rd">80</td><td class="g">▲ 3</td><td class="rd">HOT</td><td>INDUS EDGE COMPUTE</td><td>DC</td><td>HYDERABAD</td><td>EXPANSION</td><td class="r">120MW</td><td class="r">14h</td><td class="r">3/5</td><td class="g">BRIEFED</td></tr>
+        <tr><td class="r rd">79</td><td class="g">▲ 8</td><td class="rd">HOT</td><td class="w">VAYUNA DATA PARKS</td><td>DC</td><td>NAVI MUMBAI</td><td>LAND</td><td class="r">150MW</td><td class="r">29h</td><td class="r">3/5</td><td class="g">BRIEFED</td></tr>
+        <tr><td class="r rd">71</td><td class="g">▲ 3</td><td class="rd">HOT</td><td class="w">THERMACORE FLUID SYSTEMS</td><td>CDU</td><td>PUNE</td><td>PARTNER</td><td class="r">₹180cr</td><td class="r">2d</td><td class="r">3/4</td><td class="g">BRIEFED</td></tr>
+        <tr><td class="r rd">71</td><td class="d">— </td><td class="rd">HOT</td><td class="w">KAVERI COLO INFRASTRUCTURE</td><td>DC</td><td>CHENNAI</td><td>EXPANSION</td><td class="r">₹2100cr</td><td class="r">6d</td><td class="r">4/5</td><td class="g">BRIEFED</td></tr>
+        <tr><td class="r rd">70</td><td class="d">— </td><td class="rd">HOT</td><td class="w">ARCOT CLOUD ESTATES</td><td>DC</td><td>CHENNAI</td><td>EXPANSION</td><td class="r">36MW</td><td class="r">3d</td><td class="r">4/5</td><td class="g">BRIEFED</td></tr>
+        <tr><td class="r">69</td><td class="d">— </td><td>WARM</td><td class="w">ZEPHYR LIQUID COOLING</td><td>CDU</td><td>CHENNAI</td><td>PARTNER</td><td class="r">40MW</td><td class="r">8d</td><td class="r">2/4</td><td class="d">NEW</td></tr>
+        <tr><td class="r">69</td><td class="d">— </td><td>WARM</td><td class="w">TRISHUL INFRA EPC</td><td>EPC</td><td>NAVI MUMBAI</td><td>EXPANSION</td><td class="r">72MW</td><td class="r">4d</td><td class="r">3/5</td><td class="d">NEW</td></tr>
+        <tr><td class="r">64</td><td class="d">— </td><td>WARM</td><td class="w">DECCAN TURNKEY PROJECTS</td><td>EPC</td><td>HYDERABAD</td><td>EXPANSION</td><td class="r">120MW</td><td class="r">6d</td><td class="r">4/4</td><td class="d">NEW</td></tr>
+        <tr><td class="r">63</td><td class="d">— </td><td>WARM</td><td class="w">INDUS EDGE COMPUTE</td><td>DC</td><td>HYDERABAD</td><td>HIRING</td><td class="r">—</td><td class="r">2d</td><td class="r">3/5</td><td class="d">NEW</td></tr>
+        <tr><td class="r">62</td><td class="d">— </td><td>WARM</td><td class="w">NORTHGRID HYPERSCALE INDIA</td><td>DC</td><td>GR. NOIDA</td><td>EXPANSION</td><td class="r">48MW</td><td class="r">15d</td><td class="r">3/5</td><td class="d">NEW</td></tr>
+        <tr><td class="r">61</td><td class="d">— </td><td>WARM</td><td class="w">TRISHUL INFRA EPC</td><td>EPC</td><td>MUMBAI</td><td>HIRING</td><td class="r">—</td><td class="r">3d</td><td class="r">3/5</td><td class="d">NEW</td></tr>
+        <tr><td class="r">59</td><td class="d">— </td><td>WARM</td><td class="w">VAYUNA DATA PARKS</td><td>DC</td><td>NAVI MUMBAI</td><td>HIRING</td><td class="r">150MW</td><td class="r">7d</td><td class="r">3/5</td><td class="d">NEW</td></tr>
+        <tr><td class="r">58</td><td class="d">— </td><td>WARM</td><td class="w">VARUNA MEP ENGINEERS</td><td>EPC</td><td>GR. NOIDA</td><td>EXPANSION</td><td class="r">24MW</td><td class="r">10d</td><td class="r">4/4</td><td class="d">NEW</td></tr>
+        <tr><td class="r">57</td><td class="d">— </td><td>WARM</td><td class="w">KAVERI COLO INFRASTRUCTURE</td><td>DC</td><td>CHENNAI</td><td>LAND</td><td class="r">—</td><td class="r">5d</td><td class="r">4/5</td><td class="d">NEW</td></tr>
+        <tr><td class="r c">43</td><td class="d">— </td><td class="c">COLD</td><td class="d">COOLANT DYNAMICS ASIA</td><td class="d">CDU</td><td class="d">AHMEDABAD</td><td class="d">PARTNER</td><td class="r d">—</td><td class="r d">11d</td><td class="r d">4/4</td><td class="d">STORED</td></tr>
+      </table>
+    </div>
+
+    <div class="pane" style="grid-row:span 2">
+      <h5><span>INDUS EDGE COMPUTE · INDUSEDGE-CHANDANVELLY</span><i>DES</i></h5>
+      <div style="padding:10px;display:flex;gap:14px;align-items:flex-end;border-bottom:1px solid var(--rule)">
+        <span class="big">80</span><div class="w">HOT · FACILITY &amp; EXPANSION<br><span class="d">AI cloud operator · Hyderabad, Telangana · 201–500 emp</span></div>
+      </div>
+      <div class="kv">
+        <span>WHAT</span><span class="w">120 MW AI campus at Chandanvelly, all direct-to-chip</span>
+        <span>WHY NOW</span><span class="w">CDU suppliers evaluated this quarter; ground-breaking March</span>
+        <span>LEAD PRODUCT</span><span class="g">SS 316L seamless tube, CDU secondary loop</span>
+        <span>STATED VALUE</span><span>₹5,200 cr</span>
+        <span>SOURCES</span><span>2 merged · DC Ledger India, Google News</span>
+      </div>
+      <h5><span>SCORE BUILD</span><i>every point is a rule</i></h5>
+      <div class="bd" style="padding-top:8px">
+        <div><span>TRIGGER expansion</span><u style="width:100%"></u><span class="r">+30</span></div>
+        <div><span>PRODUCT FIT ×3</span><u style="width:40%"></u><span class="r">+12</span></div>
+        <div><span>SCALE 120 MW</span><u style="width:33%"></u><span class="r">+10</span></div>
+        <div><span>VERTICAL DC</span><u style="width:27%"></u><span class="r">+8</span></div>
+        <div><span>CORRIDOR Hyderabad</span><u style="width:27%"></u><span class="r">+8</span></div>
+        <div><span>FRESH 14h</span><u style="width:27%"></u><span class="r">+8</span></div>
+        <div><span>CORROBORATED 2 src</span><u style="width:10%"></u><span class="r">+3</span></div>
+      </div>
+      <h5><span>BUYER'S GROUP</span><i>3/5 verified</i></h5>
+      <table>
+        <tr><td class="w">SUNITA RAO</td><td>HEAD DC DELIVERY</td><td class="g">VERIFIED 96</td></tr>
+        <tr><td class="w">SNEHA SAXENA</td><td>HEAD MEP</td><td>CATCH-ALL 67</td></tr>
+        <tr><td class="w">YOGESH MUKHERJEE</td><td>DIR MECH &amp; COOLING</td><td class="g">VERIFIED 93</td></tr>
+        <tr><td class="w">APARNA KRISHNAN</td><td>DIR PROCUREMENT</td><td>CATCH-ALL 65</td></tr>
+        <tr><td class="w">POOJA MUKHERJEE</td><td>SR PM CAMPUS BUILD</td><td class="g">VERIFIED 95</td></tr>
+      </table>
+    </div>
+
+    <div class="pane">
+      <h5><span>ENGINE LOG</span><i>read only</i></h5>
+      <div class="log">
+        <div><span class="d">21:06:28</span> <span class="g">DELIVER</span> <span class="w">Indus Edge Compute → sales desk · brief emailed</span></div>
+        <div><span class="d">21:06:28</span> <span class="c">ENRICH </span> indusedgecompute.ai · 5 contacts · 3 verified</div>
+        <div><span class="d">21:06:27</span> <span class="c">SCORE  </span> Indus Edge Compute 80 HOT</div>
+        <div><span class="d">21:06:27</span> <span class="c">MERGE  </span> Hyderabad to get 120 MW AI… = same event as DC Ledger India</div>
+        <div><span class="d">21:06:26</span> <span class="rd">DROP   </span> Crypto mining farm seized in raid ← negative keyword "crypto"</div>
+        <div><span class="d">21:06:26</span> <span class="rd">DROP   </span> Kaveri Colo plants 10,000 saplings ← CSR story, no trigger</div>
+        <div><span class="d">21:06:25</span> <span class="rd">DROP   </span> IPL auction: franchises spend ₹640 crore ← no ICP keyword</div>
+        <div><span class="d">21:06:25</span> <span class="c">FETCH  </span> Google News RSS · 13 new items</div>
+        <div><span class="d">21:06:24</span> <span class="g">DELIVER</span> <span class="w">Vayuna Data Parks now 79 (hot) → brief emailed</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="keys"><span><b>F1</b>HELP</span><span><b>F2</b>PARAMS (VIEW)</span><span><b>F3</b>PIPELINE</span><span><b>F4</b>FILTER</span><span><b>F5</b>CLAIM</span><span><b>F6</b>BRIEF</span><span><b>F7</b>EMAIL</span><span><b>F8</b>PUSH CRM</span><span><b>F9</b>DISMISS</span><span style="border-right:0"><b>/</b>SEARCH</span></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Concept 5 · Calm inbox</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#f6f6f4; --card:#fff; --line:#e8e7e3; --text:#1d1e20; --mute:#7b7d82; --acc:#3d5afe; --hot:#e5484d; --warm:#d9892b; --cold:#5b8def; --ok:#2f9e6b; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg); color:var(--text); font:14px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  .app { height:100vh; min-height:760px; display:grid; grid-template-columns:220px 400px minmax(0,1fr); }
+  .nav { padding:18px 12px; display:flex; flex-direction:column; gap:2px; }
+  .logo { font-weight:700; font-size:16px; padding:0 10px 18px; display:flex; align-items:center; gap:9px; }
+  .logo i { width:22px; height:22px; border-radius:7px; background:linear-gradient(135deg,#3d5afe,#7c4dff); display:block; }
+  .nav a { display:flex; justify-content:space-between; padding:7px 10px; border-radius:8px; color:#45474c; text-decoration:none; }
+  .nav a.on { background:#eaeaf0; color:var(--text); font-weight:600; }
+  .nav small { color:var(--mute); }
+  .nav h6 { margin:18px 10px 6px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--mute); font-weight:600; }
+  .kbd { margin-top:auto; margin-left:10px; color:var(--mute); font-size:12.5px; }
+  kbd { font:12px "Segoe UI", sans-serif; background:#fff; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 6px; }
+  .list { background:var(--card); border-left:1px solid var(--line); border-right:1px solid var(--line); overflow:auto; }
+  .lh { padding:16px 18px 12px; position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); }
+  .lh h2 { margin:0; font-size:19px; }
+  .lh p { margin:2px 0 10px; color:var(--mute); font-size:13px; }
+  .tabs span { display:inline-block; padding:3px 11px; border-radius:14px; font-size:13px; color:#45474c; margin-right:4px; }
+  .tabs .on { background:var(--text); color:#fff; }
+  .it { display:grid; grid-template-columns:42px 1fr; gap:12px; padding:13px 18px; border-bottom:1px solid var(--line); }
+  .it.sel { background:#f4f5ff; box-shadow:inset 3px 0 0 var(--acc); }
+  .ring { width:42px; height:42px; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:14px; background:conic-gradient(var(--c) calc(var(--v)*1%), #eceae6 0); position:relative; }
+  .ring::before { content:""; position:absolute; inset:4px; background:#fff; border-radius:50%; }
+  .it.sel .ring::before { background:#f4f5ff; }
+  .ring span { position:relative; }
+  .it b { font-weight:600; } .it p { margin:1px 0 0; color:var(--mute); font-size:13px; line-height:1.4; }
+  .it em { float:right; font-style:normal; color:var(--mute); font-size:12px; }
+  .detail { overflow:auto; padding:22px 30px 30px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-bottom:14px; box-shadow:0 1px 2px rgba(0,0,0,.03); }
+  .hd { display:flex; align-items:flex-start; gap:16px; margin-bottom:16px; }
+  .hd > div:first-child { min-width:0; }
+  .hd h1 { margin:0; font-size:24px; letter-spacing:-.01em; }
+  .hd p { margin:2px 0 0; color:var(--mute); }
+  .pill { display:inline-block; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:600; }
+  .pill.h { background:#fdecec; color:var(--hot); } .pill.g { background:#e8f6ef; color:var(--ok); } .pill.n { background:#f0f0ee; color:#45474c; }
+  .acts { margin-left:auto; display:flex; gap:8px; }
+  .acts { flex:none; }
+  .btn { white-space:nowrap; padding:8px 14px; border-radius:9px; border:1px solid var(--line); background:#fff; font:600 13.5px "Segoe UI", sans-serif; color:var(--text); }
+  .btn.p { background:var(--acc); border-color:var(--acc); color:#fff; }
+  .card h5 { margin:0 0 8px; font-size:12px; letter-spacing:.05em; text-transform:uppercase; color:var(--mute); font-weight:600; }
+  .why { font-size:17px; line-height:1.45; margin:0; }
+  .two { display:grid; grid-template-columns:1.25fr 1fr; gap:14px; }
+  .p { display:grid; grid-template-columns:34px 1fr auto; gap:11px; align-items:center; padding:8px 0; border-top:1px solid var(--line); }
+  .p:first-of-type { border-top:0; }
+  .av { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-weight:600; font-size:12.5px; color:#fff; }
+  .p small { display:block; color:var(--mute); }
+  .bar { display:grid; grid-template-columns:118px 1fr 34px; gap:10px; align-items:center; padding:4px 0; font-size:13.5px; }
+  .bar u { height:7px; border-radius:4px; background:var(--acc); display:block; text-decoration:none; opacity:.85; }
+  .bar span:last-child { text-align:right; font-weight:600; }
+  .steps { display:flex; gap:0; margin-top:4px; }
+  .steps div { flex:1; text-align:center; font-size:12.5px; color:var(--mute); position:relative; padding-top:20px; }
+  .steps div::before { content:""; position:absolute; top:5px; left:50%; width:10px; height:10px; margin-left:-5px; border-radius:50%; background:var(--ok); z-index:1; }
+  .steps div::after { content:""; position:absolute; top:9px; left:-50%; width:100%; height:2px; background:var(--ok); }
+  .steps div:first-child::after { display:none; }
+  .steps b { display:block; color:var(--text); font-size:13px; }
+  .note { color:var(--mute); font-size:12px; text-align:center; margin-top:6px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="nav">
+    <div class="logo"><i></i>Upstream</div>
+    <a class="on" href="#">Signals <small>25</small></a><a href="#">Claimed by me <small>1</small></a><a href="#">Stored cold <small>5</small></a>
+    <h6>Workspace</h6>
+    <a href="#">Search setup <small>🔒</small></a><a href="#">Companies <small>27</small></a><a href="#">Deals <small>24</small></a><a href="#">Analytics</a>
+    <h6>Engine</h6>
+    <a href="#"><span style="color:var(--ok)">● Scan #7 finished</span></a>
+    <div class="kbd"><kbd>Ctrl</kbd> <kbd>K</kbd> &nbsp;Jump to anything</div>
+  </div>
+
+  <div class="list">
+    <div class="lh"><h2>Signals</h2><p>5 hot and 20 warm from this morning's scan</p>
+      <div class="tabs"><span class="on">All 25</span><span>Hot 5</span><span>Warm 20</span><span>Unclaimed</span></div></div>
+    <div class="it sel"><div class="ring" style="--v:80;--c:var(--hot)"><span>80</span></div><div><em>14h</em><b>Indus Edge Compute</b><p>120 MW AI campus in Hyderabad. CDU suppliers are being evaluated this quarter.</p></div></div>
+    <div class="it"><div class="ring" style="--v:79;--c:var(--hot)"><span>79</span></div><div><em>29h</em><b>Vayuna Data Parks</b><p>38 acres allotted at Mahape; the cooling design brief is being written now.</p></div></div>
+    <div class="it"><div class="ring" style="--v:71;--c:var(--hot)"><span>71</span></div><div><em>2d</em><b>Thermacore Fluid Systems</b><p>Qualifying two more stainless tube vendors.</p></div></div>
+    <div class="it"><div class="ring" style="--v:71;--c:var(--hot)"><span>71</span></div><div><em>6d</em><b>Kaveri Colo Infrastructure</b><p>₹2,100 cr approved for the Siruseri land allotted this week.</p></div></div>
+    <div class="it"><div class="ring" style="--v:70;--c:var(--hot)"><span>70</span></div><div><em>3d</em><b>Arcot Cloud Estates</b><p>Retrofit starts in February, no mechanical contractor named.</p></div></div>
+    <div class="it"><div class="ring" style="--v:69;--c:var(--warm)"><span>69</span></div><div><em>8d</em><b>Zephyr Liquid Cooling</b><p>A 40 MW order to fill from a line still buying its first tube.</p></div></div>
+    <div class="it"><div class="ring" style="--v:69;--c:var(--warm)"><span>69</span></div><div><em>4d</em><b>Trishul Infra EPC</b><p>Holds the award; the scope names technology cooling systems.</p></div></div>
+    <div class="it"><div class="ring" style="--v:64;--c:var(--warm)"><span>64</span></div><div><em>6d</em><b>Deccan Turnkey Projects</b><p>Bids are due next month; each bidder is collecting pipe prices.</p></div></div>
+  </div>
+
+  <div class="detail">
+    <div class="hd">
+      <div><span class="pill h">Hot · 80</span> <span class="pill g">Brief sent 21:06</span> <span class="pill n">Data centers</span>
+        <h1 style="margin-top:8px">Indus Edge Compute</h1><p>AI cloud operator · Hyderabad, Telangana · 201–500 people</p></div>
+      <div class="acts"><button class="btn">Not for us</button><button class="btn">Send to CRM</button><button class="btn p">Claim signal</button></div>
+    </div>
+
+    <div class="card"><h5>Why now</h5><p class="why">CDU suppliers are being evaluated this quarter and ground-breaking is in March. The loop material is specified alongside the CDU.</p>
+      <p style="margin:10px 0 0;color:#45474c"><b>Lead with:</b> SS 316L seamless tube for the CDU secondary loop, orbital-weld-ready, with a cleanliness certificate.</p></div>
+
+    <div class="two">
+      <div class="card"><h5>People to contact · 3 of 5 verified</h5>
+        <div class="p"><div class="av" style="background:#6c7ae0">SR</div><div><b>Sunita Rao</b><small>Head – Data Center Delivery</small></div><button class="btn">Write email</button></div>
+        <div class="p"><div class="av" style="background:#2f9e6b">YM</div><div><b>Yogesh Mukherjee</b><small>Director – Mechanical &amp; Cooling</small></div><button class="btn">Write email</button></div>
+        <div class="p"><div class="av" style="background:#d9892b">AK</div><div><b>Aparna Krishnan</b><small>Director – Procurement · catch-all</small></div><button class="btn">Write email</button></div>
+        <div class="p"><div class="av" style="background:#b05fc4">SS</div><div><b>Sneha Saxena</b><small>Head – MEP · catch-all</small></div><button class="btn">Write email</button></div>
+      </div>
+      <div class="card"><h5>How the score adds up</h5>
+        <div class="bar"><span>Trigger type</span><u style="width:100%"></u><span>30</span></div>
+        <div class="bar"><span>Product fit</span><u style="width:40%"></u><span>12</span></div>
+        <div class="bar"><span>Project scale</span><u style="width:33%"></u><span>10</span></div>
+        <div class="bar"><span>Vertical</span><u style="width:27%"></u><span>8</span></div>
+        <div class="bar"><span>Corridor</span><u style="width:27%"></u><span>8</span></div>
+        <div class="bar"><span>Freshness</span><u style="width:27%"></u><span>8</span></div>
+        <div class="bar"><span>Two sources</span><u style="width:10%"></u><span>3</span></div>
+        <div class="bar" style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px"><b>Total</b><span></span><span style="color:var(--hot)">80</span></div>
+      </div>
+    </div>
+
+    <div class="card"><h5>How we found this</h5>
+      <div class="steps"><div><b>Fetched</b>2 sources</div><div><b>Rules</b>3 keywords</div><div><b>Model</b>relevant</div><div><b>Merged</b>1 duplicate</div><div><b>Scored</b>80</div><div><b>Enriched</b>5 contacts</div><div><b>Delivered</b>21:06</div></div>
+    </div>
+    <div class="note">Synthetic data. All companies, people and articles are invented.</div>
+  </div>
+</div>
+</body>
+</html>

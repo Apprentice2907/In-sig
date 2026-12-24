@@ -4,7 +4,8 @@ import { startScan } from '../engine/scan'
 import { resetCfg, setCfg, useDesk, useEngine } from '../store'
 import type { Config, Trigger, Vertical, Weights } from '../types'
 import { Drawer, I, Label, Toggle, useNow } from '../ui/bits'
-import { Console, FunnelStrip, Inspector, Wire } from '../ui/pipeline'
+import { Console, Inspector, Wire } from '../ui/pipeline'
+import { FlowDiagram } from '../ui/flow'
 
 const Block = ({ n, title, meta, children }: { n: string; title: string; meta?: string; children: React.ReactNode }) => (
   <section className="rb">
@@ -182,7 +183,7 @@ export function Delivery() {
           {stale && <div className="stale">Parameters changed since scan #{run.id} — run again to apply r{cfgRev}</div>}
         </div>
 
-        <FunnelStrip />
+        <FlowDiagram />
 
         <div className="livegrid">
           <div className="pane">

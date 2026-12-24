@@ -5,7 +5,7 @@ import { fmtClock } from './engine/rules'
 import { Crm } from './sections/Crm'
 import { Delivery } from './sections/Delivery'
 import { Sales } from './sections/Sales'
-import { resetDemo, useEngine } from './store'
+import { resetDemo, useDesk, useEngine } from './store'
 import { Lamp } from './ui/bits'
 
 const SECTIONS = [
@@ -24,6 +24,8 @@ export function App() {
   const run = useEngine((s) => s.run)
   const hot = useEngine((s) => Object.values(s.signals).filter((x) => x.delivered && x.band === 'hot').length)
   const delivered = useEngine((s) => Object.values(s.signals).filter((x) => x.delivered).length)
+  const cfgRev = useDesk((s) => s.cfgRev)
+  const sheet = SECTIONS.findIndex((s) => s.key === route.sec)
   const mainRef = useRef<HTMLElement>(null)
   useEffect(() => { mainRef.current?.scrollTo(0, 0) }, [route.sec, route.sub])
   useEffect(() => {
@@ -57,6 +59,15 @@ export function App() {
         {route.sec === 'sales' && <Sales />}
         {route.sec === 'crm' && <Crm sub={route.sub} />}
       </main>
+      <footer className="tblock">
+        <div className="tb-note"><span>Note</span>{META.note}</div>
+        <div><span>Drg no</span>UPS-REX-00{sheet + 1}</div>
+        <div><span>Title</span>{SECTIONS[sheet].label}</div>
+        <div><span>Ruleset</span>r{cfgRev}</div>
+        <div><span>Scan</span>{run.id ? `#${run.id}` : '—'}</div>
+        <div><span>Date</span>{new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</div>
+        <div><span>Sheet</span>{sheet + 1} of 3</div>
+      </footer>
     </div>
   )
 }

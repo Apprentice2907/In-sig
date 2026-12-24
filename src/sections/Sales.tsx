@@ -5,6 +5,7 @@ import { claim, dismiss, estimateDealL, logTouch, pushCrm, reopen, sendBrief, us
 import type { Band, Config, Contact, Signal, Workflow } from '../types'
 import { BandTag, Drawer, I, KV, Label, Lamp, Modal, ScoreCell, useNow } from '../ui/bits'
 import { Breakdown, Console, FunnelStrip, Wire } from '../ui/pipeline'
+import { FlowDiagram } from '../ui/flow'
 
 const NEW_WF: Workflow = { status: 'new' }
 const wfOf = (wf: Record<string, Workflow>, id: string): Workflow => wf[id] ?? NEW_WF
@@ -83,6 +84,7 @@ function SignalDrawer({ id, onClose }: { id: string; onClose: () => void }) {
 
   return (
     <>
+      <div className="sheet-h"><span>Signal datasheet</span><span>{s.id}</span></div>
       <header className="dr-h">
         <div>
           <span className="eyebrow">{vLabel(s.vertical)} · {tLabel(s.trigger)} · {s.id}</span>
@@ -254,6 +256,7 @@ function EngineStrip() {
           <button className="lnk" onClick={() => setOpen(!open)}>{open ? 'hide pipeline' : 'show pipeline'}</button>
         </div>
       </div>
+      {open && <div className="estrip-fd"><FlowDiagram /></div>}
       {open && (
         <div className="estrip-b">
           <div className="pane grow"><Label right="live · read only">Wire</Label><Wire limit={7} /></div>

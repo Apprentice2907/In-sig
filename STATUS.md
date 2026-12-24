@@ -8,7 +8,7 @@ Updated: 2026-12-24 · Phase: building · ~70% of the Phase 1 demo
 - Git: branch `main` pushed to github.com/Apprentice2907/In-sig (public).
 
 ## Next
-- Decide whether "Send brief" should send a real email (Resend) and "Push to CRM" hit a real webhook; then wire the chosen one.
+- User reviews the plant-schematic redesign in the browser; then commit and push it (currently uncommitted, with `concepts/`).
 
 ## Pending
 - Real sources, a real LLM call and Apollo.io are not connected; all are simulated from `src/data/dataset.json`.
@@ -28,9 +28,10 @@ Updated: 2026-12-24 · Phase: building · ~70% of the Phase 1 demo
 - Two persisted stores (engine, desk) synced by the storage event · Delivery and Sales can run on two screens.
 - Scores come from an additive rubric with editable weights, not a model opinion · every point is traceable for a technical buyer.
 - Companies, people and articles are invented; registers are named only as source types · no fake news about real firms.
-- Charts are hand-drawn SVG, fonts IBM Plex · avoids stock dashboard look.
+- UI is an engineering drawing set: live flow diagram (`src/ui/flow.tsx`), title block, datasheet drawers; Bahnschrift with Plex fallback · user picked "plant schematic" from five previews.
 
 ## Pointers
+- UI directions: `concepts/` (5 static previews + gallery; uncommitted).
 - Presenting: `DEMO-SCRIPT.md` (12-minute click-by-click walkthrough).
 - Run: `npm run dev` (port 5177) or preview config `rex-signal-engine` in `D:\KamiLabs\.claude\launch.json`.
 - Dataset: `npm run dataset` regenerates `src/data/dataset.json` from `scripts/generate-dataset.mjs` (seed 316).

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Concept 1 · Plant schematic</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --paper:#f3efe4; --ink:#1b2a33; --line:#2c4a5a; --faint:#c9c2ae; --red:#b5341a; --amber:#a66a00; --blue:#2f6079; --ok:#2e6b4a; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; }
+  body { background: var(--paper); color: var(--ink); font: 13px/1.4 Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif;
+    background-image: linear-gradient(#e4dfd0 1px, transparent 1px), linear-gradient(90deg, #e4dfd0 1px, transparent 1px); background-size: 24px 24px; }
+  .mono { font-family: Consolas, "Cascadia Mono", monospace; }
+  .sheet { height:100vh; min-height:720px; display:grid; grid-template-rows:auto minmax(0,1fr) auto; padding:14px 18px; gap:10px; }
+  .frame { border:2px solid var(--ink); position:relative; background: rgba(243,239,228,.72); }
+  header { display:flex; align-items:stretch; }
+  header > div { padding:7px 14px; border-right:1px solid var(--ink); }
+  header b { font-size:17px; letter-spacing:.14em; }
+  header small { display:block; font:11px Consolas, monospace; color:#5b6a70; letter-spacing:.06em; }
+  nav { display:flex; margin-left:auto; }
+  nav a { padding:9px 18px; border-left:1px solid var(--ink); color:var(--ink); text-decoration:none; letter-spacing:.1em; font-size:12px; display:flex; align-items:center; gap:8px; }
+  nav a.on { background:var(--ink); color:var(--paper); }
+  nav a i { font:10px Consolas, monospace; opacity:.6; font-style:normal; }
+  .body { display:grid; grid-template-columns: minmax(0,1fr) 372px; gap:10px; min-height:0; }
+  .body > * { min-width:0; min-height:0; overflow:hidden; }
+  .draw svg { position:absolute; inset:8px; width:calc(100% - 16px); height:calc(100% - 16px); display:block; }
+  svg text { font-family: Bahnschrift, "Segoe UI", sans-serif; fill: var(--ink); }
+  .tag { font: 10px Consolas, monospace; fill:#5b6a70; letter-spacing:.05em; }
+  .num { font-size: 30px; font-weight:600; }
+  .lbl { font-size: 11px; letter-spacing:.14em; }
+  .pipe { stroke: var(--line); stroke-width: 5; fill:none; }
+  .thin { stroke: var(--line); stroke-width: 1.6; fill:none; }
+  .flow { stroke:#f3efe4; stroke-width:1.6; fill:none; stroke-dasharray: 3 13; animation: run 1.1s linear infinite; }
+  .waste { stroke: var(--red); stroke-width: 3; fill:none; stroke-dasharray: 7 5; }
+  @keyframes run { to { stroke-dashoffset: -32; } }
+  .vessel { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+  .side { display:grid; grid-template-rows:auto 1fr; }
+  .side h3 { margin:0; padding:7px 12px; font-size:11px; letter-spacing:.16em; background:var(--ink); color:var(--paper); display:flex; justify-content:space-between; font-weight:500; }
+  table { width:100%; border-collapse:collapse; }
+  td { border-bottom:1px solid var(--faint); padding:6px 12px; vertical-align:top; }
+  td:first-child { width:108px; font:10.5px Consolas, monospace; color:#5b6a70; letter-spacing:.05em; text-transform:uppercase; border-right:1px solid var(--faint); }
+  .big { font-size:44px; font-weight:600; line-height:1; color:var(--red); }
+  .stamp { display:inline-block; border:2px solid var(--red); color:var(--red); padding:1px 8px; letter-spacing:.2em; font-size:11px; transform:rotate(-4deg); margin-left:10px; }
+  footer { display:grid; grid-template-columns: 1fr repeat(5, auto); }
+  footer div { padding:5px 14px; border-left:1px solid var(--ink); font:11px Consolas, monospace; }
+  footer div:first-child { border-left:0; }
+  footer small { display:block; font-size:9px; color:#5b6a70; letter-spacing:.1em; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header class="frame">
+    <div><b>UPSTREAM</b><small>INTENT SIGNAL PLANT · REX EDGE</small></div>
+    <div><small>UNIT</small>SCAN TRAIN 01</div>
+    <div><small>STATUS</small><span style="color:var(--ok)">● RUNNING · 12.4 s</span></div>
+    <nav><a class="on" href="#"><i>01</i>DELIVERY</a><a href="#"><i>02</i>SALES DESK</a><a href="#"><i>03</i>CRM</a></nav>
+  </header>
+
+  <div class="body">
+    <div class="frame draw">
+      <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
+        <!-- feed lines -->
+        <g class="tag">
+          <text x="14" y="62">S-01 LAND REGISTERS</text><text x="14" y="112">S-02 EXCHANGE FILINGS</text>
+          <text x="14" y="162">S-03 CLEARANCES</text><text x="14" y="212">S-04 JOB BOARDS</text>
+          <text x="14" y="262">S-05 TENDER PORTALS</text><text x="14" y="312">S-06 TRADE NEWS</text>
+        </g>
+        <g class="thin">
+          <path d="M150 58 H196 V184"/><path d="M150 108 H196"/><path d="M150 158 H196"/><path d="M150 208 H196 V184"/><path d="M150 258 H196 V184"/><path d="M150 308 H196 V184"/>
+        </g>
+        <g fill="#2c4a5a"><circle cx="150" cy="58" r="4"/><circle cx="150" cy="108" r="4"/><circle cx="150" cy="158" r="4"/><circle cx="150" cy="208" r="4"/><circle cx="150" cy="258" r="4"/><circle cx="150" cy="308" r="4"/></g>
+
+        <!-- main header -->
+        <path class="pipe" d="M196 184 H250"/><path class="flow" d="M196 184 H250"/>
+        <text class="tag" x="200" y="174">FI-100</text><text x="200" y="204" font-size="13" font-weight="600">64</text>
+
+        <!-- rules strainer -->
+        <rect class="vessel" x="250" y="134" width="120" height="100"/>
+        <path class="thin" d="M250 234 L370 134 M250 209 L345 134 M275 234 L370 159" opacity=".45"/>
+        <text class="lbl" x="310" y="124" text-anchor="middle">V-101 RULES STRAINER</text>
+        <text class="num" x="310" y="196" text-anchor="middle">48</text>
+        <text class="tag" x="310" y="250" text-anchor="middle">KEYWORD · REGION · AGE</text>
+        <path class="waste" d="M310 260 V330 H250"/>
+        <text x="244" y="334" text-anchor="end" font-size="13" fill="#b5341a" style="fill:#b5341a">−16 REJECT</text>
+        <text class="tag" x="244" y="348" text-anchor="end">no model cost</text>
+
+        <path class="pipe" d="M370 184 H440"/><path class="flow" d="M370 184 H440"/>
+        <!-- valve -->
+        <path d="M396 172 L414 196 V172 L396 196 Z" fill="#f3efe4" stroke="#1b2a33" stroke-width="2"/>
+
+        <!-- model reactor -->
+        <rect class="vessel" x="440" y="124" width="110" height="120" rx="55"/>
+        <text class="lbl" x="495" y="114" text-anchor="middle">R-201 MODEL</text>
+        <text class="num" x="495" y="196" text-anchor="middle">34</text>
+        <text class="tag" x="495" y="262" text-anchor="middle">RELEVANCE + EXTRACT</text>
+        <text class="tag" x="495" y="276" text-anchor="middle">18.7k tokens</text>
+        <path class="waste" d="M495 286 V356 H430"/>
+        <text x="424" y="360" text-anchor="end" font-size="13" style="fill:#b5341a">−14 NOT A SIGNAL</text>
+
+        <path class="pipe" d="M550 184 H620"/><path class="flow" d="M550 184 H620"/>
+
+        <!-- dedupe -->
+        <path class="vessel" d="M620 134 H710 L740 184 L710 234 H620 Z"/>
+        <text class="lbl" x="675" y="124" text-anchor="middle">M-301 DEDUPE</text>
+        <text class="num" x="672" y="196" text-anchor="middle">30</text>
+        <text class="tag" x="675" y="250" text-anchor="middle">4 MERGED</text>
+
+        <path class="pipe" d="M740 184 H800"/><path class="flow" d="M740 184 H800"/>
+
+        <!-- score gauge -->
+        <circle class="vessel" cx="850" cy="184" r="50"/>
+        <path d="M815 209 A43 43 0 1 1 885 209" fill="none" stroke="#c9c2ae" stroke-width="6"/>
+        <path d="M815 209 A43 43 0 0 1 829 147" fill="none" stroke="#2f6079" stroke-width="6"/>
+        <path d="M829 147 A43 43 0 0 1 878 152" fill="none" stroke="#a66a00" stroke-width="6"/>
+        <path d="M878 152 A43 43 0 0 1 885 209" fill="none" stroke="#b5341a" stroke-width="6"/>
+        <path d="M850 184 L874 160" stroke="#1b2a33" stroke-width="3"/><circle cx="850" cy="184" r="4" fill="#1b2a33"/>
+        <text class="lbl" x="850" y="124" text-anchor="middle">PI-401 SCORE</text>
+        <text class="tag" x="850" y="222" text-anchor="middle">0–100</text>
+
+        <!-- splitter -->
+        <path class="pipe" d="M850 234 V330"/><path class="flow" d="M850 234 V330"/>
+        <path class="pipe" d="M850 330 H640 V400"/><path class="flow" d="M850 330 H640 V400"/>
+        <path class="thin" d="M850 330 H940 V400" stroke-dasharray="6 5"/>
+
+        <!-- enrich + outputs -->
+        <rect class="vessel" x="560" y="400" width="160" height="70"/>
+        <text class="lbl" x="640" y="424" text-anchor="middle">E-501 ENRICH</text>
+        <text x="640" y="452" text-anchor="middle" font-size="17" font-weight="600">133 credits · 30 accounts</text>
+        <path class="pipe" d="M640 470 V520 H420"/><path class="flow" d="M640 470 V520 H420"/>
+
+        <rect x="180" y="486" width="240" height="96" fill="#1b2a33"/>
+        <text x="200" y="512" class="lbl" style="fill:#f3efe4">T-601 SALES DESK</text>
+        <text x="200" y="562" font-size="46" font-weight="600" style="fill:#f3efe4">25</text>
+        <text x="270" y="546" font-size="13" style="fill:#e8a08c">5 HOT ≥ 70</text>
+        <text x="270" y="564" font-size="13" style="fill:#e3c48a">20 WARM ≥ 45</text>
+
+        <rect class="vessel" x="880" y="400" width="104" height="70" stroke-dasharray="6 4"/>
+        <text class="lbl" x="932" y="424" text-anchor="middle">T-602 COLD</text>
+        <text x="932" y="454" text-anchor="middle" font-size="24" font-weight="600" style="fill:#2f6079">5</text>
+        <text class="tag" x="932" y="486" text-anchor="middle">stored, not sent</text>
+
+        <!-- setpoints -->
+        <g class="tag"><text x="866" y="262">SP HOT 70</text><text x="866" y="276">SP WARM 45</text><text x="866" y="290">SP FLOOR 45</text></g>
+        <rect x="14" y="400" width="146" height="182" fill="none" stroke="#1b2a33"/>
+        <text class="lbl" x="24" y="420">SETPOINTS</text>
+        <g font-size="12"><text x="24" y="446">Verticals</text><text x="150" y="446" text-anchor="end" font-weight="600">5 / 5</text>
+        <text x="24" y="468">Signal types</text><text x="150" y="468" text-anchor="end" font-weight="600">5 / 5</text>
+        <text x="24" y="490">States</text><text x="150" y="490" text-anchor="end" font-weight="600">13</text>
+        <text x="24" y="512">Freshness</text><text x="150" y="512" text-anchor="end" font-weight="600">30 d</text>
+        <text x="24" y="534">Credit cap</text><text x="150" y="534" text-anchor="end" font-weight="600">200</text>
+        <text x="24" y="566" style="fill:#b5341a">▸ ADJUST</text></g>
+      </svg>
+    </div>
+
+    <div class="frame side">
+      <h3><span>SIGNAL DATASHEET</span><span class="mono">SIG-0001</span></h3>
+      <div style="overflow:auto">
+        <div style="padding:12px;border-bottom:2px solid var(--ink);display:flex;align-items:flex-end;gap:12px">
+          <span class="big">80</span>
+          <div><b style="font-size:17px">Indus Edge Compute</b><span class="stamp">HOT</span><br><span class="mono" style="font-size:11px;color:#5b6a70">AI cloud operator · Hyderabad, Telangana</span></div>
+        </div>
+        <table>
+          <tr><td>Trigger</td><td>Facility &amp; expansion — 120 MW AI campus at Chandanvelly, all direct-to-chip</td></tr>
+          <tr><td>Why now</td><td>CDU suppliers are being evaluated this quarter; ground-breaking is in March.</td></tr>
+          <tr><td>Duty</td><td>SS 316L seamless tube, CDU secondary loop</td></tr>
+          <tr><td>Scale</td><td>120 MW · ₹5,200 cr stated</td></tr>
+          <tr><td>Sources</td><td>2 merged · published 14 h ago</td></tr>
+          <tr><td>Buyer's group</td><td>5 roles · 3 verified emails</td></tr>
+          <tr><td>Score build</td><td class="mono" style="font-size:11.5px">+30 trigger<br>+8 vertical DC<br>+8 corridor Hyderabad<br>+12 product fit<br>+10 scale<br>+8 fresh · +3 corroborated</td></tr>
+          <tr><td>Disposition</td><td><b style="color:var(--ok)">Brief emailed 21:06:28</b> · unclaimed</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer class="frame">
+    <div><small>NOTE</small>Synthetic data. All companies, people and articles are invented.</div>
+    <div><small>DRG NO</small>UPS-REX-001</div><div><small>RULESET</small>r1</div><div><small>SCAN</small>#7</div><div><small>DATE</small>24 DEC 2026</div><div><small>SHEET</small>1 OF 3</div>
+  </footer>
+</div>
+</body>
+</html>

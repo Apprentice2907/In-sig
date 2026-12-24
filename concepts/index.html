@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Upstream · five UI directions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#eceae4; color:#14171a; font:14px/1.5 "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width:1500px; margin:0 auto; padding:28px 32px 48px; }
+  h1 { margin:0; font-size:26px; letter-spacing:-.01em; }
+  .sub { color:#5b6168; margin:4px 0 22px; max-width:760px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(440px, 1fr)); gap:20px; }
+  .c { background:#fff; border:1px solid #14171a; display:flex; flex-direction:column; }
+  .shot { height:292px; overflow:hidden; border-bottom:1px solid #14171a; position:relative; background:#ddd; }
+  .shot iframe { width:1440px; height:900px; border:0; transform:scale(.325); transform-origin:0 0; pointer-events:none; }
+  .shot a { position:absolute; inset:0; }
+  .tx { padding:14px 16px 16px; }
+  .tx h2 { margin:0 0 2px; font-size:17px; }
+  .tx h2 span { font:12px Consolas, monospace; color:#8a9097; margin-right:8px; }
+  .tx p { margin:6px 0 0; color:#33383d; }
+  .tx dl { display:grid; grid-template-columns:74px 1fr; gap:3px 10px; margin:10px 0 12px; font-size:13px; }
+  .tx dt { font:11px Consolas, monospace; text-transform:uppercase; letter-spacing:.06em; color:#8a9097; padding-top:2px; }
+  .tx dd { margin:0; }
+  .open { display:inline-block; font-weight:600; color:#14171a; border:1px solid #14171a; padding:5px 12px; text-decoration:none; }
+  .open:hover { background:#14171a; color:#fff; }
+  .now { background:#14171a; color:#fff; }
+  .now .tx p, .now .tx dd { color:#d9d5ca; } .now .open { border-color:#fff; color:#fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Five UI directions for Upstream</h1>
+  <p class="sub">Each preview is one static screen using the demo's real numbers, so they can be compared like for like. Nothing here is wired up. Click a preview to open it full size; they are designed for a window about 1440 px wide.</p>
+  <div class="grid">
+    <div class="c"><div class="shot"><iframe src="1-schematic.html"></iframe><a href="1-schematic.html" aria-label="Open plant schematic"></a></div>
+      <div class="tx"><h2><span>01</span>Plant schematic</h2><p>The pipeline drawn as a process flow diagram: feed lines, a strainer, a reactor, a gauge, storage tanks, with a drawing title block.</p>
+      <dl><dt>Best for</dt><dd>An engineering buyer. It speaks Rex Edge's own language (pipe, flow, duty, datasheet).</dd><dt>Risk</dt><dd>Reads as a gimmick if overdone; the Sales and CRM screens need a quieter version.</dd></dl><a class="open" href="1-schematic.html">Open preview</a></div></div>
+
+    <div class="c"><div class="shot"><iframe src="2-map.html"></iframe><a href="2-map.html" aria-label="Open map control room"></a></div>
+      <div class="tx"><h2><span>02</span>Map control room</h2><p>A dark operations room built around a map of India. Signals appear where they happen and pulse by intent band; corridors are drawn as routes.</p>
+      <dl><dt>Best for</dt><dd>The live scan on a big screen. The most visually striking of the five.</dd><dt>Risk</dt><dd>Geography is only one dimension; tables still do the real work in Sales and CRM.</dd></dl><a class="open" href="2-map.html">Open preview</a></div></div>
+
+    <div class="c"><div class="shot"><iframe src="3-terminal.html"></iframe><a href="3-terminal.html" aria-label="Open terminal"></a></div>
+      <div class="tx"><h2><span>03</span>Trading terminal</h2><p>Dense, keyboard-first, monospace. A command line, function keys, and every signal on one screen with its change since the last scan.</p>
+      <dl><dt>Best for</dt><dd>Power users who live in the tool all day. Signals as a market to be worked.</dd><dt>Risk</dt><dd>Intimidating for an occasional sales rep; weak on a projector.</dd></dl><a class="open" href="3-terminal.html">Open preview</a></div></div>
+
+    <div class="c"><div class="shot"><iframe src="4-newsroom.html"></iframe><a href="4-newsroom.html" aria-label="Open morning brief"></a></div>
+      <div class="tx"><h2><span>04</span>Morning brief</h2><p>A daily edition. The top signal is the lead story with a headline and standfirst; the rest are columns; dropped items are "spiked by the desk".</p>
+      <dl><dt>Best for</dt><dd>Sales reps and executives. It reads in two minutes and needs no training.</dd><dt>Risk</dt><dd>Less suited to the live Delivery console, which needs a second, denser layout.</dd></dl><a class="open" href="4-newsroom.html">Open preview</a></div></div>
+
+    <div class="c"><div class="shot"><iframe src="5-inbox.html"></iframe><a href="5-inbox.html" aria-label="Open calm inbox"></a></div>
+      <div class="tx"><h2><span>05</span>Calm inbox</h2><p>A light, spacious, modern product layout: signals as an inbox on the left, one signal as cards on the right, score rings and a "how we found this" stepper.</p>
+      <dl><dt>Best for</dt><dd>Looking like a finished SaaS product that could be sold to other clients.</dd><dt>Risk</dt><dd>The most familiar look, so the one most likely to be read as template or AI-made.</dd></dl><a class="open" href="5-inbox.html">Open preview</a></div></div>
+
+    <div class="c now"><div class="tx" style="padding:22px 20px"><h2><span>00</span>Current build</h2><p>For comparison: the working demo as it stands today, a warm paper ledger with hairline rules, square corners and IBM Plex type.</p>
+      <dl><dt>Keep if</dt><dd>You want a refinement rather than a new look.</dd></dl><a class="open" href="/#/delivery">Open the demo</a></div></div>
+  </div>
+</div>
+</body>
+</html>

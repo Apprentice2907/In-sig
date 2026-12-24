@@ -8,7 +8,7 @@ About 12 minutes. Three acts: Delivery (set the search and watch it run), Sales 
 2. Click **reset demo** (top right) and confirm the browser prompt. This clears earlier scans and test clicks.
 3. On Delivery, set the speed to **1×**. A full scan then takes about 18 seconds, which is long enough to talk over.
 4. Open a second browser window at `http://localhost:5177/#/sales` and put it beside the first, or on the second screen. Use the same browser, not a private window, or the two will not sync.
-5. Share a window at least 1280 px wide. Below that the funnel labels are cut short.
+5. Share a window at least 1280 px wide. Below that the diagram labels get small.
 
 Say this once, early: **all companies, people and articles on screen are invented.** The pipeline logic is real; the data sources, the model call and the contact lookup are simulated for the demo.
 
@@ -16,6 +16,7 @@ Say this once, early: **all companies, people and articles on screen are invente
 
 | Click | Say |
 |---|---|
+| Point at the flow diagram across the top. | "We drew the engine the way you would draw a plant: feed lines in, a strainer, a reactor, a gauge, and two tanks out. Red dashed lines are what gets rejected." |
 | Point at the left panel, blocks **A** to **H**. | "This is the only place the search is configured. Your delivery team owns it; sales cannot touch it." |
 | **A Target verticals** and **B Signal types**. Point at the number box beside each signal type. | "These are your five verticals and five buying triggers from the PRD. The number is how many points that trigger is worth. Nothing is hidden inside a model." |
 | **D Keywords**. | "Keywords and negative keywords run first, before any AI call. That is what keeps cost down: junk is dropped for free." |
@@ -24,7 +25,7 @@ Say this once, early: **all companies, people and articles on screen are invente
 | While it runs, point at the **Wire** list. | "Every item is shown, with the decision made on it. Red words are negative keywords, yellow are matches." |
 | Point at a dropped row, for example the crypto mining story or the IPL auction story. | "Dropped by rules: a negative keyword, or no customer keyword at all." |
 | Point at the tree-planting story about Kaveri Colo. | "This one passed the keywords because it names a data centre company. The model read it and dropped it: a CSR story, no buying trigger." |
-| When it finishes (about 18 seconds), read the funnel left to right. | "64 items in. 48 passed the rules. 34 the model judged to be real signals. 30 unique events after merging 4 duplicates. 25 went to sales, 5 were stored as cold." |
+| When it finishes (about 18 seconds), read the flow diagram left to right, vessel by vessel. | "64 items in. 48 passed the rules. 34 the model judged to be real signals. 30 unique events after merging 4 duplicates. 25 went to sales, 5 were stored as cold." |
 | Scroll the Wire list down past the dropped news items and click a row marked **→ sales desk**. | "For any item you can see the rule checks, the fields the model extracted, and the score, point by point." Close it with Esc. |
 | Point at the console at the bottom, lines ending **brief emailed**. | "Five signals scored hot. Each one was emailed to sales the moment it crossed 70, including two that only became hot when a second source confirmed them." |
 
@@ -33,7 +34,7 @@ Say this once, early: **all companies, people and articles on screen are invente
 1. In block **A**, switch off **Oil, gas & process** and **Defense**, one after the other.
 2. Point at the notice under the run bar: parameters changed since the last scan.
 3. Press **Run live scan again**.
-4. The funnel now reads 64 → 48 → 27 → 23 → 23 → 21: 23 unique events, 21 to the sales desk. "Same feed, different rules, different result. Nothing here is a recording."
+4. The diagram now reads 64 → 48 → 27 → 23 → 23 → 21: 23 unique events, 21 to the sales desk. "Same feed, different rules, different result. Nothing here is a recording."
 5. Switch both verticals back on and run once more, so the sales desk shows the full 25 for Act 2.
 
 ## Act 2 — Sales desk: act on a signal (4 minutes)

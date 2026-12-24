@@ -5,3 +5,5 @@
 2026-12-24 · wrote DEMO-SCRIPT.md; fixed funnel cell 'Passed model' (showed 48, now 34) · next: decide on real email/webhook
 2026-12-24 · rehearsed DEMO-SCRIPT.md end to end; fixed top bar overflow at 1440 px, missing auto-brief on signals that turn hot after a merge, Esc on popups, drawer fade · next: decide on real email/webhook
 2026-12-24 · git repo created and pushed to Apprentice2907/In-sig (public) · next: decide on real email/webhook
+2026-12-24 · README pushed; built 5 static UI direction previews in concepts/ (schematic, map, terminal, brief, inbox) · next: user picks a direction
+2026-12-24 · rebuilt all three sections in the plant-schematic direction (live flow diagram, sheet frame, title block, datasheets) · next: user review, then commit
