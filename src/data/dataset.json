@@ -1,0 +1,5558 @@
+{
+ "meta": {
+  "seed": 316,
+  "note": "Synthetic. All companies, people, articles and records are invented.",
+  "client": "Rex Edge"
+ },
+ "sources": [
+  {
+   "id": "gnews",
+   "name": "Google News RSS",
+   "detail": "query pack · 31 queries",
+   "kind": "aggregator",
+   "cadence": "15 min"
+  },
+  {
+   "id": "dcl",
+   "name": "DC Ledger India",
+   "detail": "trade publication · RSS",
+   "kind": "trade",
+   "cadence": "30 min"
+  },
+  {
+   "id": "capx",
+   "name": "Capex Wire",
+   "detail": "project tracker · API",
+   "kind": "trade",
+   "cadence": "1 h"
+  },
+  {
+   "id": "coolant",
+   "name": "The Coolant Report",
+   "detail": "thermal trade press · RSS",
+   "kind": "trade",
+   "cadence": "1 h"
+  },
+  {
+   "id": "midc",
+   "name": "MIDC allotment register",
+   "detail": "Maharashtra · land",
+   "kind": "land",
+   "cadence": "6 h"
+  },
+  {
+   "id": "sipcot",
+   "name": "SIPCOT allotment orders",
+   "detail": "Tamil Nadu · land",
+   "kind": "land",
+   "cadence": "6 h"
+  },
+  {
+   "id": "stateland",
+   "name": "YEIDA · UPEIDA · APIIC · TGIIC",
+   "detail": "other state registers · land",
+   "kind": "land",
+   "cadence": "6 h"
+  },
+  {
+   "id": "parivesh",
+   "name": "PARIVESH clearances",
+   "detail": "environmental filings",
+   "kind": "filing",
+   "cadence": "12 h"
+  },
+  {
+   "id": "exch",
+   "name": "Exchange announcements",
+   "detail": "BSE / NSE corporate filings",
+   "kind": "filing",
+   "cadence": "30 min"
+  },
+  {
+   "id": "jobs",
+   "name": "Engineering job boards",
+   "detail": "job posts + careers pages",
+   "kind": "jobs",
+   "cadence": "3 h"
+  },
+  {
+   "id": "tend",
+   "name": "Tender portals",
+   "detail": "CPPP · eProcure · PSU portals",
+   "kind": "tender",
+   "cadence": "2 h"
+  }
+ ],
+ "companies": [
+  {
+   "id": "vayuna",
+   "name": "Vayuna Data Parks",
+   "legal": "Vayuna Data Parks Pvt Ltd",
+   "v": "dc",
+   "sub": "Hyperscale developer",
+   "city": "Mumbai",
+   "state": "Maharashtra",
+   "emp": "201–500",
+   "rev": "₹900–1,200 cr",
+   "domain": "vayunadataparks.in",
+   "founded": 2017,
+   "blurb": "Builds and leases hyperscale shells in Navi Mumbai and Pune. 112 MW live, 3 campuses. Backed by a Singapore infrastructure fund."
+  },
+  {
+   "id": "kaveri",
+   "name": "Kaveri Colo Infrastructure",
+   "legal": "Kaveri Colo Infrastructure Ltd",
+   "v": "dc",
+   "sub": "Colocation operator",
+   "city": "Chennai",
+   "state": "Tamil Nadu",
+   "emp": "501–1,000",
+   "rev": "₹1,400–1,800 cr",
+   "domain": "kavericolo.com",
+   "founded": 2011,
+   "blurb": "Carrier-neutral colocation in Chennai, Mumbai and Bengaluru. 9 facilities. Moving new halls to high-density racks above 40 kW."
+  },
+  {
+   "id": "northgrid",
+   "name": "NorthGrid Hyperscale India",
+   "legal": "NorthGrid Hyperscale India Pvt Ltd",
+   "v": "dc",
+   "sub": "Hyperscale developer",
+   "city": "Noida",
+   "state": "Uttar Pradesh",
+   "emp": "51–200",
+   "rev": "₹300–450 cr",
+   "domain": "northgridhyperscale.in",
+   "founded": 2020,
+   "blurb": "Build-to-suit campuses in the Greater Noida belt. One 24 MW building live, second under fit-out."
+  },
+  {
+   "id": "sahyadri",
+   "name": "Sahyadri DC Realty",
+   "legal": "Sahyadri DC Realty LLP",
+   "v": "dc",
+   "sub": "DC real estate platform",
+   "city": "Pune",
+   "state": "Maharashtra",
+   "emp": "51–200",
+   "rev": "₹150–250 cr",
+   "domain": "sahyadridc.in",
+   "founded": 2019,
+   "blurb": "Powered-shell developer for data center tenants around Pune. Land bank of 70 acres across Hinjewadi and Chakan."
+  },
+  {
+   "id": "tidewater",
+   "name": "Tidewater Digital Campus",
+   "legal": "Tidewater Digital Campus Pvt Ltd",
+   "v": "dc",
+   "sub": "Cable-landing campus",
+   "city": "Visakhapatnam",
+   "state": "Andhra Pradesh",
+   "emp": "51–200",
+   "rev": "₹120–200 cr",
+   "domain": "tidewaterdigital.in",
+   "founded": 2022,
+   "blurb": "Developing a subsea-cable-linked campus on the Vizag coast. First 30 MW phase in design."
+  },
+  {
+   "id": "indusedge",
+   "name": "Indus Edge Compute",
+   "legal": "Indus Edge Compute Pvt Ltd",
+   "v": "dc",
+   "sub": "AI cloud operator",
+   "city": "Hyderabad",
+   "state": "Telangana",
+   "emp": "201–500",
+   "rev": "₹500–700 cr",
+   "domain": "indusedgecompute.ai",
+   "founded": 2021,
+   "blurb": "GPU cloud for Indian enterprises. Runs 18 MW of direct-to-chip cooled capacity; planning a purpose-built AI campus."
+  },
+  {
+   "id": "arcot",
+   "name": "Arcot Cloud Estates",
+   "legal": "Arcot Cloud Estates Ltd",
+   "v": "dc",
+   "sub": "Colocation operator",
+   "city": "Chennai",
+   "state": "Tamil Nadu",
+   "emp": "201–500",
+   "rev": "₹600–800 cr",
+   "domain": "arcotcloud.com",
+   "founded": 2014,
+   "blurb": "Four colocation buildings in Ambattur and Siruseri. Air-cooled estate now being retrofitted hall by hall."
+  },
+  {
+   "id": "thermacore",
+   "name": "Thermacore Fluid Systems",
+   "legal": "Thermacore Fluid Systems Ltd",
+   "v": "cdu",
+   "sub": "CDU manufacturer",
+   "city": "Pune",
+   "state": "Maharashtra",
+   "emp": "501–1,000",
+   "rev": "₹700–950 cr",
+   "domain": "thermacorefluid.com",
+   "founded": 2006,
+   "blurb": "Makes coolant distribution units, manifolds and skid-mounted pump sets at Chakan. Supplies three of the five largest colo operators."
+  },
+  {
+   "id": "zephyr",
+   "name": "Zephyr Liquid Cooling",
+   "legal": "Zephyr Liquid Cooling Pvt Ltd",
+   "v": "cdu",
+   "sub": "Direct-to-chip systems",
+   "city": "Bengaluru",
+   "state": "Karnataka",
+   "emp": "51–200",
+   "rev": "₹90–140 cr",
+   "domain": "zephyrlc.io",
+   "founded": 2019,
+   "blurb": "Designs in-row CDUs and cold-plate loops. Assembly outsourced today; own line planned at Hosur."
+  },
+  {
+   "id": "nordvik",
+   "name": "Nordvik Thermal India",
+   "legal": "Nordvik Thermal India Pvt Ltd",
+   "v": "cdu",
+   "sub": "CDU manufacturer (MNC arm)",
+   "city": "Sri City",
+   "state": "Andhra Pradesh",
+   "emp": "201–500",
+   "rev": "₹350–500 cr",
+   "domain": "nordvikthermal.in",
+   "founded": 2015,
+   "blurb": "Indian arm of a Nordic heat-exchange group. Imports CDUs today and is localising assembly."
+  },
+  {
+   "id": "coolantdyn",
+   "name": "Coolant Dynamics Asia",
+   "legal": "Coolant Dynamics Asia Pvt Ltd",
+   "v": "cdu",
+   "sub": "Heat-exchanger OEM",
+   "city": "Ahmedabad",
+   "state": "Gujarat",
+   "emp": "201–500",
+   "rev": "₹260–340 cr",
+   "domain": "coolantdynamics.asia",
+   "founded": 2009,
+   "blurb": "Rear-door heat exchangers and plate exchangers for data halls and process plants."
+  },
+  {
+   "id": "trishul",
+   "name": "Trishul Infra EPC",
+   "legal": "Trishul Infra EPC Ltd",
+   "v": "epc",
+   "sub": "Design-build contractor",
+   "city": "Mumbai",
+   "state": "Maharashtra",
+   "emp": "1,001–5,000",
+   "rev": "₹3,800–4,400 cr",
+   "domain": "trishulinfra.com",
+   "founded": 1994,
+   "blurb": "Design-build contractor with a dedicated mission-critical division. 14 data center buildings delivered."
+  },
+  {
+   "id": "varuna",
+   "name": "Varuna MEP Engineers",
+   "legal": "Varuna MEP Engineers Pvt Ltd",
+   "v": "epc",
+   "sub": "MEP contractor",
+   "city": "Gurugram",
+   "state": "Haryana",
+   "emp": "501–1,000",
+   "rev": "₹600–800 cr",
+   "domain": "varunamep.com",
+   "founded": 2003,
+   "blurb": "MEP packages for data centers, pharma and airports across North India."
+  },
+  {
+   "id": "deccan",
+   "name": "Deccan Turnkey Projects",
+   "legal": "Deccan Turnkey Projects Ltd",
+   "v": "epc",
+   "sub": "Turnkey contractor",
+   "city": "Hyderabad",
+   "state": "Telangana",
+   "emp": "501–1,000",
+   "rev": "₹900–1,100 cr",
+   "domain": "deccanturnkey.in",
+   "founded": 1999,
+   "blurb": "Civil and MEP turnkey contractor. Entered data center work in 2023."
+  },
+  {
+   "id": "kalinga",
+   "name": "Kalinga Engineering & Construction",
+   "legal": "Kalinga Engineering & Construction Ltd",
+   "v": "epc",
+   "sub": "Industrial contractor",
+   "city": "Bhubaneswar",
+   "state": "Odisha",
+   "emp": "1,001–5,000",
+   "rev": "₹1,500–1,900 cr",
+   "domain": "kalingaec.com",
+   "founded": 1988,
+   "blurb": "Process plant and pipeline contractor for steel, power and hydrocarbons in eastern India."
+  },
+  {
+   "id": "saurashtra",
+   "name": "Saurashtra Petrochem",
+   "legal": "Saurashtra Petrochem Ltd",
+   "v": "og",
+   "sub": "Petrochemicals",
+   "city": "Jamnagar",
+   "state": "Gujarat",
+   "emp": "1,001–5,000",
+   "rev": "₹8,000–9,500 cr",
+   "domain": "saurashtrapetrochem.com",
+   "founded": 1991,
+   "blurb": "PTA and aromatics producer. Revamping its oxidation section over 2027–28."
+  },
+  {
+   "id": "mahanadi",
+   "name": "Mahanadi Hydrocarbons",
+   "legal": "Mahanadi Hydrocarbons Ltd",
+   "v": "og",
+   "sub": "Refining",
+   "city": "Paradip",
+   "state": "Odisha",
+   "emp": "1,001–5,000",
+   "rev": "₹21,000–24,000 cr",
+   "domain": "mahanadihydrocarbons.in",
+   "founded": 1998,
+   "blurb": "Coastal refinery, 9 MMTPA. Board has cleared a residue-upgrade expansion."
+  },
+  {
+   "id": "godavari",
+   "name": "Godavari Gas Processing",
+   "legal": "Godavari Gas Processing Co Ltd",
+   "v": "og",
+   "sub": "Gas processing",
+   "city": "Kakinada",
+   "state": "Andhra Pradesh",
+   "emp": "501–1,000",
+   "rev": "₹2,200–2,700 cr",
+   "domain": "godavarigas.in",
+   "founded": 2004,
+   "blurb": "Onshore gas processing and LPG recovery for KG-basin fields."
+  },
+  {
+   "id": "narmada",
+   "name": "Narmada Specialty Chemicals",
+   "legal": "Narmada Specialty Chemicals Ltd",
+   "v": "og",
+   "sub": "Specialty chemicals",
+   "city": "Dahej",
+   "state": "Gujarat",
+   "emp": "501–1,000",
+   "rev": "₹1,100–1,400 cr",
+   "domain": "narmadaspecialty.com",
+   "founded": 2001,
+   "blurb": "Fluorochemicals and agro-intermediates. Greenfield unit planned in Dahej PCPIR."
+  },
+  {
+   "id": "aravalli",
+   "name": "Aravalli Defence Systems",
+   "legal": "Aravalli Defence Systems Ltd",
+   "v": "def",
+   "sub": "Munitions & propellants",
+   "city": "Hyderabad",
+   "state": "Telangana",
+   "emp": "1,001–5,000",
+   "rev": "₹2,600–3,100 cr",
+   "domain": "aravallidefence.in",
+   "founded": 1996,
+   "blurb": "Propellants, warheads and test systems. Expanding into the UP defence corridor."
+  },
+  {
+   "id": "vindhya",
+   "name": "Vindhya Naval Engineering",
+   "legal": "Vindhya Naval Engineering Ltd",
+   "v": "def",
+   "sub": "Shipbuilding & outfitting",
+   "city": "Visakhapatnam",
+   "state": "Andhra Pradesh",
+   "emp": "1,001–5,000",
+   "rev": "₹1,800–2,200 cr",
+   "domain": "vindhyanaval.in",
+   "founded": 1985,
+   "blurb": "Hull blocks, piping modules and outfitting for naval auxiliaries."
+  },
+  {
+   "id": "garuda",
+   "name": "Garuda Aerostructures",
+   "legal": "Garuda Aerostructures Pvt Ltd",
+   "v": "def",
+   "sub": "Aerospace manufacturing",
+   "city": "Bengaluru",
+   "state": "Karnataka",
+   "emp": "501–1,000",
+   "rev": "₹450–600 cr",
+   "domain": "garudaaero.com",
+   "founded": 2008,
+   "blurb": "Machined and sheet-metal aerostructures; adding a surface-treatment plant at Devanahalli."
+  }
+ ],
+ "archetypes": {
+  "dc": [
+   {
+    "key": "dc_delivery",
+    "label": "Head of Data Center Delivery",
+    "titles": [
+     "Head – Data Center Delivery",
+     "VP – Design & Construction",
+     "Director – DC Projects"
+    ],
+    "dept": "Projects",
+    "sen": "VP"
+   },
+   {
+    "key": "dc_mep",
+    "label": "MEP Lead",
+    "titles": [
+     "MEP Lead – Data Centers",
+     "GM – MEP Engineering",
+     "Head – MEP"
+    ],
+    "dept": "Engineering",
+    "sen": "Director"
+   },
+   {
+    "key": "dc_thermal",
+    "label": "Thermal / Liquid Cooling Head",
+    "titles": [
+     "Head – Thermal Engineering",
+     "Principal Engineer – Liquid Cooling",
+     "Director – Mechanical & Cooling"
+    ],
+    "dept": "Engineering",
+    "sen": "Director"
+   },
+   {
+    "key": "dc_proc",
+    "label": "Procurement Director",
+    "titles": [
+     "Director – Procurement",
+     "Head – Strategic Sourcing",
+     "VP – Supply Chain"
+    ],
+    "dept": "Procurement",
+    "sen": "Director"
+   },
+   {
+    "key": "dc_pm",
+    "label": "Project Director (Construction)",
+    "titles": [
+     "Project Director",
+     "Sr. Project Manager – Campus Build"
+    ],
+    "dept": "Projects",
+    "sen": "Manager"
+   }
+  ],
+  "cdu": [
+   {
+    "key": "cdu_ops",
+    "label": "Head of Manufacturing",
+    "titles": [
+     "Head – Manufacturing",
+     "VP – Operations",
+     "Plant Head"
+    ],
+    "dept": "Operations",
+    "sen": "VP"
+   },
+   {
+    "key": "cdu_sourcing",
+    "label": "Sourcing Head",
+    "titles": [
+     "Head – Sourcing",
+     "GM – Supply Chain",
+     "Director – Materials"
+    ],
+    "dept": "Procurement",
+    "sen": "Director"
+   },
+   {
+    "key": "cdu_design",
+    "label": "Design Engineering Lead",
+    "titles": [
+     "Lead – Product Engineering",
+     "Chief Design Engineer",
+     "Head – R&D (Fluid Systems)"
+    ],
+    "dept": "Engineering",
+    "sen": "Director"
+   },
+   {
+    "key": "cdu_quality",
+    "label": "Quality Head",
+    "titles": [
+     "Head – Quality",
+     "GM – QA/QC"
+    ],
+    "dept": "Quality",
+    "sen": "Manager"
+   }
+  ],
+  "epc": [
+   {
+    "key": "epc_pm",
+    "label": "EPC Project Manager",
+    "titles": [
+     "Project Manager – Mission Critical",
+     "Sr. Project Manager",
+     "Project Director"
+    ],
+    "dept": "Projects",
+    "sen": "Manager"
+   },
+   {
+    "key": "epc_piping",
+    "label": "Piping Lead",
+    "titles": [
+     "Lead – Piping Engineering",
+     "Head – Piping & Mechanical",
+     "Chief Engineer – Piping"
+    ],
+    "dept": "Engineering",
+    "sen": "Director"
+   },
+   {
+    "key": "epc_mep",
+    "label": "MEP Design Head",
+    "titles": [
+     "Head – MEP Design",
+     "GM – Building Services"
+    ],
+    "dept": "Engineering",
+    "sen": "Director"
+   },
+   {
+    "key": "epc_proc",
+    "label": "Procurement Manager",
+    "titles": [
+     "GM – Procurement",
+     "Head – Contracts & Procurement",
+     "Procurement Manager – Mechanical"
+    ],
+    "dept": "Procurement",
+    "sen": "Manager"
+   }
+  ],
+  "og": [
+   {
+    "key": "og_projects",
+    "label": "Projects Head",
+    "titles": [
+     "Head – Projects",
+     "ED – Projects",
+     "GM – Capital Projects"
+    ],
+    "dept": "Projects",
+    "sen": "VP"
+   },
+   {
+    "key": "og_piping",
+    "label": "Piping / Mechanical Head",
+    "titles": [
+     "Chief Manager – Piping",
+     "Head – Mechanical Engineering",
+     "DGM – Static Equipment & Piping"
+    ],
+    "dept": "Engineering",
+    "sen": "Director"
+   },
+   {
+    "key": "og_materials",
+    "label": "Materials & Contracts Manager",
+    "titles": [
+     "GM – Materials & Contracts",
+     "Chief Manager – Materials",
+     "Head – Purchase"
+    ],
+    "dept": "Procurement",
+    "sen": "Manager"
+   },
+   {
+    "key": "og_inspection",
+    "label": "Inspection (QA/QC) Head",
+    "titles": [
+     "Head – Inspection",
+     "DGM – QA/QC"
+    ],
+    "dept": "Quality",
+    "sen": "Manager"
+   }
+  ],
+  "def": [
+   {
+    "key": "def_program",
+    "label": "Program Director",
+    "titles": [
+     "Program Director",
+     "ED – New Projects",
+     "GM – Infrastructure Projects"
+    ],
+    "dept": "Projects",
+    "sen": "VP"
+   },
+   {
+    "key": "def_utilities",
+    "label": "Utilities & Piping Head",
+    "titles": [
+     "Head – Utilities & Piping",
+     "DGM – Plant Engineering",
+     "Chief Engineer – Utilities"
+    ],
+    "dept": "Engineering",
+    "sen": "Director"
+   },
+   {
+    "key": "def_materials",
+    "label": "Materials Management Head",
+    "titles": [
+     "Head – Materials Management",
+     "GM – Purchase",
+     "Addl. GM – Procurement"
+    ],
+    "dept": "Procurement",
+    "sen": "Manager"
+   },
+   {
+    "key": "def_qa",
+    "label": "Quality Assurance Head",
+    "titles": [
+     "Head – Quality Assurance",
+     "DGM – QA"
+    ],
+    "dept": "Quality",
+    "sen": "Manager"
+   }
+  ]
+ },
+ "contacts": [
+  {
+   "id": "p_vayuna_dc_delivery",
+   "companyId": "vayuna",
+   "arch": "dc_delivery",
+   "name": "Pooja Deshpande",
+   "title": "VP – Design & Construction",
+   "dept": "Projects",
+   "seniority": "VP",
+   "email": "pooja.deshpande@vayunadataparks.in",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/pooja-deshpande-af7141",
+   "city": "Mumbai",
+   "tenureY": 9,
+   "confidence": 88
+  },
+  {
+   "id": "p_vayuna_dc_mep",
+   "companyId": "vayuna",
+   "arch": "dc_mep",
+   "name": "Rajesh Bhatt",
+   "title": "GM – MEP Engineering",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "rajesh.bhatt@vayunadataparks.in",
+   "emailStatus": "catch-all",
+   "phone": null,
+   "linkedin": "linkedin.com/in/rajesh-bhatt-134f892",
+   "city": "Mumbai",
+   "tenureY": 3,
+   "confidence": 75
+  },
+  {
+   "id": "p_vayuna_dc_thermal",
+   "companyId": "vayuna",
+   "arch": "dc_thermal",
+   "name": "Revathi Bhatt",
+   "title": "Principal Engineer – Liquid Cooling",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "rbhatt@vayunadataparks.in",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/revathi-bhatt-1da8926",
+   "city": "Mumbai",
+   "tenureY": 6,
+   "confidence": 95
+  },
+  {
+   "id": "p_vayuna_dc_proc",
+   "companyId": "vayuna",
+   "arch": "dc_proc",
+   "name": "Ishita Mukherjee",
+   "title": "Head – Strategic Sourcing",
+   "dept": "Procurement",
+   "seniority": "Director",
+   "email": "ishita.mukherjee@vayunadataparks.in",
+   "emailStatus": "catch-all",
+   "phone": "+91 9812• •••72",
+   "linkedin": "linkedin.com/in/ishita-mukherjee-26c7455",
+   "city": "Mumbai",
+   "tenureY": 9,
+   "confidence": 61
+  },
+  {
+   "id": "p_vayuna_dc_pm",
+   "companyId": "vayuna",
+   "arch": "dc_pm",
+   "name": "Nandini Iyer",
+   "title": "Project Director",
+   "dept": "Projects",
+   "seniority": "Manager",
+   "email": "nandini.iyer@vayunadataparks.in",
+   "emailStatus": "verified",
+   "phone": "+91 9789• •••72",
+   "linkedin": "linkedin.com/in/nandini-iyer-2656852",
+   "city": "Mumbai",
+   "tenureY": 6,
+   "confidence": 97
+  },
+  {
+   "id": "p_kaveri_dc_delivery",
+   "companyId": "kaveri",
+   "arch": "dc_delivery",
+   "name": "Bhavna Mehta",
+   "title": "VP – Design & Construction",
+   "dept": "Projects",
+   "seniority": "VP",
+   "email": null,
+   "emailStatus": "not found",
+   "phone": null,
+   "linkedin": "linkedin.com/in/bhavna-mehta-16d7926",
+   "city": "Chennai",
+   "tenureY": 8,
+   "confidence": 40
+  },
+  {
+   "id": "p_kaveri_dc_mep",
+   "companyId": "kaveri",
+   "arch": "dc_mep",
+   "name": "Yogesh Kulkarni",
+   "title": "MEP Lead – Data Centers",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "yogesh.kulkarni@kavericolo.com",
+   "emailStatus": "verified",
+   "phone": "+91 9791• •••65",
+   "linkedin": "linkedin.com/in/yogesh-kulkarni-1613955",
+   "city": "Chennai",
+   "tenureY": 8,
+   "confidence": 98
+  },
+  {
+   "id": "p_kaveri_dc_thermal",
+   "companyId": "kaveri",
+   "arch": "dc_thermal",
+   "name": "Meenakshi Mishra",
+   "title": "Director – Mechanical & Cooling",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "meenakshi.mishra@kavericolo.com",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/meenakshi-mishra-186f825",
+   "city": "Chennai",
+   "tenureY": 3,
+   "confidence": 95
+  },
+  {
+   "id": "p_kaveri_dc_proc",
+   "companyId": "kaveri",
+   "arch": "dc_proc",
+   "name": "Ishita Naidu",
+   "title": "VP – Supply Chain",
+   "dept": "Procurement",
+   "seniority": "Director",
+   "email": "ishita.naidu@kavericolo.com",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/ishita-naidu-1aca475",
+   "city": "Chennai",
+   "tenureY": 4,
+   "confidence": 92
+  },
+  {
+   "id": "p_kaveri_dc_pm",
+   "companyId": "kaveri",
+   "arch": "dc_pm",
+   "name": "Sneha Banerjee",
+   "title": "Project Director",
+   "dept": "Projects",
+   "seniority": "Manager",
+   "email": "sneha.banerjee@kavericolo.com",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/sneha-banerjee-fa9177",
+   "city": "Chennai",
+   "tenureY": 2,
+   "confidence": 99
+  },
+  {
+   "id": "p_northgrid_dc_delivery",
+   "companyId": "northgrid",
+   "arch": "dc_delivery",
+   "name": "Tanvi Mukherjee",
+   "title": "Head – Data Center Delivery",
+   "dept": "Projects",
+   "seniority": "VP",
+   "email": "tmukherjee@northgridhyperscale.in",
+   "emailStatus": "verified",
+   "phone": "+91 9750• •••28",
+   "linkedin": "linkedin.com/in/tanvi-mukherjee-1e55555",
+   "city": "Noida",
+   "tenureY": 7,
+   "confidence": 97
+  },
+  {
+   "id": "p_northgrid_dc_mep",
+   "companyId": "northgrid",
+   "arch": "dc_mep",
+   "name": "Aparna Agarwal",
+   "title": "MEP Lead – Data Centers",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "aparna.agarwal@northgridhyperscale.in",
+   "emailStatus": "catch-all",
+   "phone": "+91 9959• •••37",
+   "linkedin": "linkedin.com/in/aparna-agarwal-cf7242",
+   "city": "Noida",
+   "tenureY": 8,
+   "confidence": 65
+  },
+  {
+   "id": "p_northgrid_dc_thermal",
+   "companyId": "northgrid",
+   "arch": "dc_thermal",
+   "name": "Ramesh Deshpande",
+   "title": "Principal Engineer – Liquid Cooling",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "ramesh.deshpande@northgridhyperscale.in",
+   "emailStatus": "verified",
+   "phone": "+91 9814• •••53",
+   "linkedin": "linkedin.com/in/ramesh-deshpande-10af661",
+   "city": "Noida",
+   "tenureY": 5,
+   "confidence": 98
+  },
+  {
+   "id": "p_northgrid_dc_proc",
+   "companyId": "northgrid",
+   "arch": "dc_proc",
+   "name": "Imran Bhatt",
+   "title": "Head – Strategic Sourcing",
+   "dept": "Procurement",
+   "seniority": "Director",
+   "email": null,
+   "emailStatus": "not found",
+   "phone": "+91 9890• •••15",
+   "linkedin": "linkedin.com/in/imran-bhatt-241a369",
+   "city": "Noida",
+   "tenureY": 4,
+   "confidence": 33
+  },
+  {
+   "id": "p_northgrid_dc_pm",
+   "companyId": "northgrid",
+   "arch": "dc_pm",
+   "name": "Karthik Joshi",
+   "title": "Project Director",
+   "dept": "Projects",
+   "seniority": "Manager",
+   "email": "karthik.joshi@northgridhyperscale.in",
+   "emailStatus": "verified",
+   "phone": "+91 9862• •••11",
+   "linkedin": "linkedin.com/in/karthik-joshi-714507",
+   "city": "Noida",
+   "tenureY": 7,
+   "confidence": 94
+  },
+  {
+   "id": "p_sahyadri_dc_delivery",
+   "companyId": "sahyadri",
+   "arch": "dc_delivery",
+   "name": "Imran Kapoor",
+   "title": "Director – DC Projects",
+   "dept": "Projects",
+   "seniority": "VP",
+   "email": "imran.kapoor@sahyadridc.in",
+   "emailStatus": "verified",
+   "phone": "+91 9870• •••28",
+   "linkedin": "linkedin.com/in/imran-kapoor-1060351",
+   "city": "Pune",
+   "tenureY": 4,
+   "confidence": 90
+  },
+  {
+   "id": "p_sahyadri_dc_mep",
+   "companyId": "sahyadri",
+   "arch": "dc_mep",
+   "name": "Gaurav Pandey",
+   "title": "Head – MEP",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "gaurav.pandey@sahyadridc.in",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/gaurav-pandey-16a1957",
+   "city": "Pune",
+   "tenureY": 2,
+   "confidence": 96
+  },
+  {
+   "id": "p_sahyadri_dc_thermal",
+   "companyId": "sahyadri",
+   "arch": "dc_thermal",
+   "name": "Yogesh Agarwal",
+   "title": "Head – Thermal Engineering",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "yagarwal@sahyadridc.in",
+   "emailStatus": "catch-all",
+   "phone": null,
+   "linkedin": "linkedin.com/in/yogesh-agarwal-d1a350",
+   "city": "Pune",
+   "tenureY": 6,
+   "confidence": 73
+  },
+  {
+   "id": "p_sahyadri_dc_proc",
+   "companyId": "sahyadri",
+   "arch": "dc_proc",
+   "name": "Vikram Sinha",
+   "title": "Head – Strategic Sourcing",
+   "dept": "Procurement",
+   "seniority": "Director",
+   "email": "vsinha@sahyadridc.in",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/vikram-sinha-1783118",
+   "city": "Pune",
+   "tenureY": 9,
+   "confidence": 90
+  },
+  {
+   "id": "p_sahyadri_dc_pm",
+   "companyId": "sahyadri",
+   "arch": "dc_pm",
+   "name": "Rohit Pandey",
+   "title": "Sr. Project Manager – Campus Build",
+   "dept": "Projects",
+   "seniority": "Manager",
+   "email": null,
+   "emailStatus": "not found",
+   "phone": "+91 9845• •••74",
+   "linkedin": "linkedin.com/in/rohit-pandey-251c146",
+   "city": "Pune",
+   "tenureY": 8,
+   "confidence": 33
+  },
+  {
+   "id": "p_tidewater_dc_delivery",
+   "companyId": "tidewater",
+   "arch": "dc_delivery",
+   "name": "Sandeep Dutta",
+   "title": "VP – Design & Construction",
+   "dept": "Projects",
+   "seniority": "VP",
+   "email": "sandeepd@tidewaterdigital.in",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/sandeep-dutta-3f5112",
+   "city": "Visakhapatnam",
+   "tenureY": 9,
+   "confidence": 89
+  },
+  {
+   "id": "p_tidewater_dc_mep",
+   "companyId": "tidewater",
+   "arch": "dc_mep",
+   "name": "Shreya Mehta",
+   "title": "Head – MEP",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "shreya.mehta@tidewaterdigital.in",
+   "emailStatus": "verified",
+   "phone": "+91 9910• •••90",
+   "linkedin": "linkedin.com/in/shreya-mehta-1717487",
+   "city": "Visakhapatnam",
+   "tenureY": 9,
+   "confidence": 96
+  },
+  {
+   "id": "p_tidewater_dc_thermal",
+   "companyId": "tidewater",
+   "arch": "dc_thermal",
+   "name": "Aparna Pandey",
+   "title": "Principal Engineer – Liquid Cooling",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "apandey@tidewaterdigital.in",
+   "emailStatus": "catch-all",
+   "phone": "+91 9053• •••71",
+   "linkedin": "linkedin.com/in/aparna-pandey-13a1647",
+   "city": "Visakhapatnam",
+   "tenureY": 7,
+   "confidence": 66
+  },
+  {
+   "id": "p_tidewater_dc_proc",
+   "companyId": "tidewater",
+   "arch": "dc_proc",
+   "name": "Pooja Chatterjee",
+   "title": "Director – Procurement",
+   "dept": "Procurement",
+   "seniority": "Director",
+   "email": "pooja.chatterjee@tidewaterdigital.in",
+   "emailStatus": "verified",
+   "phone": "+91 9888• •••13",
+   "linkedin": "linkedin.com/in/pooja-chatterjee-241d948",
+   "city": "Visakhapatnam",
+   "tenureY": 6,
+   "confidence": 98
+  },
+  {
+   "id": "p_tidewater_dc_pm",
+   "companyId": "tidewater",
+   "arch": "dc_pm",
+   "name": "Dinesh Menon",
+   "title": "Sr. Project Manager – Campus Build",
+   "dept": "Projects",
+   "seniority": "Manager",
+   "email": "dinesh.menon@tidewaterdigital.in",
+   "emailStatus": "verified",
+   "phone": "+91 9959• •••23",
+   "linkedin": "linkedin.com/in/dinesh-menon-21c1188",
+   "city": "Visakhapatnam",
+   "tenureY": 1,
+   "confidence": 93
+  },
+  {
+   "id": "p_indusedge_dc_delivery",
+   "companyId": "indusedge",
+   "arch": "dc_delivery",
+   "name": "Sunita Rao",
+   "title": "Head – Data Center Delivery",
+   "dept": "Projects",
+   "seniority": "VP",
+   "email": "srao@indusedgecompute.ai",
+   "emailStatus": "verified",
+   "phone": "+91 9033• •••22",
+   "linkedin": "linkedin.com/in/sunita-rao-22a1161",
+   "city": "Hyderabad",
+   "tenureY": 8,
+   "confidence": 96
+  },
+  {
+   "id": "p_indusedge_dc_mep",
+   "companyId": "indusedge",
+   "arch": "dc_mep",
+   "name": "Sneha Saxena",
+   "title": "Head – MEP",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "ssaxena@indusedgecompute.ai",
+   "emailStatus": "catch-all",
+   "phone": "+91 9896• •••15",
+   "linkedin": "linkedin.com/in/sneha-saxena-1526623",
+   "city": "Hyderabad",
+   "tenureY": 4,
+   "confidence": 67
+  },
+  {
+   "id": "p_indusedge_dc_thermal",
+   "companyId": "indusedge",
+   "arch": "dc_thermal",
+   "name": "Yogesh Mukherjee",
+   "title": "Director – Mechanical & Cooling",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "yogesh.mukherjee@indusedgecompute.ai",
+   "emailStatus": "verified",
+   "phone": "+91 9828• •••81",
+   "linkedin": "linkedin.com/in/yogesh-mukherjee-157a620",
+   "city": "Hyderabad",
+   "tenureY": 7,
+   "confidence": 93
+  },
+  {
+   "id": "p_indusedge_dc_proc",
+   "companyId": "indusedge",
+   "arch": "dc_proc",
+   "name": "Aparna Krishnan",
+   "title": "Director – Procurement",
+   "dept": "Procurement",
+   "seniority": "Director",
+   "email": "aparna.krishnan@indusedgecompute.ai",
+   "emailStatus": "catch-all",
+   "phone": "+91 9980• •••87",
+   "linkedin": "linkedin.com/in/aparna-krishnan-2295918",
+   "city": "Hyderabad",
+   "tenureY": 1,
+   "confidence": 65
+  },
+  {
+   "id": "p_indusedge_dc_pm",
+   "companyId": "indusedge",
+   "arch": "dc_pm",
+   "name": "Pooja Mukherjee",
+   "title": "Sr. Project Manager – Campus Build",
+   "dept": "Projects",
+   "seniority": "Manager",
+   "email": "poojam@indusedgecompute.ai",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/pooja-mukherjee-1a8e782",
+   "city": "Hyderabad",
+   "tenureY": 1,
+   "confidence": 95
+  },
+  {
+   "id": "p_arcot_dc_delivery",
+   "companyId": "arcot",
+   "arch": "dc_delivery",
+   "name": "Venkat Patil",
+   "title": "VP – Design & Construction",
+   "dept": "Projects",
+   "seniority": "VP",
+   "email": "vpatil@arcotcloud.com",
+   "emailStatus": "verified",
+   "phone": "+91 9933• •••97",
+   "linkedin": "linkedin.com/in/venkat-patil-1e42998",
+   "city": "Chennai",
+   "tenureY": 9,
+   "confidence": 88
+  },
+  {
+   "id": "p_arcot_dc_mep",
+   "companyId": "arcot",
+   "arch": "dc_mep",
+   "name": "Bhavna Kulkarni",
+   "title": "GM – MEP Engineering",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "bhavnak@arcotcloud.com",
+   "emailStatus": "verified",
+   "phone": "+91 9048• •••75",
+   "linkedin": "linkedin.com/in/bhavna-kulkarni-1fc6400",
+   "city": "Chennai",
+   "tenureY": 8,
+   "confidence": 89
+  },
+  {
+   "id": "p_arcot_dc_thermal",
+   "companyId": "arcot",
+   "arch": "dc_thermal",
+   "name": "Sneha Menon",
+   "title": "Head – Thermal Engineering",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": null,
+   "emailStatus": "not found",
+   "phone": "+91 9870• •••99",
+   "linkedin": "linkedin.com/in/sneha-menon-15af438",
+   "city": "Chennai",
+   "tenureY": 8,
+   "confidence": 37
+  },
+  {
+   "id": "p_arcot_dc_proc",
+   "companyId": "arcot",
+   "arch": "dc_proc",
+   "name": "Bhavna Pillai",
+   "title": "Director – Procurement",
+   "dept": "Procurement",
+   "seniority": "Director",
+   "email": "bhavnap@arcotcloud.com",
+   "emailStatus": "verified",
+   "phone": "+91 9983• •••69",
+   "linkedin": "linkedin.com/in/bhavna-pillai-1b71406",
+   "city": "Chennai",
+   "tenureY": 4,
+   "confidence": 88
+  },
+  {
+   "id": "p_arcot_dc_pm",
+   "companyId": "arcot",
+   "arch": "dc_pm",
+   "name": "Nikhil Kulkarni",
+   "title": "Project Director",
+   "dept": "Projects",
+   "seniority": "Manager",
+   "email": "nkulkarni@arcotcloud.com",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/nikhil-kulkarni-ad9895",
+   "city": "Chennai",
+   "tenureY": 6,
+   "confidence": 96
+  },
+  {
+   "id": "p_thermacore_cdu_ops",
+   "companyId": "thermacore",
+   "arch": "cdu_ops",
+   "name": "Yogesh Iyer",
+   "title": "Plant Head",
+   "dept": "Operations",
+   "seniority": "VP",
+   "email": "yogeshi@thermacorefluid.com",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/yogesh-iyer-1373373",
+   "city": "Pune",
+   "tenureY": 3,
+   "confidence": 90
+  },
+  {
+   "id": "p_thermacore_cdu_sourcing",
+   "companyId": "thermacore",
+   "arch": "cdu_sourcing",
+   "name": "Yogesh Menon",
+   "title": "GM – Supply Chain",
+   "dept": "Procurement",
+   "seniority": "Director",
+   "email": "ymenon@thermacorefluid.com",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/yogesh-menon-80a826",
+   "city": "Pune",
+   "tenureY": 6,
+   "confidence": 89
+  },
+  {
+   "id": "p_thermacore_cdu_design",
+   "companyId": "thermacore",
+   "arch": "cdu_design",
+   "name": "Kavita Subramanian",
+   "title": "Lead – Product Engineering",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "kavitas@thermacorefluid.com",
+   "emailStatus": "catch-all",
+   "phone": "+91 9973• •••60",
+   "linkedin": "linkedin.com/in/kavita-subramanian-f9c202",
+   "city": "Pune",
+   "tenureY": 7,
+   "confidence": 73
+  },
+  {
+   "id": "p_thermacore_cdu_quality",
+   "companyId": "thermacore",
+   "arch": "cdu_quality",
+   "name": "Revathi Banerjee",
+   "title": "Head – Quality",
+   "dept": "Quality",
+   "seniority": "Manager",
+   "email": "revathi.banerjee@thermacorefluid.com",
+   "emailStatus": "verified",
+   "phone": "+91 9028• •••71",
+   "linkedin": "linkedin.com/in/revathi-banerjee-117b745",
+   "city": "Pune",
+   "tenureY": 3,
+   "confidence": 90
+  },
+  {
+   "id": "p_zephyr_cdu_ops",
+   "companyId": "zephyr",
+   "arch": "cdu_ops",
+   "name": "Imran Dutta",
+   "title": "Plant Head",
+   "dept": "Operations",
+   "seniority": "VP",
+   "email": null,
+   "emailStatus": "not found",
+   "phone": "+91 9037• •••37",
+   "linkedin": "linkedin.com/in/imran-dutta-212f870",
+   "city": "Bengaluru",
+   "tenureY": 6,
+   "confidence": 38
+  },
+  {
+   "id": "p_zephyr_cdu_sourcing",
+   "companyId": "zephyr",
+   "arch": "cdu_sourcing",
+   "name": "Nikhil Nair",
+   "title": "Head – Sourcing",
+   "dept": "Procurement",
+   "seniority": "Director",
+   "email": "nnair@zephyrlc.io",
+   "emailStatus": "verified",
+   "phone": "+91 9988• •••81",
+   "linkedin": "linkedin.com/in/nikhil-nair-a2d921",
+   "city": "Bengaluru",
+   "tenureY": 3,
+   "confidence": 95
+  },
+  {
+   "id": "p_zephyr_cdu_design",
+   "companyId": "zephyr",
+   "arch": "cdu_design",
+   "name": "Anjali Qureshi",
+   "title": "Head – R&D (Fluid Systems)",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "anjali.qureshi@zephyrlc.io",
+   "emailStatus": "verified",
+   "phone": "+91 9743• •••47",
+   "linkedin": "linkedin.com/in/anjali-qureshi-1e51744",
+   "city": "Bengaluru",
+   "tenureY": 4,
+   "confidence": 96
+  },
+  {
+   "id": "p_zephyr_cdu_quality",
+   "companyId": "zephyr",
+   "arch": "cdu_quality",
+   "name": "Zoya Deshpande",
+   "title": "Head – Quality",
+   "dept": "Quality",
+   "seniority": "Manager",
+   "email": null,
+   "emailStatus": "not found",
+   "phone": null,
+   "linkedin": "linkedin.com/in/zoya-deshpande-1021124",
+   "city": "Bengaluru",
+   "tenureY": 1,
+   "confidence": 48
+  },
+  {
+   "id": "p_nordvik_cdu_ops",
+   "companyId": "nordvik",
+   "arch": "cdu_ops",
+   "name": "Madhuri Saxena",
+   "title": "VP – Operations",
+   "dept": "Operations",
+   "seniority": "VP",
+   "email": "madhuri.saxena@nordvikthermal.in",
+   "emailStatus": "catch-all",
+   "phone": "+91 9785• •••10",
+   "linkedin": "linkedin.com/in/madhuri-saxena-aed888",
+   "city": "Sri City",
+   "tenureY": 4,
+   "confidence": 77
+  },
+  {
+   "id": "p_nordvik_cdu_sourcing",
+   "companyId": "nordvik",
+   "arch": "cdu_sourcing",
+   "name": "Sneha Shetty",
+   "title": "Director – Materials",
+   "dept": "Procurement",
+   "seniority": "Director",
+   "email": "sneha.shetty@nordvikthermal.in",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/sneha-shetty-2309712",
+   "city": "Sri City",
+   "tenureY": 9,
+   "confidence": 98
+  },
+  {
+   "id": "p_nordvik_cdu_design",
+   "companyId": "nordvik",
+   "arch": "cdu_design",
+   "name": "Arvind Dutta",
+   "title": "Head – R&D (Fluid Systems)",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "arvind.dutta@nordvikthermal.in",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/arvind-dutta-156b305",
+   "city": "Sri City",
+   "tenureY": 8,
+   "confidence": 93
+  },
+  {
+   "id": "p_nordvik_cdu_quality",
+   "companyId": "nordvik",
+   "arch": "cdu_quality",
+   "name": "Shalini Hegde",
+   "title": "Head – Quality",
+   "dept": "Quality",
+   "seniority": "Manager",
+   "email": "shegde@nordvikthermal.in",
+   "emailStatus": "verified",
+   "phone": "+91 9044• •••22",
+   "linkedin": "linkedin.com/in/shalini-hegde-132a231",
+   "city": "Sri City",
+   "tenureY": 5,
+   "confidence": 96
+  },
+  {
+   "id": "p_coolantdyn_cdu_ops",
+   "companyId": "coolantdyn",
+   "arch": "cdu_ops",
+   "name": "Shalini Thomas",
+   "title": "Plant Head",
+   "dept": "Operations",
+   "seniority": "VP",
+   "email": "shalini.thomas@coolantdynamics.asia",
+   "emailStatus": "verified",
+   "phone": "+91 9979• •••13",
+   "linkedin": "linkedin.com/in/shalini-thomas-4cf246",
+   "city": "Ahmedabad",
+   "tenureY": 8,
+   "confidence": 97
+  },
+  {
+   "id": "p_coolantdyn_cdu_sourcing",
+   "companyId": "coolantdyn",
+   "arch": "cdu_sourcing",
+   "name": "Ishita Joshi",
+   "title": "Director – Materials",
+   "dept": "Procurement",
+   "seniority": "Director",
+   "email": "ijoshi@coolantdynamics.asia",
+   "emailStatus": "verified",
+   "phone": "+91 9949• •••20",
+   "linkedin": "linkedin.com/in/ishita-joshi-f2d802",
+   "city": "Ahmedabad",
+   "tenureY": 7,
+   "confidence": 88
+  },
+  {
+   "id": "p_coolantdyn_cdu_design",
+   "companyId": "coolantdyn",
+   "arch": "cdu_design",
+   "name": "Vikram Iyer",
+   "title": "Lead – Product Engineering",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "vikram.iyer@coolantdynamics.asia",
+   "emailStatus": "verified",
+   "phone": "+91 9013• •••90",
+   "linkedin": "linkedin.com/in/vikram-iyer-1bdd746",
+   "city": "Ahmedabad",
+   "tenureY": 8,
+   "confidence": 90
+  },
+  {
+   "id": "p_coolantdyn_cdu_quality",
+   "companyId": "coolantdyn",
+   "arch": "cdu_quality",
+   "name": "Shalini Nair",
+   "title": "GM – QA/QC",
+   "dept": "Quality",
+   "seniority": "Manager",
+   "email": "shalini.nair@coolantdynamics.asia",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/shalini-nair-1522461",
+   "city": "Ahmedabad",
+   "tenureY": 8,
+   "confidence": 96
+  },
+  {
+   "id": "p_trishul_epc_pm",
+   "companyId": "trishul",
+   "arch": "epc_pm",
+   "name": "Abhijit Agarwal",
+   "title": "Project Manager – Mission Critical",
+   "dept": "Projects",
+   "seniority": "Manager",
+   "email": "abhijit.agarwal@trishulinfra.com",
+   "emailStatus": "verified",
+   "phone": "+91 9712• •••47",
+   "linkedin": "linkedin.com/in/abhijit-agarwal-208e911",
+   "city": "Mumbai",
+   "tenureY": 4,
+   "confidence": 89
+  },
+  {
+   "id": "p_trishul_epc_piping",
+   "companyId": "trishul",
+   "arch": "epc_piping",
+   "name": "Rohit Nair",
+   "title": "Chief Engineer – Piping",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": null,
+   "emailStatus": "not found",
+   "phone": "+91 9024• •••98",
+   "linkedin": "linkedin.com/in/rohit-nair-26a3504",
+   "city": "Mumbai",
+   "tenureY": 7,
+   "confidence": 43
+  },
+  {
+   "id": "p_trishul_epc_mep",
+   "companyId": "trishul",
+   "arch": "epc_mep",
+   "name": "Pooja Shetty",
+   "title": "Head – MEP Design",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "pshetty@trishulinfra.com",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/pooja-shetty-1b8e397",
+   "city": "Mumbai",
+   "tenureY": 1,
+   "confidence": 96
+  },
+  {
+   "id": "p_trishul_epc_proc",
+   "companyId": "trishul",
+   "arch": "epc_proc",
+   "name": "Shreya Patil",
+   "title": "Procurement Manager – Mechanical",
+   "dept": "Procurement",
+   "seniority": "Manager",
+   "email": "spatil@trishulinfra.com",
+   "emailStatus": "verified",
+   "phone": "+91 9859• •••20",
+   "linkedin": "linkedin.com/in/shreya-patil-4a8740",
+   "city": "Mumbai",
+   "tenureY": 9,
+   "confidence": 97
+  },
+  {
+   "id": "p_varuna_epc_pm",
+   "companyId": "varuna",
+   "arch": "epc_pm",
+   "name": "Aparna Banerjee",
+   "title": "Sr. Project Manager",
+   "dept": "Projects",
+   "seniority": "Manager",
+   "email": "aparna.banerjee@varunamep.com",
+   "emailStatus": "verified",
+   "phone": "+91 9820• •••85",
+   "linkedin": "linkedin.com/in/aparna-banerjee-2163923",
+   "city": "Gurugram",
+   "tenureY": 2,
+   "confidence": 96
+  },
+  {
+   "id": "p_varuna_epc_piping",
+   "companyId": "varuna",
+   "arch": "epc_piping",
+   "name": "Shreya Joshi",
+   "title": "Chief Engineer – Piping",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "shreya.joshi@varunamep.com",
+   "emailStatus": "verified",
+   "phone": "+91 9096• •••39",
+   "linkedin": "linkedin.com/in/shreya-joshi-1b89629",
+   "city": "Gurugram",
+   "tenureY": 2,
+   "confidence": 94
+  },
+  {
+   "id": "p_varuna_epc_mep",
+   "companyId": "varuna",
+   "arch": "epc_mep",
+   "name": "Vikram Pandey",
+   "title": "Head – MEP Design",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "vikram.pandey@varunamep.com",
+   "emailStatus": "verified",
+   "phone": "+91 9753• •••73",
+   "linkedin": "linkedin.com/in/vikram-pandey-2440239",
+   "city": "Gurugram",
+   "tenureY": 5,
+   "confidence": 96
+  },
+  {
+   "id": "p_varuna_epc_proc",
+   "companyId": "varuna",
+   "arch": "epc_proc",
+   "name": "Nandini Chatterjee",
+   "title": "GM – Procurement",
+   "dept": "Procurement",
+   "seniority": "Manager",
+   "email": "nandini.chatterjee@varunamep.com",
+   "emailStatus": "verified",
+   "phone": "+91 9985• •••86",
+   "linkedin": "linkedin.com/in/nandini-chatterjee-12d4742",
+   "city": "Gurugram",
+   "tenureY": 2,
+   "confidence": 96
+  },
+  {
+   "id": "p_deccan_epc_pm",
+   "companyId": "deccan",
+   "arch": "epc_pm",
+   "name": "Kavita Kapoor",
+   "title": "Project Director",
+   "dept": "Projects",
+   "seniority": "Manager",
+   "email": "kkapoor@deccanturnkey.in",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/kavita-kapoor-13f4447",
+   "city": "Hyderabad",
+   "tenureY": 9,
+   "confidence": 94
+  },
+  {
+   "id": "p_deccan_epc_piping",
+   "companyId": "deccan",
+   "arch": "epc_piping",
+   "name": "Suresh Dutta",
+   "title": "Chief Engineer – Piping",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "suresh.dutta@deccanturnkey.in",
+   "emailStatus": "verified",
+   "phone": "+91 9959• •••40",
+   "linkedin": "linkedin.com/in/suresh-dutta-95b448",
+   "city": "Hyderabad",
+   "tenureY": 5,
+   "confidence": 90
+  },
+  {
+   "id": "p_deccan_epc_mep",
+   "companyId": "deccan",
+   "arch": "epc_mep",
+   "name": "Suresh Mehta",
+   "title": "GM – Building Services",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "suresh.mehta@deccanturnkey.in",
+   "emailStatus": "verified",
+   "phone": "+91 9048• •••77",
+   "linkedin": "linkedin.com/in/suresh-mehta-2591802",
+   "city": "Hyderabad",
+   "tenureY": 6,
+   "confidence": 99
+  },
+  {
+   "id": "p_deccan_epc_proc",
+   "companyId": "deccan",
+   "arch": "epc_proc",
+   "name": "Arvind Hegde",
+   "title": "Head – Contracts & Procurement",
+   "dept": "Procurement",
+   "seniority": "Manager",
+   "email": "arvind.hegde@deccanturnkey.in",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/arvind-hegde-1ec6822",
+   "city": "Hyderabad",
+   "tenureY": 7,
+   "confidence": 88
+  },
+  {
+   "id": "p_kalinga_epc_pm",
+   "companyId": "kalinga",
+   "arch": "epc_pm",
+   "name": "Sneha Kulkarni",
+   "title": "Project Manager – Mission Critical",
+   "dept": "Projects",
+   "seniority": "Manager",
+   "email": "sneha.kulkarni@kalingaec.com",
+   "emailStatus": "catch-all",
+   "phone": "+91 9872• •••41",
+   "linkedin": "linkedin.com/in/sneha-kulkarni-1901783",
+   "city": "Bhubaneswar",
+   "tenureY": 9,
+   "confidence": 62
+  },
+  {
+   "id": "p_kalinga_epc_piping",
+   "companyId": "kalinga",
+   "arch": "epc_piping",
+   "name": "Kavita Naidu",
+   "title": "Head – Piping & Mechanical",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "kavitan@kalingaec.com",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/kavita-naidu-12f3967",
+   "city": "Bhubaneswar",
+   "tenureY": 3,
+   "confidence": 92
+  },
+  {
+   "id": "p_kalinga_epc_mep",
+   "companyId": "kalinga",
+   "arch": "epc_mep",
+   "name": "Ramesh Naidu",
+   "title": "GM – Building Services",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "rameshn@kalingaec.com",
+   "emailStatus": "verified",
+   "phone": "+91 9011• •••69",
+   "linkedin": "linkedin.com/in/ramesh-naidu-1aa4608",
+   "city": "Bhubaneswar",
+   "tenureY": 9,
+   "confidence": 92
+  },
+  {
+   "id": "p_kalinga_epc_proc",
+   "companyId": "kalinga",
+   "arch": "epc_proc",
+   "name": "Arvind Chatterjee",
+   "title": "Head – Contracts & Procurement",
+   "dept": "Procurement",
+   "seniority": "Manager",
+   "email": "arvindc@kalingaec.com",
+   "emailStatus": "verified",
+   "phone": "+91 9764• •••35",
+   "linkedin": "linkedin.com/in/arvind-chatterjee-1943249",
+   "city": "Bhubaneswar",
+   "tenureY": 8,
+   "confidence": 93
+  },
+  {
+   "id": "p_saurashtra_og_projects",
+   "companyId": "saurashtra",
+   "arch": "og_projects",
+   "name": "Anjali Iyer",
+   "title": "Head – Projects",
+   "dept": "Projects",
+   "seniority": "VP",
+   "email": "anjali.iyer@saurashtrapetrochem.com",
+   "emailStatus": "catch-all",
+   "phone": "+91 9087• •••56",
+   "linkedin": "linkedin.com/in/anjali-iyer-223c604",
+   "city": "Jamnagar",
+   "tenureY": 7,
+   "confidence": 66
+  },
+  {
+   "id": "p_saurashtra_og_piping",
+   "companyId": "saurashtra",
+   "arch": "og_piping",
+   "name": "Arvind Qureshi",
+   "title": "Head – Mechanical Engineering",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": null,
+   "emailStatus": "not found",
+   "phone": null,
+   "linkedin": "linkedin.com/in/arvind-qureshi-1cd1608",
+   "city": "Jamnagar",
+   "tenureY": 1,
+   "confidence": 37
+  },
+  {
+   "id": "p_saurashtra_og_materials",
+   "companyId": "saurashtra",
+   "arch": "og_materials",
+   "name": "Nikhil Joshi",
+   "title": "GM – Materials & Contracts",
+   "dept": "Procurement",
+   "seniority": "Manager",
+   "email": "nikhilj@saurashtrapetrochem.com",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/nikhil-joshi-122b450",
+   "city": "Jamnagar",
+   "tenureY": 3,
+   "confidence": 94
+  },
+  {
+   "id": "p_saurashtra_og_inspection",
+   "companyId": "saurashtra",
+   "arch": "og_inspection",
+   "name": "Madhuri Agarwal",
+   "title": "Head – Inspection",
+   "dept": "Quality",
+   "seniority": "Manager",
+   "email": "madhuri.agarwal@saurashtrapetrochem.com",
+   "emailStatus": "verified",
+   "phone": "+91 9023• •••10",
+   "linkedin": "linkedin.com/in/madhuri-agarwal-cc8715",
+   "city": "Jamnagar",
+   "tenureY": 9,
+   "confidence": 90
+  },
+  {
+   "id": "p_mahanadi_og_projects",
+   "companyId": "mahanadi",
+   "arch": "og_projects",
+   "name": "Meenakshi Qureshi",
+   "title": "Head – Projects",
+   "dept": "Projects",
+   "seniority": "VP",
+   "email": "meenakshi.qureshi@mahanadihydrocarbons.in",
+   "emailStatus": "verified",
+   "phone": "+91 9896• •••55",
+   "linkedin": "linkedin.com/in/meenakshi-qureshi-23ca345",
+   "city": "Paradip",
+   "tenureY": 2,
+   "confidence": 92
+  },
+  {
+   "id": "p_mahanadi_og_piping",
+   "companyId": "mahanadi",
+   "arch": "og_piping",
+   "name": "Shalini Banerjee",
+   "title": "Head – Mechanical Engineering",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "shalini.banerjee@mahanadihydrocarbons.in",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/shalini-banerjee-1671945",
+   "city": "Paradip",
+   "tenureY": 2,
+   "confidence": 96
+  },
+  {
+   "id": "p_mahanadi_og_materials",
+   "companyId": "mahanadi",
+   "arch": "og_materials",
+   "name": "Sunita Joshi",
+   "title": "Chief Manager – Materials",
+   "dept": "Procurement",
+   "seniority": "Manager",
+   "email": "sunitaj@mahanadihydrocarbons.in",
+   "emailStatus": "verified",
+   "phone": "+91 9054• •••25",
+   "linkedin": "linkedin.com/in/sunita-joshi-f69957",
+   "city": "Paradip",
+   "tenureY": 8,
+   "confidence": 93
+  },
+  {
+   "id": "p_mahanadi_og_inspection",
+   "companyId": "mahanadi",
+   "arch": "og_inspection",
+   "name": "Deepa Kulkarni",
+   "title": "DGM – QA/QC",
+   "dept": "Quality",
+   "seniority": "Manager",
+   "email": "deepa.kulkarni@mahanadihydrocarbons.in",
+   "emailStatus": "verified",
+   "phone": "+91 9814• •••38",
+   "linkedin": "linkedin.com/in/deepa-kulkarni-197f406",
+   "city": "Paradip",
+   "tenureY": 4,
+   "confidence": 96
+  },
+  {
+   "id": "p_godavari_og_projects",
+   "companyId": "godavari",
+   "arch": "og_projects",
+   "name": "Madhuri Patil",
+   "title": "GM – Capital Projects",
+   "dept": "Projects",
+   "seniority": "VP",
+   "email": "madhuri.patil@godavarigas.in",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/madhuri-patil-139e669",
+   "city": "Kakinada",
+   "tenureY": 3,
+   "confidence": 89
+  },
+  {
+   "id": "p_godavari_og_piping",
+   "companyId": "godavari",
+   "arch": "og_piping",
+   "name": "Zoya Gokhale",
+   "title": "Head – Mechanical Engineering",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "zoya.gokhale@godavarigas.in",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/zoya-gokhale-6ba253",
+   "city": "Kakinada",
+   "tenureY": 7,
+   "confidence": 97
+  },
+  {
+   "id": "p_godavari_og_materials",
+   "companyId": "godavari",
+   "arch": "og_materials",
+   "name": "Abhijit Hegde",
+   "title": "Chief Manager – Materials",
+   "dept": "Procurement",
+   "seniority": "Manager",
+   "email": "abhijit.hegde@godavarigas.in",
+   "emailStatus": "verified",
+   "phone": "+91 9886• •••50",
+   "linkedin": "linkedin.com/in/abhijit-hegde-abc342",
+   "city": "Kakinada",
+   "tenureY": 4,
+   "confidence": 96
+  },
+  {
+   "id": "p_godavari_og_inspection",
+   "companyId": "godavari",
+   "arch": "og_inspection",
+   "name": "Kavita Agarwal",
+   "title": "DGM – QA/QC",
+   "dept": "Quality",
+   "seniority": "Manager",
+   "email": "kavita.agarwal@godavarigas.in",
+   "emailStatus": "verified",
+   "phone": "+91 9910• •••72",
+   "linkedin": "linkedin.com/in/kavita-agarwal-17bd710",
+   "city": "Kakinada",
+   "tenureY": 1,
+   "confidence": 91
+  },
+  {
+   "id": "p_narmada_og_projects",
+   "companyId": "narmada",
+   "arch": "og_projects",
+   "name": "Gaurav Dutta",
+   "title": "Head – Projects",
+   "dept": "Projects",
+   "seniority": "VP",
+   "email": "gaurav.dutta@narmadaspecialty.com",
+   "emailStatus": "verified",
+   "phone": "+91 9841• •••46",
+   "linkedin": "linkedin.com/in/gaurav-dutta-5d0146",
+   "city": "Dahej",
+   "tenureY": 1,
+   "confidence": 95
+  },
+  {
+   "id": "p_narmada_og_piping",
+   "companyId": "narmada",
+   "arch": "og_piping",
+   "name": "Aparna Joshi",
+   "title": "DGM – Static Equipment & Piping",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "ajoshi@narmadaspecialty.com",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/aparna-joshi-1bb7803",
+   "city": "Dahej",
+   "tenureY": 7,
+   "confidence": 97
+  },
+  {
+   "id": "p_narmada_og_materials",
+   "companyId": "narmada",
+   "arch": "og_materials",
+   "name": "Rajesh Pandey",
+   "title": "Head – Purchase",
+   "dept": "Procurement",
+   "seniority": "Manager",
+   "email": "rajeshp@narmadaspecialty.com",
+   "emailStatus": "verified",
+   "phone": "+91 9773• •••26",
+   "linkedin": "linkedin.com/in/rajesh-pandey-af2934",
+   "city": "Dahej",
+   "tenureY": 7,
+   "confidence": 98
+  },
+  {
+   "id": "p_narmada_og_inspection",
+   "companyId": "narmada",
+   "arch": "og_inspection",
+   "name": "Ashwin Banerjee",
+   "title": "Head – Inspection",
+   "dept": "Quality",
+   "seniority": "Manager",
+   "email": "ashwin.banerjee@narmadaspecialty.com",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/ashwin-banerjee-12bc922",
+   "city": "Dahej",
+   "tenureY": 2,
+   "confidence": 95
+  },
+  {
+   "id": "p_aravalli_def_program",
+   "companyId": "aravalli",
+   "arch": "def_program",
+   "name": "Rohit Qureshi",
+   "title": "GM – Infrastructure Projects",
+   "dept": "Projects",
+   "seniority": "VP",
+   "email": "rohitq@aravallidefence.in",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/rohit-qureshi-1750318",
+   "city": "Hyderabad",
+   "tenureY": 9,
+   "confidence": 98
+  },
+  {
+   "id": "p_aravalli_def_utilities",
+   "companyId": "aravalli",
+   "arch": "def_utilities",
+   "name": "Ashwin Kulkarni",
+   "title": "Head – Utilities & Piping",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "ashwin.kulkarni@aravallidefence.in",
+   "emailStatus": "catch-all",
+   "phone": null,
+   "linkedin": "linkedin.com/in/ashwin-kulkarni-255c761",
+   "city": "Hyderabad",
+   "tenureY": 3,
+   "confidence": 71
+  },
+  {
+   "id": "p_aravalli_def_materials",
+   "companyId": "aravalli",
+   "arch": "def_materials",
+   "name": "Yogesh Shetty",
+   "title": "GM – Purchase",
+   "dept": "Procurement",
+   "seniority": "Manager",
+   "email": "yogesh.shetty@aravallidefence.in",
+   "emailStatus": "verified",
+   "phone": "+91 9748• •••83",
+   "linkedin": "linkedin.com/in/yogesh-shetty-2171961",
+   "city": "Hyderabad",
+   "tenureY": 1,
+   "confidence": 98
+  },
+  {
+   "id": "p_aravalli_def_qa",
+   "companyId": "aravalli",
+   "arch": "def_qa",
+   "name": "Vikram Qureshi",
+   "title": "Head – Quality Assurance",
+   "dept": "Quality",
+   "seniority": "Manager",
+   "email": "vikram.qureshi@aravallidefence.in",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/vikram-qureshi-252f477",
+   "city": "Hyderabad",
+   "tenureY": 7,
+   "confidence": 94
+  },
+  {
+   "id": "p_vindhya_def_program",
+   "companyId": "vindhya",
+   "arch": "def_program",
+   "name": "Aparna Shetty",
+   "title": "Program Director",
+   "dept": "Projects",
+   "seniority": "VP",
+   "email": "ashetty@vindhyanaval.in",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/aparna-shetty-14bf454",
+   "city": "Visakhapatnam",
+   "tenureY": 4,
+   "confidence": 94
+  },
+  {
+   "id": "p_vindhya_def_utilities",
+   "companyId": "vindhya",
+   "arch": "def_utilities",
+   "name": "Venkat Agarwal",
+   "title": "Head – Utilities & Piping",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "venkat.agarwal@vindhyanaval.in",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/venkat-agarwal-1bdc349",
+   "city": "Visakhapatnam",
+   "tenureY": 3,
+   "confidence": 91
+  },
+  {
+   "id": "p_vindhya_def_materials",
+   "companyId": "vindhya",
+   "arch": "def_materials",
+   "name": "Pooja Pandey",
+   "title": "Head – Materials Management",
+   "dept": "Procurement",
+   "seniority": "Manager",
+   "email": "pooja.pandey@vindhyanaval.in",
+   "emailStatus": "verified",
+   "phone": "+91 9076• •••17",
+   "linkedin": "linkedin.com/in/pooja-pandey-af3882",
+   "city": "Visakhapatnam",
+   "tenureY": 3,
+   "confidence": 97
+  },
+  {
+   "id": "p_vindhya_def_qa",
+   "companyId": "vindhya",
+   "arch": "def_qa",
+   "name": "Venkat Kulkarni",
+   "title": "DGM – QA",
+   "dept": "Quality",
+   "seniority": "Manager",
+   "email": "venkat.kulkarni@vindhyanaval.in",
+   "emailStatus": "verified",
+   "phone": "+91 9089• •••68",
+   "linkedin": "linkedin.com/in/venkat-kulkarni-676799",
+   "city": "Visakhapatnam",
+   "tenureY": 3,
+   "confidence": 96
+  },
+  {
+   "id": "p_garuda_def_program",
+   "companyId": "garuda",
+   "arch": "def_program",
+   "name": "Sunita Chatterjee",
+   "title": "GM – Infrastructure Projects",
+   "dept": "Projects",
+   "seniority": "VP",
+   "email": "sunita.chatterjee@garudaaero.com",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/sunita-chatterjee-e09108",
+   "city": "Bengaluru",
+   "tenureY": 8,
+   "confidence": 97
+  },
+  {
+   "id": "p_garuda_def_utilities",
+   "companyId": "garuda",
+   "arch": "def_utilities",
+   "name": "Lakshmi Mehta",
+   "title": "Chief Engineer – Utilities",
+   "dept": "Engineering",
+   "seniority": "Director",
+   "email": "lmehta@garudaaero.com",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/lakshmi-mehta-f3b746",
+   "city": "Bengaluru",
+   "tenureY": 4,
+   "confidence": 88
+  },
+  {
+   "id": "p_garuda_def_materials",
+   "companyId": "garuda",
+   "arch": "def_materials",
+   "name": "Pallavi Krishnan",
+   "title": "Addl. GM – Procurement",
+   "dept": "Procurement",
+   "seniority": "Manager",
+   "email": "pallavi.krishnan@garudaaero.com",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/pallavi-krishnan-1f1f383",
+   "city": "Bengaluru",
+   "tenureY": 9,
+   "confidence": 93
+  },
+  {
+   "id": "p_garuda_def_qa",
+   "companyId": "garuda",
+   "arch": "def_qa",
+   "name": "Gaurav Mehta",
+   "title": "Head – Quality Assurance",
+   "dept": "Quality",
+   "seniority": "Manager",
+   "email": "gaurav.mehta@garudaaero.com",
+   "emailStatus": "verified",
+   "phone": null,
+   "linkedin": "linkedin.com/in/gaurav-mehta-214f495",
+   "city": "Bengaluru",
+   "tenureY": 9,
+   "confidence": 92
+  }
+ ],
+ "feed": [
+  {
+   "id": "f001",
+   "src": "midc",
+   "kind": "land",
+   "ageH": 29,
+   "geo": "Maharashtra",
+   "title": "Allotment order — Plot Gen-41/2, TTC Industrial Area, Mahape",
+   "body": "Allotment of plot Gen-41/2 admeasuring 15.4 ha in TTC Industrial Area, Mahape, Navi Mumbai to Vayuna Data Parks Pvt Ltd for IT/ITES — data centre park. Lease term 95 years. Premium paid in full. Building plan submission due within 6 months of possession.",
+   "fields": [
+    [
+     "Plot",
+     "Gen-41/2, TTC Indl. Area, Mahape"
+    ],
+    [
+     "Area",
+     "15.4 ha (38.1 acres)"
+    ],
+    [
+     "Allottee",
+     "Vayuna Data Parks Pvt Ltd"
+    ],
+    [
+     "Purpose",
+     "IT/ITES — data centre park"
+    ],
+    [
+     "Premium",
+     "₹412.6 cr"
+    ],
+    [
+     "Order no.",
+     "MIDC/RO(TTC)/GEN-41/8842"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "vayuna",
+    "city": "Navi Mumbai",
+    "vertical": "dc",
+    "trigger": "land",
+    "event": "vayuna-mahape-land",
+    "acres": 38,
+    "capexCr": 413,
+    "fit": [],
+    "stage": "pre",
+    "whyNow": "Land is allotted and paid for; building plans are due in 6 months, so the cooling design brief is being written now.",
+    "angle": "A 38-acre park at Mahape supports roughly 150 MW. Offer a budgetary take-off for SS 304L facility-water headers and 316L secondary loops before the design consultant fixes the pipe spec.",
+    "product": "SS 304L / 316L pipe, facility water + TCS loops"
+   }
+  },
+  {
+   "id": "f002",
+   "src": "dcl",
+   "kind": "news",
+   "ageH": 26,
+   "geo": "Maharashtra",
+   "title": "Vayuna picks up 38 acres at Mahape for its fourth campus",
+   "body": "Vayuna Data Parks has taken possession of a 38-acre plot in the TTC Industrial Area at Mahape, Navi Mumbai. People close to the developer say the campus is planned for 150 MW across five buildings, with the first two designed for liquid-cooled AI halls. A design consultant is expected to be appointed this quarter.",
+   "a": {
+    "rel": true,
+    "co": "vayuna",
+    "city": "Navi Mumbai",
+    "vertical": "dc",
+    "trigger": "land",
+    "event": "vayuna-mahape-land",
+    "acres": 38,
+    "mw": 150,
+    "fit": [
+     "liquid"
+    ],
+    "stage": "pre"
+   }
+  },
+  {
+   "id": "f003",
+   "src": "gnews",
+   "kind": "news",
+   "ageH": 20,
+   "geo": "Maharashtra",
+   "title": "Navi Mumbai data centre land deal: Vayuna pays ₹412 crore for Mahape plot",
+   "body": "In one of the larger data centre land transactions this year, Vayuna Data Parks has paid about ₹412 crore for a 38-acre industrial plot at Mahape. The company did not comment on the timeline.",
+   "a": {
+    "rel": true,
+    "co": "vayuna",
+    "city": "Navi Mumbai",
+    "vertical": "dc",
+    "trigger": "land",
+    "event": "vayuna-mahape-land",
+    "acres": 38,
+    "capexCr": 412,
+    "fit": [],
+    "stage": "pre"
+   }
+  },
+  {
+   "id": "f004",
+   "src": "sipcot",
+   "kind": "land",
+   "ageH": 123,
+   "geo": "Tamil Nadu",
+   "title": "Allotment order — Plot B-17 & B-18, SIPCOT IT Park, Siruseri",
+   "body": "Plots B-17 and B-18 (combined 22.3 acres) at SIPCOT IT Park, Siruseri allotted on 99-year lease to Kaveri Colo Infrastructure Ltd for establishment of a data centre campus with captive substation.",
+   "fields": [
+    [
+     "Plot",
+     "B-17, B-18 — SIPCOT IT Park, Siruseri"
+    ],
+    [
+     "Area",
+     "22.3 acres"
+    ],
+    [
+     "Allottee",
+     "Kaveri Colo Infrastructure Ltd"
+    ],
+    [
+     "Purpose",
+     "Data centre campus + 230 kV substation"
+    ],
+    [
+     "Lease",
+     "99 years"
+    ],
+    [
+     "Order no.",
+     "SIPCOT/SIR/ALT/2026/1193"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "kaveri",
+    "city": "Chennai",
+    "vertical": "dc",
+    "trigger": "land",
+    "event": "kaveri-siruseri-land",
+    "acres": 22,
+    "fit": [],
+    "stage": "pre",
+    "whyNow": "Fresh allotment next to Kaveri’s existing Siruseri halls; the operator has said new halls go above 40 kW per rack, which rules out air.",
+    "angle": "Kaveri already buys CDUs from two vendors. Position Rex Edge on the building side: 316L headers and spool pieces for the technology cooling loop, pre-pickled and passivated.",
+    "product": "SS 316L pipe spools, TCS loop"
+   }
+  },
+  {
+   "id": "f005",
+   "src": "stateland",
+   "kind": "land",
+   "ageH": 216,
+   "geo": "Uttar Pradesh",
+   "title": "YEIDA — Data centre park scheme, Sector 28: allotment list (round 3)",
+   "body": "Allotment of plot DC-07, Sector 28, YEIDA (25.0 acres) to NorthGrid Hyperscale India Pvt Ltd under the data centre park scheme. Allottee to commence construction within 12 months.",
+   "fields": [
+    [
+     "Plot",
+     "DC-07, Sector 28, YEIDA"
+    ],
+    [
+     "Area",
+     "25.0 acres"
+    ],
+    [
+     "Allottee",
+     "NorthGrid Hyperscale India Pvt Ltd"
+    ],
+    [
+     "Scheme",
+     "Data centre park — round 3"
+    ],
+    [
+     "Start by",
+     "within 12 months"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "northgrid",
+    "city": "Greater Noida",
+    "vertical": "dc",
+    "trigger": "land",
+    "event": "northgrid-yeida-land",
+    "acres": 25,
+    "fit": [],
+    "stage": "pre",
+    "whyNow": "Third NorthGrid plot in the Noida belt, with a 12-month construction clock from allotment.",
+    "angle": "NorthGrid builds to a tenant spec. Ask who the anchor tenant’s cooling consultant is and offer mill test certificates and sizing data for 316L loop piping early.",
+    "product": "SS 316L seamless pipe, secondary loop"
+   }
+  },
+  {
+   "id": "f006",
+   "src": "stateland",
+   "kind": "land",
+   "ageH": 288,
+   "geo": "Andhra Pradesh",
+   "title": "APIIC — Allotment, IT SEZ Madhurawada Hill No. 4",
+   "body": "Allotment of 60 acres at Hill No. 4, Madhurawada to Tidewater Digital Campus Pvt Ltd for an integrated data centre and cable landing station. Phase 1 (30 MW) to be commissioned within 30 months.",
+   "fields": [
+    [
+     "Site",
+     "Hill No. 4, Madhurawada, Visakhapatnam"
+    ],
+    [
+     "Area",
+     "60 acres"
+    ],
+    [
+     "Allottee",
+     "Tidewater Digital Campus Pvt Ltd"
+    ],
+    [
+     "Purpose",
+     "Data centre + cable landing station"
+    ],
+    [
+     "Phase 1",
+     "30 MW in 30 months"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "tidewater",
+    "city": "Visakhapatnam",
+    "vertical": "dc",
+    "trigger": "land",
+    "event": "tidewater-vizag-land",
+    "acres": 60,
+    "mw": 30,
+    "fit": [],
+    "stage": "pre",
+    "whyNow": "Coastal site: chloride exposure makes material grade an early design decision, well before procurement.",
+    "angle": "Lead with corrosion. A coastal campus needs 316L at minimum on external runs; share Rex Edge’s chloride pitting data and offer duplex for seawater-adjacent lines.",
+    "product": "SS 316L / duplex pipe, coastal service"
+   }
+  },
+  {
+   "id": "f007",
+   "src": "capx",
+   "kind": "news",
+   "ageH": 480,
+   "geo": "Maharashtra",
+   "title": "Sahyadri DC Realty closes 18-acre purchase at Chakan Phase IV",
+   "body": "Sahyadri DC Realty has registered the purchase of 18 acres at Chakan Phase IV, Pune, taking its land bank to about 70 acres. The firm builds powered shells for data centre tenants and typically hands the fit-out to the tenant.",
+   "a": {
+    "rel": true,
+    "co": "sahyadri",
+    "city": "Pune",
+    "vertical": "dc",
+    "trigger": "land",
+    "event": "sahyadri-chakan-land",
+    "acres": 18,
+    "fit": [],
+    "stage": "pre",
+    "whyNow": "Land banked, no tenant named yet. Early, but the shell developer does not buy cooling pipework itself.",
+    "angle": "Low-effort touch: ask Sahyadri which tenants are in discussion. The piping buyer will be the tenant or its EPC, not Sahyadri.",
+    "product": "Introductory — tenant not yet known"
+   }
+  },
+  {
+   "id": "f010",
+   "src": "dcl",
+   "kind": "news",
+   "ageH": 14,
+   "geo": "Telangana",
+   "title": "Indus Edge Compute to build 120 MW AI campus at Chandanvelly, all direct-to-chip",
+   "body": "Indus Edge Compute will build a 120 MW campus at Chandanvelly near Hyderabad, designed from the outset for direct-to-chip liquid cooling at up to 130 kW per rack. The company said it is evaluating CDU suppliers and will run facility water at 32°C. Ground-breaking is planned for March.",
+   "a": {
+    "rel": true,
+    "co": "indusedge",
+    "city": "Hyderabad",
+    "vertical": "dc",
+    "trigger": "expansion",
+    "event": "indusedge-chandanvelly",
+    "mw": 120,
+    "capexCr": 5200,
+    "fit": [
+     "liquid",
+     "cdu"
+    ],
+    "stage": "pre",
+    "whyNow": "CDU suppliers are being evaluated this quarter and ground-breaking is in March — the loop material is specified alongside the CDU.",
+    "angle": "At 130 kW per rack every hall carries a 316L secondary loop. Offer orbital-weld-ready 316L tube with Ra ≤ 0.8 µm and a cleanliness certificate — the two things cold-plate vendors ask the builder for.",
+    "product": "SS 316L seamless tube, CDU secondary loop"
+   }
+  },
+  {
+   "id": "f011",
+   "src": "gnews",
+   "kind": "news",
+   "ageH": 11,
+   "geo": "Telangana",
+   "title": "Hyderabad to get 120 MW AI data centre; Indus Edge to invest ₹5,200 crore",
+   "body": "Indus Edge Compute on Tuesday announced a ₹5,200 crore investment in a 120 MW artificial-intelligence data centre campus near Hyderabad. The state government said land has been identified at Chandanvelly.",
+   "a": {
+    "rel": true,
+    "co": "indusedge",
+    "city": "Hyderabad",
+    "vertical": "dc",
+    "trigger": "expansion",
+    "event": "indusedge-chandanvelly",
+    "mw": 120,
+    "capexCr": 5200,
+    "fit": [],
+    "stage": "pre"
+   }
+  },
+  {
+   "id": "f012",
+   "src": "coolant",
+   "kind": "news",
+   "ageH": 78,
+   "geo": "Tamil Nadu",
+   "title": "Arcot Cloud to convert Halls 3 and 4 at Ambattur to liquid cooling",
+   "body": "Arcot Cloud Estates will retrofit two air-cooled halls at its Ambattur campus with rear-door heat exchangers and in-row CDUs, adding 36 MW of high-density capacity. The work will be done with halls live, in four-week windows, starting February. A mechanical contractor has not been named.",
+   "a": {
+    "rel": true,
+    "co": "arcot",
+    "city": "Chennai",
+    "vertical": "dc",
+    "trigger": "expansion",
+    "event": "arcot-ambattur-retrofit",
+    "mw": 36,
+    "fit": [
+     "liquid",
+     "cdu",
+     "piping"
+    ],
+    "stage": "pre",
+    "whyNow": "Retrofit starts in February with no mechanical contractor named — pipework is still open, and live-hall work favours prefabricated spools.",
+    "angle": "Retrofits in live halls cannot do hot work. Pitch prefabricated, flanged 316L spools cut to a laser survey, delivered hall by hall to match their four-week windows.",
+    "product": "Prefabricated SS 316L spools, retrofit"
+   }
+  },
+  {
+   "id": "f013",
+   "src": "exch",
+   "kind": "filing",
+   "ageH": 144,
+   "geo": "Tamil Nadu",
+   "title": "Kaveri Colo Infrastructure Ltd — Outcome of board meeting: fund raise of ₹2,100 crore",
+   "body": "The Board has approved raising up to ₹2,100 crore through non-convertible debentures and a rights issue. Proceeds will fund Siruseri Campus 2 (Chennai) and Airoli Campus 3 (Mumbai), including high-density liquid-cooled halls.",
+   "fields": [
+    [
+     "Filing",
+     "Reg. 30 — outcome of board meeting"
+    ],
+    [
+     "Amount",
+     "₹2,100 cr"
+    ],
+    [
+     "Use of proceeds",
+     "Siruseri Campus 2, Airoli Campus 3"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "kaveri",
+    "city": "Chennai",
+    "vertical": "dc",
+    "trigger": "expansion",
+    "event": "kaveri-fundraise",
+    "capexCr": 2100,
+    "fit": [
+     "liquid"
+    ],
+    "stage": "pre",
+    "whyNow": "Money is approved for the same Siruseri land allotted this week — two signals on one account inside seven days.",
+    "angle": "Funding plus land means design starts now. Ask for a meeting with the MEP lead on loop material standards across both campuses, so one spec covers Chennai and Mumbai.",
+    "product": "Frame agreement — SS 316L loop piping"
+   }
+  },
+  {
+   "id": "f014",
+   "src": "capx",
+   "kind": "news",
+   "ageH": 360,
+   "geo": "Uttar Pradesh",
+   "title": "NorthGrid signs 48 MW pre-lease with a US cloud provider for Greater Noida",
+   "body": "NorthGrid Hyperscale has signed a 48 MW pre-lease for its second Greater Noida building. The tenant’s design standard calls for a mix of air and liquid-cooled data halls. Fit-out is scheduled to begin mid-year.",
+   "a": {
+    "rel": true,
+    "co": "northgrid",
+    "city": "Greater Noida",
+    "vertical": "dc",
+    "trigger": "expansion",
+    "event": "northgrid-prelease",
+    "mw": 48,
+    "fit": [
+     "liquid"
+    ],
+    "stage": "pre",
+    "whyNow": "A signed pre-lease fixes the tenant’s design standard; fit-out packages are tendered privately in the next two quarters.",
+    "angle": "The tenant standard decides the pipe spec, not NorthGrid. Use this to ask NorthGrid’s delivery head which MEP contractors are on the fit-out bid list.",
+    "product": "SS 316L pipe, tenant fit-out"
+   }
+  },
+  {
+   "id": "f015",
+   "src": "parivesh",
+   "kind": "filing",
+   "ageH": 528,
+   "geo": "Maharashtra",
+   "title": "EC granted — Sahyadri DC Realty LLP, IT/data centre building at Hinjewadi Phase III",
+   "body": "Environmental clearance granted for construction of an IT / data centre building with built-up area 1,12,400 sq m at Hinjewadi Phase III, Pune. Proposed DG capacity 64 MVA; cooling by chilled water with provision for liquid cooling.",
+   "fields": [
+    [
+     "Proposal",
+     "SIA/MH/INFRA2/448120/2026"
+    ],
+    [
+     "Project",
+     "IT / data centre building"
+    ],
+    [
+     "Built-up area",
+     "1,12,400 sq m"
+    ],
+    [
+     "Status",
+     "EC granted"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "sahyadri",
+    "city": "Pune",
+    "vertical": "dc",
+    "trigger": "expansion",
+    "event": "sahyadri-hinjewadi-ec",
+    "fit": [
+     "liquid"
+    ],
+    "stage": "pre",
+    "whyNow": "Clearance is the last gate before construction tendering.",
+    "angle": "EC in hand means the shell goes to contractors next. Find out which EPC is pricing it and brief them on chilled-water header sizes.",
+    "product": "SS 304L chilled-water headers"
+   }
+  },
+  {
+   "id": "f020",
+   "src": "jobs",
+   "kind": "job",
+   "ageH": 48,
+   "geo": "Telangana",
+   "title": "Head – Thermal & Liquid Cooling Engineering | Indus Edge Compute | Hyderabad",
+   "body": "Own the thermal architecture for our new 120 MW campus: CDU selection, secondary loop design, water quality and commissioning. You will write the piping material specification and approve vendors. 15+ years in mission-critical or process cooling.",
+   "fields": [
+    [
+     "Role",
+     "Head – Thermal & Liquid Cooling Engineering"
+    ],
+    [
+     "Location",
+     "Hyderabad"
+    ],
+    [
+     "Experience",
+     "15+ years"
+    ],
+    [
+     "Reports to",
+     "Chief Infrastructure Officer"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "indusedge",
+    "city": "Hyderabad",
+    "vertical": "dc",
+    "trigger": "hiring",
+    "event": "indusedge-thermal-head-job",
+    "fit": [
+     "liquid",
+     "cdu",
+     "piping"
+    ],
+    "stage": "pre",
+    "whyNow": "The job description says this hire writes the piping material specification and approves vendors.",
+    "angle": "Whoever takes this role will write the spec in their first 90 days. Get Rex Edge’s 316L loop datasheet to the Chief Infrastructure Officer now, and to the new head the week they join.",
+    "product": "Vendor pre-qualification — SS 316L tube"
+   }
+  },
+  {
+   "id": "f021",
+   "src": "jobs",
+   "kind": "job",
+   "ageH": 96,
+   "geo": "Andhra Pradesh",
+   "title": "MEP Lead – Data Centre Projects | Tidewater Digital Campus | Visakhapatnam",
+   "body": "Lead MEP design and contractor management for Phase 1 (30 MW). Chilled water plant, liquid cooling readiness, fuel and fire systems. 12+ years, data centre experience mandatory.",
+   "fields": [
+    [
+     "Role",
+     "MEP Lead – Data Centre Projects"
+    ],
+    [
+     "Location",
+     "Visakhapatnam"
+    ],
+    [
+     "Experience",
+     "12+ years"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "tidewater",
+    "city": "Visakhapatnam",
+    "vertical": "dc",
+    "trigger": "hiring",
+    "event": "tidewater-mep-job",
+    "mw": 30,
+    "fit": [
+     "liquid"
+    ],
+    "stage": "pre",
+    "whyNow": "Tidewater is staffing the design team eight days after its land allotment.",
+    "angle": "Second signal on Tidewater. Reach the project director now; when the MEP lead joins, have the coastal-grade recommendation already on file.",
+    "product": "SS 316L / duplex pipe, coastal service"
+   }
+  },
+  {
+   "id": "f022",
+   "src": "jobs",
+   "kind": "job",
+   "ageH": 168,
+   "geo": "Maharashtra",
+   "title": "Head of Data Center – India Delivery | Vayuna Data Parks | Navi Mumbai",
+   "body": "Lead design, procurement and construction for a 150 MW multi-building campus. Owner’s representative to the design consultant and general contractor. 18+ years.",
+   "fields": [
+    [
+     "Role",
+     "Head of Data Center – India Delivery"
+    ],
+    [
+     "Location",
+     "Navi Mumbai"
+    ],
+    [
+     "Experience",
+     "18+ years"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "vayuna",
+    "city": "Navi Mumbai",
+    "vertical": "dc",
+    "trigger": "hiring",
+    "event": "vayuna-delivery-head-job",
+    "mw": 150,
+    "fit": [],
+    "stage": "pre",
+    "whyNow": "Vayuna opened this role a week before taking possession at Mahape — the campus has a budget and an owner.",
+    "angle": "Pair this with the Mahape land signal: the delivery head will choose the design consultant. Ask for the consultant shortlist.",
+    "product": "SS 304L / 316L pipe, campus-wide"
+   }
+  },
+  {
+   "id": "f023",
+   "src": "jobs",
+   "kind": "job",
+   "ageH": 72,
+   "geo": "Maharashtra",
+   "title": "Piping Engineer – CDU secondary loops (data centre projects) | Trishul Infra EPC | Mumbai",
+   "body": "Detailed engineering of chilled water and technology cooling system piping for liquid-cooled halls. Stress analysis, isometric review, SS 304L/316L material take-off. 3 positions.",
+   "fields": [
+    [
+     "Role",
+     "Piping Engineer – CDU secondary loops"
+    ],
+    [
+     "Openings",
+     "3"
+    ],
+    [
+     "Location",
+     "Mumbai (Powai)"
+    ],
+    [
+     "Experience",
+     "6–10 years"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "trishul",
+    "city": "Mumbai",
+    "vertical": "epc",
+    "trigger": "hiring",
+    "event": "trishul-piping-jobs",
+    "fit": [
+     "cdu",
+     "piping",
+     "ss"
+    ],
+    "stage": "pre",
+    "whyNow": "Three piping engineers for liquid-cooled halls means Trishul has won, or expects to win, a liquid-cooled build.",
+    "angle": "Trishul will be doing SS take-offs within weeks. Offer their piping lead a standing price list for 304L/316L in the sizes a TCS loop uses, with 3-week delivery from stock.",
+    "product": "SS 304L / 316L pipe + fittings, stock programme"
+   }
+  },
+  {
+   "id": "f024",
+   "src": "jobs",
+   "kind": "job",
+   "ageH": 120,
+   "geo": "Karnataka",
+   "title": "Supply Chain Manager – stainless tube & manifolds | Zephyr Liquid Cooling | Hosur",
+   "body": "Build the vendor base for our first in-house CDU line: SS 316L tube, manifolds, quick-disconnects, plate heat exchangers. Target 40 units a month by Q3.",
+   "fields": [
+    [
+     "Role",
+     "Supply Chain Manager"
+    ],
+    [
+     "Location",
+     "Hosur"
+    ],
+    [
+     "Experience",
+     "8–12 years"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "zephyr",
+    "city": "Hosur",
+    "vertical": "cdu",
+    "trigger": "hiring",
+    "event": "zephyr-supply-chain-job",
+    "fit": [
+     "cdu",
+     "ss"
+    ],
+    "stage": "pre",
+    "whyNow": "Zephyr is building its stainless tube vendor base from zero for a new line.",
+    "angle": "A CDU maker with no incumbent tube supplier. Offer cut-to-length 316L tube kits per CDU model, so their line receives one kit per unit.",
+    "product": "SS 316L tube kits for CDU assembly"
+   }
+  },
+  {
+   "id": "f025",
+   "src": "jobs",
+   "kind": "job",
+   "ageH": 456,
+   "geo": "Karnataka",
+   "title": "Head – Utilities & Piping | Garuda Aerostructures | Devanahalli",
+   "body": "Set up utilities for a new surface-treatment plant: DM water, chemical dosing and effluent lines in SS and PVDF. 12+ years in process utilities.",
+   "fields": [
+    [
+     "Role",
+     "Head – Utilities & Piping"
+    ],
+    [
+     "Location",
+     "Devanahalli, Bengaluru"
+    ],
+    [
+     "Experience",
+     "12+ years"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "garuda",
+    "city": "Bengaluru",
+    "vertical": "def",
+    "trigger": "hiring",
+    "event": "garuda-utilities-job",
+    "fit": [
+     "piping",
+     "ss"
+    ],
+    "stage": "pre",
+    "whyNow": "A new surface-treatment plant needs both stainless and polymer piping; the role was posted 19 days ago and is still open.",
+    "angle": "One of the few accounts that needs both Rex Edge lines: SS for DM water, PVDF for acid dosing. Send a combined capability note.",
+    "product": "SS 316L pipe + PVDF piping"
+   }
+  },
+  {
+   "id": "f030",
+   "src": "coolant",
+   "kind": "news",
+   "ageH": 52,
+   "geo": "Maharashtra",
+   "title": "Thermacore to triple CDU output at Chakan with ₹180 crore second plant",
+   "body": "Thermacore Fluid Systems will add a second plant at Chakan, taking CDU capacity from 900 to 2,800 units a year. The company said stainless tube and manifold supply is its main bottleneck and it is qualifying two additional tube vendors. Trial production is due in six months.",
+   "a": {
+    "rel": true,
+    "co": "thermacore",
+    "city": "Pune",
+    "vertical": "cdu",
+    "trigger": "partner",
+    "event": "thermacore-chakan-plant",
+    "capexCr": 180,
+    "fit": [
+     "cdu",
+     "ss"
+    ],
+    "stage": "pre",
+    "whyNow": "Thermacore has said publicly that stainless tube supply is its bottleneck and that it is qualifying two more vendors.",
+    "angle": "They named the problem. Offer a qualification lot of 316L tube within two weeks, with PMI and hydro test reports, and a capacity commitment for 2,800 units a year.",
+    "product": "SS 316L tube, OEM supply agreement"
+   }
+  },
+  {
+   "id": "f031",
+   "src": "gnews",
+   "kind": "news",
+   "ageH": 48,
+   "geo": "Maharashtra",
+   "title": "Pune cooling equipment maker Thermacore plans ₹180 crore expansion",
+   "body": "Thermacore Fluid Systems said it will invest ₹180 crore in a new unit at Chakan to meet demand from data centres.",
+   "a": {
+    "rel": true,
+    "co": "thermacore",
+    "city": "Pune",
+    "vertical": "cdu",
+    "trigger": "partner",
+    "event": "thermacore-chakan-plant",
+    "capexCr": 180,
+    "fit": [
+     "cdu"
+    ],
+    "stage": "pre"
+   }
+  },
+  {
+   "id": "f032",
+   "src": "dcl",
+   "kind": "news",
+   "ageH": 192,
+   "geo": "Tamil Nadu",
+   "title": "Zephyr and Kaveri Colo sign 40 MW direct-to-chip deployment",
+   "body": "Zephyr Liquid Cooling will supply in-row CDUs and cold-plate loops for 40 MW of capacity across Kaveri Colo’s Chennai halls. Deliveries start next quarter. Zephyr will assemble the units at its new Hosur line.",
+   "a": {
+    "rel": true,
+    "co": "zephyr",
+    "city": "Chennai",
+    "vertical": "cdu",
+    "trigger": "partner",
+    "event": "zephyr-kaveri-deal",
+    "mw": 40,
+    "fit": [
+     "liquid",
+     "cdu"
+    ],
+    "stage": "pre",
+    "whyNow": "Zephyr now has a 40 MW order to fill from a line that is still buying its first tube.",
+    "angle": "Zephyr has the order but not the supply chain. Quote against the 40 MW bill of material directly.",
+    "product": "SS 316L tube + manifolds"
+   }
+  },
+  {
+   "id": "f033",
+   "src": "coolant",
+   "kind": "news",
+   "ageH": 264,
+   "geo": "Andhra Pradesh",
+   "title": "Nordvik Thermal to localise CDU assembly at Sri City",
+   "body": "Nordvik Thermal India will start assembling 600 kW and 1.2 MW CDUs at Sri City, with a target of 60% local content by value in the first year. The company is looking for Indian suppliers of stainless tube, skids and control panels.",
+   "a": {
+    "rel": true,
+    "co": "nordvik",
+    "city": "Sri City",
+    "vertical": "cdu",
+    "trigger": "partner",
+    "event": "nordvik-sricity-line",
+    "fit": [
+     "cdu",
+     "ss"
+    ],
+    "stage": "pre",
+    "whyNow": "A 60% local-content target forces Nordvik to replace imported stainless tube with Indian supply.",
+    "angle": "An MNC arm will need EN/ASTM dual certification. Lead with Rex Edge’s dual-certified 316L and PED approval if held.",
+    "product": "SS 316L tube, dual-certified"
+   }
+  },
+  {
+   "id": "f034",
+   "src": "capx",
+   "kind": "news",
+   "ageH": 432,
+   "geo": "Gujarat",
+   "title": "Coolant Dynamics Asia wins rear-door heat exchanger order for 2,400 racks",
+   "body": "Coolant Dynamics Asia has won an order for rear-door heat exchangers covering 2,400 racks from an unnamed hyperscale customer. Delivery over nine months from its Sanand plant.",
+   "a": {
+    "rel": true,
+    "co": "coolantdyn",
+    "city": "Ahmedabad",
+    "vertical": "cdu",
+    "trigger": "partner",
+    "event": "coolantdyn-rdhx-order",
+    "fit": [
+     "liquid"
+    ],
+    "stage": "pre",
+    "whyNow": "A nine-month delivery schedule sets a known monthly tube requirement.",
+    "angle": "Rear-door units use small-bore tube in volume. Ask for the tube schedule and quote a monthly call-off.",
+    "product": "SS 304L small-bore tube"
+   }
+  },
+  {
+   "id": "f040",
+   "src": "exch",
+   "kind": "filing",
+   "ageH": 96,
+   "geo": "Maharashtra",
+   "title": "Trishul Infra EPC Ltd — Receipt of order worth ₹640 crore",
+   "body": "The Company has received a Letter of Award for design-and-build of two data centre buildings (72 MW IT load) in Navi Mumbai from a domestic hyperscale developer. Scope includes civil, MEP and technology cooling systems. Completion in 20 months.",
+   "fields": [
+    [
+     "Filing",
+     "Reg. 30 — receipt of order"
+    ],
+    [
+     "Value",
+     "₹640 cr"
+    ],
+    [
+     "Scope",
+     "Design-build, 2 buildings, 72 MW"
+    ],
+    [
+     "Completion",
+     "20 months"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "trishul",
+    "city": "Navi Mumbai",
+    "vertical": "epc",
+    "trigger": "expansion",
+    "event": "trishul-navi-mumbai-loa",
+    "mw": 72,
+    "capexCr": 640,
+    "fit": [
+     "cdu",
+     "piping"
+    ],
+    "stage": "pre",
+    "whyNow": "Trishul holds the award and the scope names technology cooling systems; it buys the pipe, and it posted three piping roles the day before.",
+    "angle": "The buyer is now known. Go to Trishul’s procurement head with a firm offer for the TCS loop pipe on both buildings, and ask to be on the approved-make list.",
+    "product": "SS 316L pipe + fittings, 72 MW build"
+   }
+  },
+  {
+   "id": "f041",
+   "src": "capx",
+   "kind": "news",
+   "ageH": 240,
+   "geo": "Uttar Pradesh",
+   "title": "Varuna MEP bags mechanical package for 24 MW Greater Noida data centre",
+   "body": "Varuna MEP Engineers has been awarded the mechanical and plumbing package for a 24 MW data centre building in Greater Noida. Chilled water piping will be in stainless steel on the tenant’s instruction.",
+   "a": {
+    "rel": true,
+    "co": "varuna",
+    "city": "Greater Noida",
+    "vertical": "epc",
+    "trigger": "expansion",
+    "event": "varuna-noida-mep",
+    "mw": 24,
+    "fit": [
+     "piping",
+     "ss"
+    ],
+    "stage": "pre",
+    "whyNow": "The package is awarded and the tenant has mandated stainless — the material order follows within weeks.",
+    "angle": "Stainless is already mandated. Compete on delivery: offer staged delivery to site with heat-number traceability per spool.",
+    "product": "SS 304L chilled-water pipe"
+   }
+  },
+  {
+   "id": "f042",
+   "src": "dcl",
+   "kind": "news",
+   "ageH": 152,
+   "geo": "Telangana",
+   "title": "Three contractors shortlisted for Indus Edge’s Chandanvelly campus",
+   "body": "Deccan Turnkey Projects, Trishul Infra EPC and one international contractor have been shortlisted for the civil and MEP works at Indus Edge Compute’s 120 MW campus. Bids are due next month.",
+   "a": {
+    "rel": true,
+    "co": "deccan",
+    "city": "Hyderabad",
+    "vertical": "epc",
+    "trigger": "expansion",
+    "event": "indusedge-epc-shortlist",
+    "mw": 120,
+    "fit": [
+     "piping"
+    ],
+    "stage": "pre",
+    "whyNow": "Bids are due next month; each bidder is collecting pipe prices now.",
+    "angle": "Give the same budgetary quote to every shortlisted bidder so Rex Edge is in the winning bid whoever wins. Deccan is new to data centres and will need more help.",
+    "product": "SS 316L pipe, bid-stage budgetary offer"
+   }
+  },
+  {
+   "id": "f043",
+   "src": "tend",
+   "kind": "tender",
+   "ageH": 312,
+   "geo": "Odisha",
+   "title": "Award notice — Kalinga Engineering & Construction, raw water pipeline (MS) for steel plant",
+   "body": "Work order issued to Kalinga Engineering & Construction Ltd for a 14 km mild steel raw water pipeline, 900 mm dia. Value ₹86 crore.",
+   "fields": [
+    [
+     "Notice",
+     "Award of contract"
+    ],
+    [
+     "Value",
+     "₹86 cr"
+    ],
+    [
+     "Material",
+     "Mild steel, 900 mm"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "kalinga",
+    "city": "Jajpur",
+    "vertical": "epc",
+    "trigger": "tender",
+    "event": "kalinga-ms-pipeline",
+    "capexCr": 86,
+    "fit": [
+     "piping"
+    ],
+    "stage": "awarded",
+    "whyNow": "Already awarded and in mild steel. Kept on file because Kalinga also does process piping.",
+    "angle": "No stainless in this job. Keep Kalinga warm for its refinery work.",
+    "product": "None on this job"
+   }
+  },
+  {
+   "id": "f050",
+   "src": "tend",
+   "kind": "tender",
+   "ageH": 120,
+   "geo": "Gujarat",
+   "title": "EOI — Supply of SS 316L and duplex piping for PTA oxidation section revamp",
+   "body": "Saurashtra Petrochem Ltd invites expressions of interest from manufacturers of SS 316L and duplex (UNS S31803) seamless pipes, 2\" to 16\", for the PTA oxidation section revamp. Tender will be issued to shortlisted parties in the next quarter.",
+   "fields": [
+    [
+     "Notice",
+     "Expression of interest"
+    ],
+    [
+     "Buyer",
+     "Saurashtra Petrochem Ltd"
+    ],
+    [
+     "Scope",
+     "SS 316L + duplex seamless, 2\"–16\""
+    ],
+    [
+     "EOI due",
+     "in 18 days"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "saurashtra",
+    "city": "Jamnagar",
+    "vertical": "og",
+    "trigger": "tender",
+    "event": "saurashtra-pta-eoi",
+    "fit": [
+     "piping",
+     "ss"
+    ],
+    "stage": "pre",
+    "whyNow": "An EOI is the stage before the tender: responding now is the only way onto the shortlist.",
+    "angle": "Respond to the EOI with duplex references and NACE test capability. Ask for a plant visit to see the corrosion history of the existing lines.",
+    "product": "SS 316L + duplex S31803 seamless pipe"
+   }
+  },
+  {
+   "id": "f051",
+   "src": "exch",
+   "kind": "filing",
+   "ageH": 216,
+   "geo": "Odisha",
+   "title": "Mahanadi Hydrocarbons Ltd — Board approves ₹4,200 crore residue upgradation project",
+   "body": "The Board has approved a residue upgradation project at the Paradip refinery at an estimated cost of ₹4,200 crore. A project management consultant will be appointed within 90 days. Mechanical completion targeted in 42 months.",
+   "fields": [
+    [
+     "Filing",
+     "Reg. 30 — capital expenditure"
+    ],
+    [
+     "Amount",
+     "₹4,200 cr"
+    ],
+    [
+     "PMC",
+     "to be appointed in 90 days"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "mahanadi",
+    "city": "Paradip",
+    "vertical": "og",
+    "trigger": "expansion",
+    "event": "mahanadi-residue-project",
+    "capexCr": 4200,
+    "fit": [],
+    "stage": "pre",
+    "whyNow": "Board approval is the earliest public point of a refinery project; the consultant who writes the vendor list is appointed within 90 days.",
+    "angle": "Get on the approved vendor list before the PMC freezes it. Submit the vendor registration pack to the projects head now.",
+    "product": "Vendor registration — SS / alloy pipe"
+   }
+  },
+  {
+   "id": "f052",
+   "src": "tend",
+   "kind": "tender",
+   "ageH": 30,
+   "geo": "Andhra Pradesh",
+   "title": "NIT — Supply of SS 304L seamless tubes for LPG recovery unit, bid due in 9 days",
+   "body": "Godavari Gas Processing Co Ltd invites e-bids for supply of SS 304L seamless tubes (ASTM A213) for heat exchangers of its LPG recovery unit. Estimated value ₹7.8 crore. Technical specification and approved makes attached.",
+   "fields": [
+    [
+     "Notice",
+     "Notice inviting tender"
+    ],
+    [
+     "Buyer",
+     "Godavari Gas Processing Co Ltd"
+    ],
+    [
+     "Value",
+     "₹7.8 cr"
+    ],
+    [
+     "Bid due",
+     "in 9 days"
+    ],
+    [
+     "Approved makes",
+     "listed (4)"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "godavari",
+    "city": "Kakinada",
+    "vertical": "og",
+    "trigger": "tender",
+    "event": "godavari-ss-tender",
+    "capexCr": 8,
+    "fit": [
+     "ss"
+    ],
+    "stage": "published",
+    "whyNow": "Tender is public with four approved makes already listed. Late-stage: this is what the engine is meant to get ahead of.",
+    "angle": "Bid only if Rex Edge is an approved make. Otherwise use it to start vendor registration for the next cycle.",
+    "product": "SS 304L seamless tube, ASTM A213"
+   }
+  },
+  {
+   "id": "f053",
+   "src": "parivesh",
+   "kind": "filing",
+   "ageH": 384,
+   "geo": "Gujarat",
+   "title": "EC granted — Narmada Specialty Chemicals Ltd, greenfield fluorochemicals unit, Dahej PCPIR",
+   "body": "Environmental clearance granted for a greenfield fluorochemicals and intermediates unit, 48,000 TPA, at Dahej PCPIR. Estimated project cost ₹950 crore.",
+   "fields": [
+    [
+     "Proposal",
+     "IA/GJ/IND3/431907/2026"
+    ],
+    [
+     "Capacity",
+     "48,000 TPA"
+    ],
+    [
+     "Cost",
+     "₹950 cr"
+    ],
+    [
+     "Status",
+     "EC granted"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "narmada",
+    "city": "Dahej",
+    "vertical": "og",
+    "trigger": "expansion",
+    "event": "narmada-dahej-ec",
+    "capexCr": 950,
+    "fit": [
+     "piping"
+    ],
+    "stage": "pre",
+    "whyNow": "Fluorochemical service needs lined and polymer piping as well as stainless; clearance means detailed engineering starts.",
+    "angle": "Both product lines apply. Offer PVDF / PP-H lined piping for HF service alongside 316L utilities.",
+    "product": "PVDF / PP-H piping + SS 316L utilities"
+   }
+  },
+  {
+   "id": "f060",
+   "src": "stateland",
+   "kind": "land",
+   "ageH": 168,
+   "geo": "Uttar Pradesh",
+   "title": "UPEIDA — Defence Industrial Corridor, Jhansi node: allotment of 40 acres",
+   "body": "Allotment of 40 acres at the Jhansi node of the UP Defence Industrial Corridor to Aravalli Defence Systems Ltd for a propellant and energetic materials plant. Proposed investment ₹1,150 crore.",
+   "fields": [
+    [
+     "Node",
+     "Jhansi — UP Defence Industrial Corridor"
+    ],
+    [
+     "Area",
+     "40 acres"
+    ],
+    [
+     "Allottee",
+     "Aravalli Defence Systems Ltd"
+    ],
+    [
+     "Investment",
+     "₹1,150 cr"
+    ]
+   ],
+   "a": {
+    "rel": true,
+    "co": "aravalli",
+    "city": "Jhansi",
+    "vertical": "def",
+    "trigger": "land",
+    "event": "aravalli-jhansi-land",
+    "acres": 40,
+    "capexCr": 1150,
+    "fit": [],
+    "stage": "pre",
+    "whyNow": "Propellant plants run nitric-acid service lines in stainless; the plant layout is drawn straight after allotment.",
+    "angle": "Defence buyers need vendor registration first. Start the registration with the materials head and send 304L nitric-acid-grade references.",
+    "product": "SS 304L NAG pipe"
+   }
+  },
+  {
+   "id": "f061",
+   "src": "capx",
+   "kind": "news",
+   "ageH": 336,
+   "geo": "Andhra Pradesh",
+   "title": "Vindhya Naval to build pipe fabrication and outfitting shop at Vizag",
+   "body": "Vindhya Naval Engineering will invest ₹310 crore in a pipe fabrication and outfitting shop to support auxiliary vessel orders. The shop will handle stainless and cupro-nickel piping modules.",
+   "a": {
+    "rel": true,
+    "co": "vindhya",
+    "city": "Visakhapatnam",
+    "vertical": "def",
+    "trigger": "expansion",
+    "event": "vindhya-pipe-shop",
+    "capexCr": 310,
+    "fit": [
+     "piping",
+     "ss"
+    ],
+    "stage": "pre",
+    "whyNow": "A new pipe shop sets up its raw-material vendor base before the first module order.",
+    "angle": "Offer class-approved SS pipe with third-party inspection, and ask what approvals their navy contracts require.",
+    "product": "SS 316L pipe, marine class-approved"
+   }
+  },
+  {
+   "id": "f070",
+   "src": "gnews",
+   "kind": "news",
+   "ageH": 984,
+   "geo": "Tamil Nadu",
+   "title": "Arcot Cloud commissions fourth building at Siruseri",
+   "body": "Arcot Cloud Estates has commissioned its fourth colocation building at Siruseri, adding 18 MW of air-cooled capacity.",
+   "a": {
+    "rel": true,
+    "co": "arcot",
+    "city": "Chennai",
+    "vertical": "dc",
+    "trigger": "expansion",
+    "event": "arcot-siruseri-b4",
+    "mw": 18,
+    "fit": [],
+    "stage": "awarded",
+    "whyNow": "Already commissioned.",
+    "angle": "Nothing to sell into a finished building.",
+    "product": "None"
+   }
+  },
+  {
+   "id": "f071",
+   "src": "gnews",
+   "kind": "news",
+   "ageH": 72,
+   "geo": "International",
+   "title": "Vayuna weighs Jakarta campus with Indonesian partner",
+   "body": "Vayuna Data Parks is in talks with an Indonesian conglomerate for a 60 MW data centre campus in Jakarta, according to people aware of the matter.",
+   "a": {
+    "rel": true,
+    "co": "vayuna",
+    "city": "Jakarta",
+    "vertical": "dc",
+    "trigger": "expansion",
+    "event": "vayuna-jakarta",
+    "mw": 60,
+    "fit": [],
+    "stage": "pre",
+    "whyNow": "Outside India.",
+    "angle": "Outside the configured region.",
+    "product": "None"
+   }
+  },
+  {
+   "id": "f072",
+   "src": "dcl",
+   "kind": "news",
+   "ageH": 26,
+   "geo": "International",
+   "title": "US hyperscaler breaks ground on 300 MW liquid-cooled campus in Ohio",
+   "body": "Construction has begun on a 300 MW campus near Columbus, Ohio, designed entirely for liquid cooling.",
+   "a": {
+    "rel": false,
+    "why": "Project is outside India."
+   }
+  },
+  {
+   "id": "f080",
+   "src": "gnews",
+   "kind": "news",
+   "ageH": 9,
+   "geo": null,
+   "title": "Data centre stocks rally as AI demand outlook improves",
+   "body": "Shares of listed data centre and cooling equipment companies gained up to 6% on Wednesday after brokerages raised demand estimates for liquid cooling.",
+   "a": {
+    "rel": false,
+    "why": "Market commentary. No project, site or buyer named."
+   }
+  },
+  {
+   "id": "f081",
+   "src": "coolant",
+   "kind": "news",
+   "ageH": 48,
+   "geo": null,
+   "title": "Opinion: why liquid cooling will not replace air in every hall",
+   "body": "Direct-to-chip gets the headlines, but most enterprise racks in India still run under 15 kW. A look at where CDUs make economic sense.",
+   "a": {
+    "rel": false,
+    "why": "Opinion piece. No company event."
+   }
+  },
+  {
+   "id": "f082",
+   "src": "jobs",
+   "kind": "job",
+   "ageH": 24,
+   "geo": "Tamil Nadu",
+   "title": "Data Center Technician L1 (rotational shifts) | Kaveri Colo | Chennai",
+   "body": "Monitor BMS alarms, carry out rack and stack, raise tickets. Diploma with 1–3 years. Rotational shifts.",
+   "fields": [
+    [
+     "Role",
+     "Data Center Technician L1"
+    ],
+    [
+     "Location",
+     "Chennai"
+    ],
+    [
+     "Experience",
+     "1–3 years"
+    ]
+   ],
+   "a": {
+    "rel": false,
+    "why": "Junior operations role. Not a leadership or design hire."
+   }
+  },
+  {
+   "id": "f083",
+   "src": "coolant",
+   "kind": "news",
+   "ageH": 96,
+   "geo": null,
+   "title": "Webinar: Liquid cooling 101 for facility managers — register now",
+   "body": "Join a 45-minute session on CDU basics, water quality and commissioning. Free registration.",
+   "a": {
+    "rel": false,
+    "why": "Event promotion."
+   }
+  },
+  {
+   "id": "f084",
+   "src": "gnews",
+   "kind": "news",
+   "ageH": 16,
+   "geo": null,
+   "title": "Stainless steel prices up 3% in December on nickel surcharge",
+   "body": "Domestic stainless steel flat and tubular product prices rose about 3% this month as mills passed on a higher nickel surcharge.",
+   "a": {
+    "rel": false,
+    "why": "Commodity price news. No buyer."
+   }
+  },
+  {
+   "id": "f085",
+   "src": "tend",
+   "kind": "tender",
+   "ageH": 48,
+   "geo": "Rajasthan",
+   "title": "NIT — HVAC and chilled water piping for 300-bed district hospital, Kota",
+   "body": "Public works department invites bids for HVAC works including chilled water piping (MS, class C) for the new district hospital building.",
+   "fields": [
+    [
+     "Notice",
+     "Notice inviting tender"
+    ],
+    [
+     "Buyer",
+     "PWD Rajasthan"
+    ],
+    [
+     "Material",
+     "MS class C"
+    ]
+   ],
+   "a": {
+    "rel": false,
+    "why": "Hospital HVAC in mild steel. Wrong vertical and material."
+   }
+  },
+  {
+   "id": "f086",
+   "src": "dcl",
+   "kind": "news",
+   "ageH": 120,
+   "geo": null,
+   "title": "Draft fire safety norms for data centres released for comment",
+   "body": "A standards committee has released draft fire safety norms for data centre buildings above 5 MW. Comments are open for 30 days.",
+   "a": {
+    "rel": false,
+    "why": "Regulation news. No company or project."
+   }
+  },
+  {
+   "id": "f087",
+   "src": "exch",
+   "kind": "filing",
+   "ageH": 72,
+   "geo": "Maharashtra",
+   "title": "Thermacore Fluid Systems Ltd — Unaudited financial results for the quarter",
+   "body": "Revenue from operations ₹214 crore, up 31% year on year. EBITDA margin 14.2%. No change in capital expenditure guidance.",
+   "fields": [
+    [
+     "Filing",
+     "Reg. 33 — financial results"
+    ],
+    [
+     "Revenue",
+     "₹214 cr"
+    ]
+   ],
+   "a": {
+    "rel": false,
+    "why": "Quarterly results with no new capex. The expansion is captured from another source."
+   }
+  },
+  {
+   "id": "f088",
+   "src": "capx",
+   "kind": "news",
+   "ageH": 144,
+   "geo": "Odisha",
+   "title": "Mahanadi Hydrocarbons completes planned turnaround of crude unit",
+   "body": "The refinery has restarted its crude distillation unit after a 28-day planned maintenance turnaround.",
+   "a": {
+    "rel": false,
+    "why": "Maintenance already completed. No upcoming purchase."
+   }
+  },
+  {
+   "id": "f089",
+   "src": "gnews",
+   "kind": "news",
+   "ageH": 48,
+   "geo": "Tamil Nadu",
+   "title": "Kaveri Colo plants 10,000 saplings around Siruseri campus",
+   "body": "As part of its CSR programme, Kaveri Colo Infrastructure planted 10,000 saplings near its Siruseri data centre campus.",
+   "a": {
+    "rel": false,
+    "why": "CSR story. No buying trigger."
+   }
+  },
+  {
+   "id": "f090",
+   "src": "exch",
+   "kind": "filing",
+   "ageH": 192,
+   "geo": "Uttar Pradesh",
+   "title": "NorthGrid Hyperscale India — Resignation of Chief Financial Officer",
+   "body": "The Company informs that its Chief Financial Officer has resigned for personal reasons with effect from the end of the month.",
+   "fields": [
+    [
+     "Filing",
+     "Change in key managerial personnel"
+    ]
+   ],
+   "a": {
+    "rel": false,
+    "why": "Finance departure. Not a hire in the buyer’s group."
+   }
+  },
+  {
+   "id": "f091",
+   "src": "jobs",
+   "kind": "job",
+   "ageH": 72,
+   "geo": "Maharashtra",
+   "title": "Sales Executive – cooling products | Thermacore Fluid Systems | Pune",
+   "body": "Field sales of CDUs and heat exchangers to data centre customers in the west region. 3–5 years.",
+   "fields": [
+    [
+     "Role",
+     "Sales Executive"
+    ],
+    [
+     "Location",
+     "Pune"
+    ]
+   ],
+   "a": {
+    "rel": false,
+    "why": "Sales hire at a supplier. Not a buying role."
+   }
+  },
+  {
+   "id": "f092",
+   "src": "dcl",
+   "kind": "news",
+   "ageH": 168,
+   "geo": null,
+   "title": "Colocation pricing in Mumbai firms up 8% in H2: report",
+   "body": "Per-kW colocation pricing in Mumbai rose about 8% in the second half as vacancy tightened, according to a consultancy report.",
+   "a": {
+    "rel": false,
+    "why": "Market report. No project trigger."
+   }
+  },
+  {
+   "id": "f093",
+   "src": "capx",
+   "kind": "news",
+   "ageH": 96,
+   "geo": "Gujarat",
+   "title": "Defence expo recap: 1,100 exhibitors, record footfall at Gandhinagar",
+   "body": "The four-day defence exhibition closed with record participation. Several firms displayed naval piping modules and propulsion components.",
+   "a": {
+    "rel": false,
+    "why": "Event recap. No named investment."
+   }
+  },
+  {
+   "id": "f094",
+   "src": "tend",
+   "kind": "tender",
+   "ageH": 144,
+   "geo": "Gujarat",
+   "title": "Award notice — annual rate contract for SS fasteners, Saurashtra Petrochem",
+   "body": "Annual rate contract for SS 316 fasteners awarded. Value ₹1.2 crore.",
+   "fields": [
+    [
+     "Notice",
+     "Award of contract"
+    ],
+    [
+     "Value",
+     "₹1.2 cr"
+    ]
+   ],
+   "a": {
+    "rel": false,
+    "why": "Fasteners, already awarded. Not pipe or tube."
+   }
+  },
+  {
+   "id": "f100",
+   "src": "gnews",
+   "kind": "news",
+   "ageH": 24,
+   "geo": "Maharashtra",
+   "title": "Greenleaf Homes buys 12 acres in Thane for residential towers",
+   "body": "Developer Greenleaf Homes has bought a 12-acre land parcel in Thane for a residential project with a sale value of ₹2,400 crore.",
+   "a": {
+    "rel": false,
+    "why": "Residential real estate."
+   }
+  },
+  {
+   "id": "f101",
+   "src": "gnews",
+   "kind": "news",
+   "ageH": 48,
+   "geo": "Karnataka",
+   "title": "Logistics firm leases 4 lakh sq ft warehouse near Hoskote",
+   "body": "A third-party logistics company has leased a 4 lakh sq ft warehouse in the Hoskote industrial area.",
+   "a": {
+    "rel": false,
+    "why": "Warehousing."
+   }
+  },
+  {
+   "id": "f102",
+   "src": "midc",
+   "kind": "land",
+   "ageH": 72,
+   "geo": "Maharashtra",
+   "title": "Allotment order — Plot C-112, Butibori: food processing unit",
+   "body": "Allotment of plot C-112 admeasuring 2.1 ha at Butibori Industrial Area for a food processing unit.",
+   "fields": [
+    [
+     "Plot",
+     "C-112, Butibori"
+    ],
+    [
+     "Area",
+     "2.1 ha"
+    ],
+    [
+     "Purpose",
+     "Food processing"
+    ]
+   ],
+   "a": {
+    "rel": false,
+    "why": "Food processing."
+   }
+  },
+  {
+   "id": "f103",
+   "src": "sipcot",
+   "kind": "land",
+   "ageH": 96,
+   "geo": "Tamil Nadu",
+   "title": "Allotment order — Plot 44, SIPCOT Cheyyar: footwear components",
+   "body": "Plot 44 (8.6 acres) at SIPCOT Cheyyar allotted for manufacture of footwear components.",
+   "fields": [
+    [
+     "Plot",
+     "44, SIPCOT Cheyyar"
+    ],
+    [
+     "Area",
+     "8.6 acres"
+    ],
+    [
+     "Purpose",
+     "Footwear components"
+    ]
+   ],
+   "a": {
+    "rel": false,
+    "why": "Footwear."
+   }
+  },
+  {
+   "id": "f104",
+   "src": "gnews",
+   "kind": "news",
+   "ageH": 10,
+   "geo": null,
+   "title": "IPL auction: franchises spend ₹640 crore on day one",
+   "body": "Ten franchises spent a combined ₹640 crore on the first day of the player auction.",
+   "a": {
+    "rel": false,
+    "why": "Sport."
+   }
+  },
+  {
+   "id": "f105",
+   "src": "capx",
+   "kind": "news",
+   "ageH": 120,
+   "geo": "Rajasthan",
+   "title": "600 MW solar park in Bikaner gets land lease approval",
+   "body": "The state cabinet has approved a land lease for a 600 MW solar park in Bikaner district.",
+   "a": {
+    "rel": false,
+    "why": "Solar."
+   }
+  },
+  {
+   "id": "f106",
+   "src": "jobs",
+   "kind": "job",
+   "ageH": 48,
+   "geo": "Karnataka",
+   "title": "Frontend Developer (React) | fintech startup | Bengaluru",
+   "body": "Build customer-facing web applications. 2–4 years of React experience.",
+   "fields": [
+    [
+     "Role",
+     "Frontend Developer"
+    ],
+    [
+     "Location",
+     "Bengaluru"
+    ]
+   ],
+   "a": {
+    "rel": false,
+    "why": "Software role."
+   }
+  },
+  {
+   "id": "f107",
+   "src": "gnews",
+   "kind": "news",
+   "ageH": 6,
+   "geo": null,
+   "title": "Crypto mining farm seized in raid; 900 rigs confiscated",
+   "body": "Police seized about 900 crypto mining rigs from an unlicensed facility drawing power illegally.",
+   "a": {
+    "rel": false,
+    "why": "Crypto."
+   }
+  },
+  {
+   "id": "f108",
+   "src": "tend",
+   "kind": "tender",
+   "ageH": 72,
+   "geo": "Madhya Pradesh",
+   "title": "NIT — DI pipes for municipal water supply scheme, Ujjain",
+   "body": "Municipal corporation invites bids for supply and laying of ductile iron pipes for the augmented water supply scheme.",
+   "fields": [
+    [
+     "Notice",
+     "Notice inviting tender"
+    ],
+    [
+     "Material",
+     "Ductile iron"
+    ]
+   ],
+   "a": {
+    "rel": false,
+    "why": "Municipal water."
+   }
+  },
+  {
+   "id": "f109",
+   "src": "parivesh",
+   "kind": "filing",
+   "ageH": 192,
+   "geo": "Karnataka",
+   "title": "EC granted — residential township, 42 acres, Devanahalli",
+   "body": "Environmental clearance granted for a residential township with 3,200 dwelling units.",
+   "fields": [
+    [
+     "Project",
+     "Residential township"
+    ],
+    [
+     "Status",
+     "EC granted"
+    ]
+   ],
+   "a": {
+    "rel": false,
+    "why": "Residential."
+   }
+  },
+  {
+   "id": "f110",
+   "src": "gnews",
+   "kind": "news",
+   "ageH": 30,
+   "geo": null,
+   "title": "New flagship smartphone launched with vapour chamber cooling",
+   "body": "The handset maker said its new flagship uses a larger vapour chamber for sustained gaming performance.",
+   "a": {
+    "rel": false,
+    "why": "Consumer electronics."
+   }
+  },
+  {
+   "id": "f111",
+   "src": "stateland",
+   "kind": "land",
+   "ageH": 144,
+   "geo": "Telangana",
+   "title": "TGIIC — allotment of 5 acres at Maheshwaram for EV charger assembly",
+   "body": "Allotment of 5 acres at the Maheshwaram electronics cluster for assembly of EV chargers.",
+   "fields": [
+    [
+     "Site",
+     "Maheshwaram"
+    ],
+    [
+     "Area",
+     "5 acres"
+    ],
+    [
+     "Purpose",
+     "EV charger assembly"
+    ]
+   ],
+   "a": {
+    "rel": false,
+    "why": "EV equipment."
+   }
+  }
+ ],
+ "history": {
+  "companies": [
+   {
+    "id": "h0",
+    "name": "Konkan Digital Realty",
+    "v": "dc",
+    "city": "Mumbai",
+    "state": "Maharashtra"
+   },
+   {
+    "id": "h1",
+    "name": "Pallava Data Estates",
+    "v": "dc",
+    "city": "Chennai",
+    "state": "Tamil Nadu"
+   },
+   {
+    "id": "h2",
+    "name": "Ganga Cloud Parks",
+    "v": "dc",
+    "city": "Noida",
+    "state": "Uttar Pradesh"
+   },
+   {
+    "id": "h3",
+    "name": "Hoysala Compute Campus",
+    "v": "dc",
+    "city": "Bengaluru",
+    "state": "Karnataka"
+   },
+   {
+    "id": "h4",
+    "name": "Frostline Thermal Works",
+    "v": "cdu",
+    "city": "Pune",
+    "state": "Maharashtra"
+   },
+   {
+    "id": "h5",
+    "name": "Cauvery Heat Transfer",
+    "v": "cdu",
+    "city": "Coimbatore",
+    "state": "Tamil Nadu"
+   },
+   {
+    "id": "h6",
+    "name": "Satpura Projects & Engineering",
+    "v": "epc",
+    "city": "Nagpur",
+    "state": "Maharashtra"
+   },
+   {
+    "id": "h7",
+    "name": "Chola MEP Contracts",
+    "v": "epc",
+    "city": "Chennai",
+    "state": "Tamil Nadu"
+   },
+   {
+    "id": "h8",
+    "name": "Kutch Offshore Energy",
+    "v": "og",
+    "city": "Mundra",
+    "state": "Gujarat"
+   },
+   {
+    "id": "h9",
+    "name": "Brahmaputra Fertilisers",
+    "v": "og",
+    "city": "Dibrugarh",
+    "state": "Assam"
+   },
+   {
+    "id": "h10",
+    "name": "Shivalik Ordnance Works",
+    "v": "def",
+    "city": "Dehradun",
+    "state": "Uttarakhand"
+   },
+   {
+    "id": "h11",
+    "name": "Malabar Marine Systems",
+    "v": "def",
+    "city": "Kochi",
+    "state": "Kerala"
+   }
+  ],
+  "signals": [
+   {
+    "id": "hs000",
+    "companyId": "sahyadri",
+    "company": "Sahyadri DC Realty",
+    "vertical": "dc",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "trigger": "expansion",
+    "score": 48,
+    "ageD": 75,
+    "status": "converted",
+    "owner": "Priya Nair",
+    "firstTouchH": 53,
+    "briefOpened": false,
+    "contactsFound": 3,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs001",
+    "companyId": "h3",
+    "company": "Hoysala Compute Campus",
+    "vertical": "dc",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "trigger": "hiring",
+    "score": 66,
+    "ageD": 15,
+    "status": "claimed",
+    "owner": "Priya Nair",
+    "firstTouchH": 28,
+    "briefOpened": true,
+    "contactsFound": 2,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs002",
+    "companyId": "mahanadi",
+    "company": "Mahanadi Hydrocarbons",
+    "vertical": "og",
+    "city": "Paradip",
+    "state": "Odisha",
+    "trigger": "tender",
+    "score": 65,
+    "ageD": 31,
+    "status": "claimed",
+    "owner": "Priya Nair",
+    "firstTouchH": 61,
+    "briefOpened": true,
+    "contactsFound": 4,
+    "contactsVerified": 4
+   },
+   {
+    "id": "hs003",
+    "companyId": "vayuna",
+    "company": "Vayuna Data Parks",
+    "vertical": "dc",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "trigger": "partner",
+    "score": 66,
+    "ageD": 57,
+    "status": "claimed",
+    "owner": "Rahul Deshmukh",
+    "firstTouchH": 53,
+    "briefOpened": false,
+    "contactsFound": 4,
+    "contactsVerified": 4
+   },
+   {
+    "id": "hs004",
+    "companyId": "h7",
+    "company": "Chola MEP Contracts",
+    "vertical": "epc",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "trigger": "partner",
+    "score": 52,
+    "ageD": 22,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": false,
+    "contactsFound": 4,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs005",
+    "companyId": "vindhya",
+    "company": "Vindhya Naval Engineering",
+    "vertical": "def",
+    "city": "Visakhapatnam",
+    "state": "Andhra Pradesh",
+    "trigger": "tender",
+    "score": 38,
+    "ageD": 81,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 3,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs006",
+    "companyId": "vindhya",
+    "company": "Vindhya Naval Engineering",
+    "vertical": "def",
+    "city": "Visakhapatnam",
+    "state": "Andhra Pradesh",
+    "trigger": "tender",
+    "score": 42,
+    "ageD": 26,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": false,
+    "contactsFound": 3,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs007",
+    "companyId": "deccan",
+    "company": "Deccan Turnkey Projects",
+    "vertical": "epc",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "trigger": "land",
+    "score": 73,
+    "ageD": 87,
+    "status": "converted",
+    "owner": "Rahul Deshmukh",
+    "firstTouchH": 13,
+    "briefOpened": true,
+    "contactsFound": 5,
+    "contactsVerified": 4
+   },
+   {
+    "id": "hs008",
+    "companyId": "godavari",
+    "company": "Godavari Gas Processing",
+    "vertical": "og",
+    "city": "Kakinada",
+    "state": "Andhra Pradesh",
+    "trigger": "land",
+    "score": 87,
+    "ageD": 33,
+    "status": "claimed",
+    "owner": "Rahul Deshmukh",
+    "firstTouchH": 27,
+    "briefOpened": true,
+    "contactsFound": 3,
+    "contactsVerified": 1
+   },
+   {
+    "id": "hs009",
+    "companyId": "kaveri",
+    "company": "Kaveri Colo Infrastructure",
+    "vertical": "dc",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "trigger": "partner",
+    "score": 56,
+    "ageD": 29,
+    "status": "claimed",
+    "owner": "Priya Nair",
+    "firstTouchH": 48,
+    "briefOpened": true,
+    "contactsFound": 2,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs010",
+    "companyId": "zephyr",
+    "company": "Zephyr Liquid Cooling",
+    "vertical": "cdu",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "trigger": "expansion",
+    "score": 54,
+    "ageD": 49,
+    "status": "claimed",
+    "owner": "Priya Nair",
+    "firstTouchH": 7,
+    "briefOpened": true,
+    "contactsFound": 4,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs011",
+    "companyId": "h2",
+    "company": "Ganga Cloud Parks",
+    "vertical": "dc",
+    "city": "Noida",
+    "state": "Uttar Pradesh",
+    "trigger": "expansion",
+    "score": 47,
+    "ageD": 41,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": false,
+    "contactsFound": 3,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs012",
+    "companyId": "h8",
+    "company": "Kutch Offshore Energy",
+    "vertical": "og",
+    "city": "Mundra",
+    "state": "Gujarat",
+    "trigger": "land",
+    "score": 91,
+    "ageD": 84,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 4,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs013",
+    "companyId": "h11",
+    "company": "Malabar Marine Systems",
+    "vertical": "def",
+    "city": "Kochi",
+    "state": "Kerala",
+    "trigger": "land",
+    "score": 57,
+    "ageD": 63,
+    "status": "dismissed",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 4,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs014",
+    "companyId": "arcot",
+    "company": "Arcot Cloud Estates",
+    "vertical": "dc",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "trigger": "expansion",
+    "score": 85,
+    "ageD": 39,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 4,
+    "contactsVerified": 4
+   },
+   {
+    "id": "hs015",
+    "companyId": "garuda",
+    "company": "Garuda Aerostructures",
+    "vertical": "def",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "trigger": "expansion",
+    "score": 82,
+    "ageD": 24,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 2,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs016",
+    "companyId": "northgrid",
+    "company": "NorthGrid Hyperscale India",
+    "vertical": "dc",
+    "city": "Noida",
+    "state": "Uttar Pradesh",
+    "trigger": "partner",
+    "score": 81,
+    "ageD": 38,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 5,
+    "contactsVerified": 4
+   },
+   {
+    "id": "hs017",
+    "companyId": "coolantdyn",
+    "company": "Coolant Dynamics Asia",
+    "vertical": "cdu",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "trigger": "partner",
+    "score": 42,
+    "ageD": 90,
+    "status": "dismissed",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": false,
+    "contactsFound": 2,
+    "contactsVerified": 1
+   },
+   {
+    "id": "hs018",
+    "companyId": "h9",
+    "company": "Brahmaputra Fertilisers",
+    "vertical": "og",
+    "city": "Dibrugarh",
+    "state": "Assam",
+    "trigger": "land",
+    "score": 63,
+    "ageD": 20,
+    "status": "claimed",
+    "owner": "Sameer Kulkarni",
+    "firstTouchH": 37,
+    "briefOpened": false,
+    "contactsFound": 2,
+    "contactsVerified": 1
+   },
+   {
+    "id": "hs019",
+    "companyId": "h8",
+    "company": "Kutch Offshore Energy",
+    "vertical": "og",
+    "city": "Mundra",
+    "state": "Gujarat",
+    "trigger": "expansion",
+    "score": 64,
+    "ageD": 78,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 3,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs020",
+    "companyId": "h5",
+    "company": "Cauvery Heat Transfer",
+    "vertical": "cdu",
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "trigger": "expansion",
+    "score": 64,
+    "ageD": 62,
+    "status": "converted",
+    "owner": "Rahul Deshmukh",
+    "firstTouchH": 41,
+    "briefOpened": false,
+    "contactsFound": 3,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs021",
+    "companyId": "vayuna",
+    "company": "Vayuna Data Parks",
+    "vertical": "dc",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "trigger": "hiring",
+    "score": 45,
+    "ageD": 74,
+    "status": "converted",
+    "owner": "Sameer Kulkarni",
+    "firstTouchH": 38,
+    "briefOpened": true,
+    "contactsFound": 5,
+    "contactsVerified": 4
+   },
+   {
+    "id": "hs022",
+    "companyId": "h8",
+    "company": "Kutch Offshore Energy",
+    "vertical": "og",
+    "city": "Mundra",
+    "state": "Gujarat",
+    "trigger": "land",
+    "score": 71,
+    "ageD": 40,
+    "status": "claimed",
+    "owner": "Priya Nair",
+    "firstTouchH": 48,
+    "briefOpened": false,
+    "contactsFound": 3,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs023",
+    "companyId": "h7",
+    "company": "Chola MEP Contracts",
+    "vertical": "epc",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "trigger": "expansion",
+    "score": 87,
+    "ageD": 72,
+    "status": "claimed",
+    "owner": "Sameer Kulkarni",
+    "firstTouchH": 43,
+    "briefOpened": false,
+    "contactsFound": 2,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs024",
+    "companyId": "h9",
+    "company": "Brahmaputra Fertilisers",
+    "vertical": "og",
+    "city": "Dibrugarh",
+    "state": "Assam",
+    "trigger": "expansion",
+    "score": 71,
+    "ageD": 55,
+    "status": "converted",
+    "owner": "Rahul Deshmukh",
+    "firstTouchH": 56,
+    "briefOpened": false,
+    "contactsFound": 2,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs025",
+    "companyId": "vindhya",
+    "company": "Vindhya Naval Engineering",
+    "vertical": "def",
+    "city": "Visakhapatnam",
+    "state": "Andhra Pradesh",
+    "trigger": "land",
+    "score": 67,
+    "ageD": 33,
+    "status": "dismissed",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": false,
+    "contactsFound": 4,
+    "contactsVerified": 4
+   },
+   {
+    "id": "hs026",
+    "companyId": "kalinga",
+    "company": "Kalinga Engineering & Construction",
+    "vertical": "epc",
+    "city": "Bhubaneswar",
+    "state": "Odisha",
+    "trigger": "expansion",
+    "score": 76,
+    "ageD": 22,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 5,
+    "contactsVerified": 5
+   },
+   {
+    "id": "hs027",
+    "companyId": "aravalli",
+    "company": "Aravalli Defence Systems",
+    "vertical": "def",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "trigger": "tender",
+    "score": 45,
+    "ageD": 85,
+    "status": "claimed",
+    "owner": "Rahul Deshmukh",
+    "firstTouchH": 4,
+    "briefOpened": true,
+    "contactsFound": 2,
+    "contactsVerified": 1
+   },
+   {
+    "id": "hs028",
+    "companyId": "coolantdyn",
+    "company": "Coolant Dynamics Asia",
+    "vertical": "cdu",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "trigger": "partner",
+    "score": 85,
+    "ageD": 13,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 3,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs029",
+    "companyId": "thermacore",
+    "company": "Thermacore Fluid Systems",
+    "vertical": "cdu",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "trigger": "partner",
+    "score": 74,
+    "ageD": 30,
+    "status": "claimed",
+    "owner": "Rahul Deshmukh",
+    "firstTouchH": 45,
+    "briefOpened": true,
+    "contactsFound": 3,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs030",
+    "companyId": "h6",
+    "company": "Satpura Projects & Engineering",
+    "vertical": "epc",
+    "city": "Nagpur",
+    "state": "Maharashtra",
+    "trigger": "hiring",
+    "score": 79,
+    "ageD": 65,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 4,
+    "contactsVerified": 4
+   },
+   {
+    "id": "hs031",
+    "companyId": "varuna",
+    "company": "Varuna MEP Engineers",
+    "vertical": "epc",
+    "city": "Gurugram",
+    "state": "Haryana",
+    "trigger": "expansion",
+    "score": 68,
+    "ageD": 92,
+    "status": "claimed",
+    "owner": "Sameer Kulkarni",
+    "firstTouchH": 13,
+    "briefOpened": true,
+    "contactsFound": 4,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs032",
+    "companyId": "coolantdyn",
+    "company": "Coolant Dynamics Asia",
+    "vertical": "cdu",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "trigger": "partner",
+    "score": 68,
+    "ageD": 19,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": false,
+    "contactsFound": 5,
+    "contactsVerified": 4
+   },
+   {
+    "id": "hs033",
+    "companyId": "kaveri",
+    "company": "Kaveri Colo Infrastructure",
+    "vertical": "dc",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "trigger": "partner",
+    "score": 78,
+    "ageD": 13,
+    "status": "converted",
+    "owner": "Sameer Kulkarni",
+    "firstTouchH": 15,
+    "briefOpened": false,
+    "contactsFound": 4,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs034",
+    "companyId": "h4",
+    "company": "Frostline Thermal Works",
+    "vertical": "cdu",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "trigger": "partner",
+    "score": 68,
+    "ageD": 59,
+    "status": "claimed",
+    "owner": "Sameer Kulkarni",
+    "firstTouchH": 2,
+    "briefOpened": true,
+    "contactsFound": 2,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs035",
+    "companyId": "h9",
+    "company": "Brahmaputra Fertilisers",
+    "vertical": "og",
+    "city": "Dibrugarh",
+    "state": "Assam",
+    "trigger": "expansion",
+    "score": 58,
+    "ageD": 75,
+    "status": "dismissed",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": false,
+    "contactsFound": 3,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs036",
+    "companyId": "kalinga",
+    "company": "Kalinga Engineering & Construction",
+    "vertical": "epc",
+    "city": "Bhubaneswar",
+    "state": "Odisha",
+    "trigger": "land",
+    "score": 77,
+    "ageD": 17,
+    "status": "claimed",
+    "owner": "Priya Nair",
+    "firstTouchH": 5,
+    "briefOpened": false,
+    "contactsFound": 3,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs037",
+    "companyId": "nordvik",
+    "company": "Nordvik Thermal India",
+    "vertical": "cdu",
+    "city": "Sri City",
+    "state": "Andhra Pradesh",
+    "trigger": "hiring",
+    "score": 81,
+    "ageD": 79,
+    "status": "dismissed",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 2,
+    "contactsVerified": 1
+   },
+   {
+    "id": "hs038",
+    "companyId": "trishul",
+    "company": "Trishul Infra EPC",
+    "vertical": "epc",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "trigger": "partner",
+    "score": 45,
+    "ageD": 16,
+    "status": "dismissed",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": false,
+    "contactsFound": 2,
+    "contactsVerified": 1
+   },
+   {
+    "id": "hs039",
+    "companyId": "narmada",
+    "company": "Narmada Specialty Chemicals",
+    "vertical": "og",
+    "city": "Dahej",
+    "state": "Gujarat",
+    "trigger": "tender",
+    "score": 59,
+    "ageD": 88,
+    "status": "converted",
+    "owner": "Priya Nair",
+    "firstTouchH": 12,
+    "briefOpened": true,
+    "contactsFound": 4,
+    "contactsVerified": 4
+   },
+   {
+    "id": "hs040",
+    "companyId": "garuda",
+    "company": "Garuda Aerostructures",
+    "vertical": "def",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "trigger": "land",
+    "score": 72,
+    "ageD": 42,
+    "status": "claimed",
+    "owner": "Priya Nair",
+    "firstTouchH": 19,
+    "briefOpened": true,
+    "contactsFound": 3,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs041",
+    "companyId": "garuda",
+    "company": "Garuda Aerostructures",
+    "vertical": "def",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "trigger": "tender",
+    "score": 58,
+    "ageD": 90,
+    "status": "converted",
+    "owner": "Sameer Kulkarni",
+    "firstTouchH": 47,
+    "briefOpened": true,
+    "contactsFound": 2,
+    "contactsVerified": 1
+   },
+   {
+    "id": "hs042",
+    "companyId": "zephyr",
+    "company": "Zephyr Liquid Cooling",
+    "vertical": "cdu",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "trigger": "expansion",
+    "score": 65,
+    "ageD": 83,
+    "status": "dismissed",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 3,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs043",
+    "companyId": "garuda",
+    "company": "Garuda Aerostructures",
+    "vertical": "def",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "trigger": "expansion",
+    "score": 78,
+    "ageD": 50,
+    "status": "dismissed",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 5,
+    "contactsVerified": 4
+   },
+   {
+    "id": "hs044",
+    "companyId": "indusedge",
+    "company": "Indus Edge Compute",
+    "vertical": "dc",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "trigger": "land",
+    "score": 74,
+    "ageD": 12,
+    "status": "claimed",
+    "owner": "Priya Nair",
+    "firstTouchH": 12,
+    "briefOpened": true,
+    "contactsFound": 3,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs045",
+    "companyId": "saurashtra",
+    "company": "Saurashtra Petrochem",
+    "vertical": "og",
+    "city": "Jamnagar",
+    "state": "Gujarat",
+    "trigger": "land",
+    "score": 91,
+    "ageD": 38,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 3,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs046",
+    "companyId": "mahanadi",
+    "company": "Mahanadi Hydrocarbons",
+    "vertical": "og",
+    "city": "Paradip",
+    "state": "Odisha",
+    "trigger": "land",
+    "score": 73,
+    "ageD": 89,
+    "status": "dismissed",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 2,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs047",
+    "companyId": "indusedge",
+    "company": "Indus Edge Compute",
+    "vertical": "dc",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "trigger": "partner",
+    "score": 50,
+    "ageD": 71,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 3,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs048",
+    "companyId": "trishul",
+    "company": "Trishul Infra EPC",
+    "vertical": "epc",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "trigger": "expansion",
+    "score": 66,
+    "ageD": 70,
+    "status": "converted",
+    "owner": "Rahul Deshmukh",
+    "firstTouchH": 26,
+    "briefOpened": true,
+    "contactsFound": 3,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs049",
+    "companyId": "tidewater",
+    "company": "Tidewater Digital Campus",
+    "vertical": "dc",
+    "city": "Visakhapatnam",
+    "state": "Andhra Pradesh",
+    "trigger": "partner",
+    "score": 45,
+    "ageD": 12,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 5,
+    "contactsVerified": 4
+   },
+   {
+    "id": "hs050",
+    "companyId": "mahanadi",
+    "company": "Mahanadi Hydrocarbons",
+    "vertical": "og",
+    "city": "Paradip",
+    "state": "Odisha",
+    "trigger": "tender",
+    "score": 55,
+    "ageD": 31,
+    "status": "dismissed",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 3,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs051",
+    "companyId": "h5",
+    "company": "Cauvery Heat Transfer",
+    "vertical": "cdu",
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "trigger": "partner",
+    "score": 45,
+    "ageD": 9,
+    "status": "claimed",
+    "owner": "Priya Nair",
+    "firstTouchH": 29,
+    "briefOpened": true,
+    "contactsFound": 4,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs052",
+    "companyId": "h5",
+    "company": "Cauvery Heat Transfer",
+    "vertical": "cdu",
+    "city": "Coimbatore",
+    "state": "Tamil Nadu",
+    "trigger": "partner",
+    "score": 79,
+    "ageD": 42,
+    "status": "claimed",
+    "owner": "Rahul Deshmukh",
+    "firstTouchH": 22,
+    "briefOpened": true,
+    "contactsFound": 4,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs053",
+    "companyId": "h4",
+    "company": "Frostline Thermal Works",
+    "vertical": "cdu",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "trigger": "expansion",
+    "score": 73,
+    "ageD": 55,
+    "status": "dismissed",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 5,
+    "contactsVerified": 5
+   },
+   {
+    "id": "hs054",
+    "companyId": "godavari",
+    "company": "Godavari Gas Processing",
+    "vertical": "og",
+    "city": "Kakinada",
+    "state": "Andhra Pradesh",
+    "trigger": "tender",
+    "score": 50,
+    "ageD": 72,
+    "status": "dismissed",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": false,
+    "contactsFound": 2,
+    "contactsVerified": 1
+   },
+   {
+    "id": "hs055",
+    "companyId": "trishul",
+    "company": "Trishul Infra EPC",
+    "vertical": "epc",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "trigger": "expansion",
+    "score": 66,
+    "ageD": 18,
+    "status": "claimed",
+    "owner": "Sameer Kulkarni",
+    "firstTouchH": 60,
+    "briefOpened": true,
+    "contactsFound": 4,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs056",
+    "companyId": "h10",
+    "company": "Shivalik Ordnance Works",
+    "vertical": "def",
+    "city": "Dehradun",
+    "state": "Uttarakhand",
+    "trigger": "expansion",
+    "score": 75,
+    "ageD": 47,
+    "status": "claimed",
+    "owner": "Sameer Kulkarni",
+    "firstTouchH": 17,
+    "briefOpened": false,
+    "contactsFound": 3,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs057",
+    "companyId": "saurashtra",
+    "company": "Saurashtra Petrochem",
+    "vertical": "og",
+    "city": "Jamnagar",
+    "state": "Gujarat",
+    "trigger": "tender",
+    "score": 55,
+    "ageD": 39,
+    "status": "claimed",
+    "owner": "Rahul Deshmukh",
+    "firstTouchH": 34,
+    "briefOpened": true,
+    "contactsFound": 5,
+    "contactsVerified": 5
+   },
+   {
+    "id": "hs058",
+    "companyId": "h8",
+    "company": "Kutch Offshore Energy",
+    "vertical": "og",
+    "city": "Mundra",
+    "state": "Gujarat",
+    "trigger": "tender",
+    "score": 65,
+    "ageD": 85,
+    "status": "claimed",
+    "owner": "Rahul Deshmukh",
+    "firstTouchH": 50,
+    "briefOpened": true,
+    "contactsFound": 2,
+    "contactsVerified": 1
+   },
+   {
+    "id": "hs059",
+    "companyId": "h2",
+    "company": "Ganga Cloud Parks",
+    "vertical": "dc",
+    "city": "Noida",
+    "state": "Uttar Pradesh",
+    "trigger": "expansion",
+    "score": 49,
+    "ageD": 91,
+    "status": "converted",
+    "owner": "Priya Nair",
+    "firstTouchH": 51,
+    "briefOpened": false,
+    "contactsFound": 2,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs060",
+    "companyId": "vayuna",
+    "company": "Vayuna Data Parks",
+    "vertical": "dc",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "trigger": "expansion",
+    "score": 62,
+    "ageD": 41,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": false,
+    "contactsFound": 4,
+    "contactsVerified": 4
+   },
+   {
+    "id": "hs061",
+    "companyId": "h3",
+    "company": "Hoysala Compute Campus",
+    "vertical": "dc",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "trigger": "hiring",
+    "score": 43,
+    "ageD": 46,
+    "status": "dismissed",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": false,
+    "contactsFound": 5,
+    "contactsVerified": 5
+   },
+   {
+    "id": "hs062",
+    "companyId": "coolantdyn",
+    "company": "Coolant Dynamics Asia",
+    "vertical": "cdu",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "trigger": "expansion",
+    "score": 47,
+    "ageD": 26,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": false,
+    "contactsFound": 5,
+    "contactsVerified": 5
+   },
+   {
+    "id": "hs063",
+    "companyId": "narmada",
+    "company": "Narmada Specialty Chemicals",
+    "vertical": "og",
+    "city": "Dahej",
+    "state": "Gujarat",
+    "trigger": "tender",
+    "score": 57,
+    "ageD": 10,
+    "status": "claimed",
+    "owner": "Rahul Deshmukh",
+    "firstTouchH": 33,
+    "briefOpened": true,
+    "contactsFound": 4,
+    "contactsVerified": 4
+   },
+   {
+    "id": "hs064",
+    "companyId": "coolantdyn",
+    "company": "Coolant Dynamics Asia",
+    "vertical": "cdu",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "trigger": "partner",
+    "score": 76,
+    "ageD": 68,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 2,
+    "contactsVerified": 1
+   },
+   {
+    "id": "hs065",
+    "companyId": "arcot",
+    "company": "Arcot Cloud Estates",
+    "vertical": "dc",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "trigger": "partner",
+    "score": 51,
+    "ageD": 45,
+    "status": "converted",
+    "owner": "Rahul Deshmukh",
+    "firstTouchH": 28,
+    "briefOpened": true,
+    "contactsFound": 5,
+    "contactsVerified": 4
+   },
+   {
+    "id": "hs066",
+    "companyId": "h9",
+    "company": "Brahmaputra Fertilisers",
+    "vertical": "og",
+    "city": "Dibrugarh",
+    "state": "Assam",
+    "trigger": "land",
+    "score": 74,
+    "ageD": 35,
+    "status": "claimed",
+    "owner": "Rahul Deshmukh",
+    "firstTouchH": 44,
+    "briefOpened": true,
+    "contactsFound": 4,
+    "contactsVerified": 4
+   },
+   {
+    "id": "hs067",
+    "companyId": "trishul",
+    "company": "Trishul Infra EPC",
+    "vertical": "epc",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "trigger": "expansion",
+    "score": 86,
+    "ageD": 12,
+    "status": "claimed",
+    "owner": "Priya Nair",
+    "firstTouchH": 31,
+    "briefOpened": true,
+    "contactsFound": 4,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs068",
+    "companyId": "garuda",
+    "company": "Garuda Aerostructures",
+    "vertical": "def",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "trigger": "tender",
+    "score": 31,
+    "ageD": 32,
+    "status": "dismissed",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": false,
+    "contactsFound": 3,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs069",
+    "companyId": "zephyr",
+    "company": "Zephyr Liquid Cooling",
+    "vertical": "cdu",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "trigger": "hiring",
+    "score": 53,
+    "ageD": 12,
+    "status": "claimed",
+    "owner": "Rahul Deshmukh",
+    "firstTouchH": 28,
+    "briefOpened": false,
+    "contactsFound": 4,
+    "contactsVerified": 3
+   },
+   {
+    "id": "hs070",
+    "companyId": "h9",
+    "company": "Brahmaputra Fertilisers",
+    "vertical": "og",
+    "city": "Dibrugarh",
+    "state": "Assam",
+    "trigger": "tender",
+    "score": 48,
+    "ageD": 73,
+    "status": "claimed",
+    "owner": "Priya Nair",
+    "firstTouchH": 29,
+    "briefOpened": false,
+    "contactsFound": 5,
+    "contactsVerified": 5
+   },
+   {
+    "id": "hs071",
+    "companyId": "h6",
+    "company": "Satpura Projects & Engineering",
+    "vertical": "epc",
+    "city": "Nagpur",
+    "state": "Maharashtra",
+    "trigger": "hiring",
+    "score": 71,
+    "ageD": 15,
+    "status": "claimed",
+    "owner": "Priya Nair",
+    "firstTouchH": 49,
+    "briefOpened": true,
+    "contactsFound": 5,
+    "contactsVerified": 5
+   },
+   {
+    "id": "hs072",
+    "companyId": "h0",
+    "company": "Konkan Digital Realty",
+    "vertical": "dc",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "trigger": "hiring",
+    "score": 53,
+    "ageD": 65,
+    "status": "claimed",
+    "owner": "Priya Nair",
+    "firstTouchH": 10,
+    "briefOpened": true,
+    "contactsFound": 3,
+    "contactsVerified": 2
+   },
+   {
+    "id": "hs073",
+    "companyId": "h4",
+    "company": "Frostline Thermal Works",
+    "vertical": "cdu",
+    "city": "Pune",
+    "state": "Maharashtra",
+    "trigger": "expansion",
+    "score": 86,
+    "ageD": 64,
+    "status": "new",
+    "owner": null,
+    "firstTouchH": null,
+    "briefOpened": true,
+    "contactsFound": 2,
+    "contactsVerified": 2
+   }
+  ],
+  "deals": [
+   {
+    "id": "d000",
+    "signalId": "hs000",
+    "companyId": "sahyadri",
+    "company": "Sahyadri DC Realty",
+    "vertical": "dc",
+    "name": "Sahyadri — Facility water headers",
+    "stage": "quotation",
+    "amountL": 840,
+    "owner": "Priya Nair",
+    "ageD": 73,
+    "closeInD": 23
+   },
+   {
+    "id": "d001",
+    "signalId": "hs001",
+    "companyId": "h3",
+    "company": "Hoysala Compute Campus",
+    "vertical": "dc",
+    "name": "Hoysala — 316L spool package",
+    "stage": "qualified",
+    "amountL": 800,
+    "owner": "Priya Nair",
+    "ageD": 11,
+    "closeInD": 87
+   },
+   {
+    "id": "d002",
+    "signalId": "hs003",
+    "companyId": "vayuna",
+    "company": "Vayuna Data Parks",
+    "vertical": "dc",
+    "name": "Vayuna — 316L spool package",
+    "stage": "qualified",
+    "amountL": 340,
+    "owner": "Rahul Deshmukh",
+    "ageD": 55,
+    "closeInD": 36
+   },
+   {
+    "id": "d003",
+    "signalId": "hs007",
+    "companyId": "deccan",
+    "company": "Deccan Turnkey Projects",
+    "vertical": "epc",
+    "name": "Deccan — Project pipe package",
+    "stage": "won",
+    "amountL": 160,
+    "owner": "Rahul Deshmukh",
+    "ageD": 86,
+    "closeInD": 96
+   },
+   {
+    "id": "d004",
+    "signalId": "hs009",
+    "companyId": "kaveri",
+    "company": "Kaveri Colo Infrastructure",
+    "vertical": "dc",
+    "name": "Kaveri — 316L spool package",
+    "stage": "qualified",
+    "amountL": 660,
+    "owner": "Priya Nair",
+    "ageD": 26,
+    "closeInD": 116
+   },
+   {
+    "id": "d005",
+    "signalId": "hs018",
+    "companyId": "h9",
+    "company": "Brahmaputra Fertilisers",
+    "vertical": "og",
+    "name": "Brahmaputra — Exchanger tube supply",
+    "stage": "qualified",
+    "amountL": 530,
+    "owner": "Sameer Kulkarni",
+    "ageD": 15,
+    "closeInD": 92
+   },
+   {
+    "id": "d006",
+    "signalId": "hs020",
+    "companyId": "h5",
+    "company": "Cauvery Heat Transfer",
+    "vertical": "cdu",
+    "name": "Cauvery — 316L tube supply agreement",
+    "stage": "negotiation",
+    "amountL": 120,
+    "owner": "Rahul Deshmukh",
+    "ageD": 60,
+    "closeInD": 108
+   },
+   {
+    "id": "d007",
+    "signalId": "hs021",
+    "companyId": "vayuna",
+    "company": "Vayuna Data Parks",
+    "vertical": "dc",
+    "name": "Vayuna — TCS loop piping",
+    "stage": "negotiation",
+    "amountL": 900,
+    "owner": "Sameer Kulkarni",
+    "ageD": 70,
+    "closeInD": 33
+   },
+   {
+    "id": "d008",
+    "signalId": "hs022",
+    "companyId": "h8",
+    "company": "Kutch Offshore Energy",
+    "vertical": "og",
+    "name": "Kutch — Exchanger tube supply",
+    "stage": "technical",
+    "amountL": 920,
+    "owner": "Priya Nair",
+    "ageD": 34,
+    "closeInD": 11
+   },
+   {
+    "id": "d009",
+    "signalId": "hs023",
+    "companyId": "h7",
+    "company": "Chola MEP Contracts",
+    "vertical": "epc",
+    "name": "Chola — Stock programme — 304L/316L",
+    "stage": "qualified",
+    "amountL": 195,
+    "owner": "Sameer Kulkarni",
+    "ageD": 67,
+    "closeInD": 107
+   },
+   {
+    "id": "d010",
+    "signalId": "hs024",
+    "companyId": "h9",
+    "company": "Brahmaputra Fertilisers",
+    "vertical": "og",
+    "name": "Brahmaputra — Exchanger tube supply",
+    "stage": "technical",
+    "amountL": 200,
+    "owner": "Rahul Deshmukh",
+    "ageD": 51,
+    "closeInD": 119
+   },
+   {
+    "id": "d011",
+    "signalId": "hs027",
+    "companyId": "aravalli",
+    "company": "Aravalli Defence Systems",
+    "vertical": "def",
+    "name": "Aravalli — NAG pipe package",
+    "stage": "qualified",
+    "amountL": 455,
+    "owner": "Rahul Deshmukh",
+    "ageD": 82,
+    "closeInD": 72
+   },
+   {
+    "id": "d012",
+    "signalId": "hs033",
+    "companyId": "kaveri",
+    "company": "Kaveri Colo Infrastructure",
+    "vertical": "dc",
+    "name": "Kaveri — 316L spool package",
+    "stage": "technical",
+    "amountL": 460,
+    "owner": "Sameer Kulkarni",
+    "ageD": 7,
+    "closeInD": 34
+   },
+   {
+    "id": "d013",
+    "signalId": "hs039",
+    "companyId": "narmada",
+    "company": "Narmada Specialty Chemicals",
+    "vertical": "og",
+    "name": "Narmada — Duplex + 316L pipe",
+    "stage": "lost",
+    "amountL": 430,
+    "owner": "Priya Nair",
+    "ageD": 87,
+    "closeInD": 18
+   },
+   {
+    "id": "d014",
+    "signalId": "hs041",
+    "companyId": "garuda",
+    "company": "Garuda Aerostructures",
+    "vertical": "def",
+    "name": "Garuda — NAG pipe package",
+    "stage": "won",
+    "amountL": 430,
+    "owner": "Sameer Kulkarni",
+    "ageD": 88,
+    "closeInD": 25
+   },
+   {
+    "id": "d015",
+    "signalId": "hs044",
+    "companyId": "indusedge",
+    "company": "Indus Edge Compute",
+    "vertical": "dc",
+    "name": "Indus — 316L spool package",
+    "stage": "qualified",
+    "amountL": 390,
+    "owner": "Priya Nair",
+    "ageD": 7,
+    "closeInD": 46
+   },
+   {
+    "id": "d016",
+    "signalId": "hs048",
+    "companyId": "trishul",
+    "company": "Trishul Infra EPC",
+    "vertical": "epc",
+    "name": "Trishul — Stock programme — 304L/316L",
+    "stage": "quotation",
+    "amountL": 295,
+    "owner": "Rahul Deshmukh",
+    "ageD": 67,
+    "closeInD": 72
+   },
+   {
+    "id": "d017",
+    "signalId": "hs051",
+    "companyId": "h5",
+    "company": "Cauvery Heat Transfer",
+    "vertical": "cdu",
+    "name": "Cauvery — Tube kits — CDU line",
+    "stage": "technical",
+    "amountL": 465,
+    "owner": "Priya Nair",
+    "ageD": 7,
+    "closeInD": 51
+   },
+   {
+    "id": "d018",
+    "signalId": "hs055",
+    "companyId": "trishul",
+    "company": "Trishul Infra EPC",
+    "vertical": "epc",
+    "name": "Trishul — Stock programme — 304L/316L",
+    "stage": "qualified",
+    "amountL": 155,
+    "owner": "Sameer Kulkarni",
+    "ageD": 17,
+    "closeInD": 13
+   },
+   {
+    "id": "d019",
+    "signalId": "hs058",
+    "companyId": "h8",
+    "company": "Kutch Offshore Energy",
+    "vertical": "og",
+    "name": "Kutch — Exchanger tube supply",
+    "stage": "qualified",
+    "amountL": 540,
+    "owner": "Rahul Deshmukh",
+    "ageD": 84,
+    "closeInD": 69
+   },
+   {
+    "id": "d020",
+    "signalId": "hs059",
+    "companyId": "h2",
+    "company": "Ganga Cloud Parks",
+    "vertical": "dc",
+    "name": "Ganga — 316L spool package",
+    "stage": "lost",
+    "amountL": 630,
+    "owner": "Priya Nair",
+    "ageD": 90,
+    "closeInD": 95
+   },
+   {
+    "id": "d021",
+    "signalId": "hs065",
+    "companyId": "arcot",
+    "company": "Arcot Cloud Estates",
+    "vertical": "dc",
+    "name": "Arcot — Facility water headers",
+    "stage": "quotation",
+    "amountL": 420,
+    "owner": "Rahul Deshmukh",
+    "ageD": 44,
+    "closeInD": 28
+   },
+   {
+    "id": "d022",
+    "signalId": "hs072",
+    "companyId": "h0",
+    "company": "Konkan Digital Realty",
+    "vertical": "dc",
+    "name": "Konkan — TCS loop piping",
+    "stage": "qualified",
+    "amountL": 770,
+    "owner": "Priya Nair",
+    "ageD": 64,
+    "closeInD": 65
+   }
+  ]
+ },
+ "stages": [
+  "qualified",
+  "technical",
+  "sample",
+  "quotation",
+  "negotiation",
+  "won",
+  "lost"
+ ],
+ "team": [
+  {
+   "id": "u1",
+   "name": "Priya Nair",
+   "role": "Sr. Manager – Business Development",
+   "initials": "PN"
+  },
+  {
+   "id": "u2",
+   "name": "Rahul Deshmukh",
+   "role": "Manager – Projects Sales",
+   "initials": "RD"
+  },
+  {
+   "id": "u3",
+   "name": "Sameer Kulkarni",
+   "role": "Head – Growth & Marketing",
+   "initials": "SK"
+  }
+ ]
+}
