@@ -5,7 +5,7 @@ Updated: 2026-12-24 · Phase: building · ~70% of the Phase 1 demo
 ## Now
 - Three-section demo runs locally on a synthetic dataset: Delivery, Sales desk, CRM.
 - Tested: two-window sync, email composer, deal stage moves; DEMO-SCRIPT.md rehearsed end to end at 1440 px. Layout holds down to ~1024 px.
-- No git repo yet; nothing committed.
+- Git: branch `main` pushed to github.com/Apprentice2907/In-sig (public).
 
 ## Next
 - Decide whether "Send brief" should send a real email (Resend) and "Push to CRM" hit a real webhook; then wire the chosen one.
