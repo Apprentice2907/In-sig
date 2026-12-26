@@ -8,7 +8,7 @@ Updated: 2026-12-24 · Phase: building · ~70% of the Phase 1 demo
 - Git: branch `main` pushed to github.com/Apprentice2907/In-sig (public).
 
 ## Next
-- User reviews the plant-schematic redesign in the browser; then commit and push it (currently uncommitted, with `concepts/`).
+- Rehearse `DEMO-SCRIPT.md` end to end in the schematic look at 1440 px; fix any mismatch. (Redesign + `concepts/` pushed in `f467cf0`.)
 
 ## Pending
 - Real sources, a real LLM call and Apollo.io are not connected; all are simulated from `src/data/dataset.json`.
