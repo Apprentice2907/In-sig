@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { ARCHETYPES, FIT_LABEL, ME, TRIGGERS, VERTICALS, archByKey, companyById, contactById, itemById, sourceById, tLabel, vLabel, vShort } from '../data'
-import { fmtAge, fmtClock, fmtDateY } from '../engine/rules'
+import { useMemo, useRef, useState } from 'react'
+import { ME, TRIGGERS, VERTICALS, archByKey, companyById, contactById, itemById, sourceById, tLabel, vLabel } from '../data'
+import { bandOf, fmtAge, fmtClock, fmtDateY } from '../engine/rules'
 import { claim, dismiss, estimateDealL, logTouch, pushCrm, reopen, sendBrief, useDesk, useEngine } from '../store'
-import type { Band, Config, Contact, Signal, Workflow } from '../types'
-import { BandTag, Drawer, I, KV, Label, Lamp, Modal, ScoreCell, useNow } from '../ui/bits'
-import { Breakdown, Console, FunnelStrip, Wire } from '../ui/pipeline'
-import { FlowDiagram } from '../ui/flow'
+import type { Contact, Signal, Workflow } from '../types'
+import { Avatar, Close, Drawer, EmailStatus, I, KV, Modal, Score, Search, Status, Tabs, useNow, usePage } from '../ui/bits'
+import { Breakdown, FeedRows, ScanProgress, ago, partText } from '../ui/pipeline'
 
 const NEW_WF: Workflow = { status: 'new' }
 const wfOf = (wf: Record<string, Workflow>, id: string): Workflow => wf[id] ?? NEW_WF
@@ -26,30 +25,15 @@ export const outreach = (s: Signal, c: Contact) => {
 function Brief({ s }: { s: Signal }) {
   const co = companyById.get(s.companyId)!
   const prim = itemById.get(s.primaryId)!
-  const people = s.contactIds.map((i) => contactById.get(i)!)
   return (
-    <div className="mailwrap">
-      <div className="mailmeta">
-        <div><span>From</span>Upstream signals &lt;signals@upstream.rexedge.demo&gt;</div>
-        <div><span>To</span>{ME.name}</div>
-        <div><span>Subject</span><b>[{s.band.toUpperCase()} {s.score}] {co.name} — {tLabel(s.trigger)}, {s.city}</b></div>
-      </div>
-      <div className="mail">
-        <div className={`mail-band b-${s.band}`}>{s.band} intent · score {s.score} / 100 · {vLabel(s.vertical)}</div>
-        <h3>{co.name}</h3>
-        <p className="mail-sub">{co.sub} · {co.city}, {co.state} · {co.emp} employees</p>
-        <h4>What happened</h4>
-        <p>{prim.title}. <span className="src">Source: {sourceById.get(prim.src)!.name}{s.itemIds.length > 1 ? ` + ${s.itemIds.length - 1} more` : ''}, {fmtDateY(s.publishedAt)}</span></p>
-        <h4>Why now</h4>
-        <p>{s.whyNow}</p>
-        <h4>Who to contact</h4>
-        <table className="mail-t"><tbody>
-          {people.map((p) => (<tr key={p.id}><td><b>{p.name}</b><br />{p.title}</td><td>{p.email ?? '—'}<br />{p.phone ?? 'no direct line'}</td><td>{p.emailStatus}</td></tr>))}
-        </tbody></table>
-        <h4>Suggested angle</h4>
-        <p>{s.angle}</p>
-        <p className="mail-prod">Lead product: {s.product}</p>
-      </div>
+    <div className="modal-b mail">
+      <p className="note">To {ME.name}. Subject: {co.name}, {tLabel(s.trigger).toLowerCase()} in {s.city}</p>
+      <h3>{co.name} <Score score={s.score} band={s.band} /></h3>
+      <h4>What happened</h4><p>{prim.title}. <span className="note">{sourceById.get(prim.src)!.name}, {fmtDateY(s.publishedAt)}</span></p>
+      <h4>Why now</h4><p>{s.whyNow}</p>
+      <h4>What to say</h4><p>{s.angle}</p>
+      <h4>Who to contact</h4>
+      <ul>{s.contactIds.map((i) => contactById.get(i)!).map((p) => (<li key={p.id}><b>{p.name}</b>, {p.title}<small>{p.email ?? 'Email not found'}{p.phone ? `, ${p.phone}` : ''}</small></li>))}</ul>
     </div>
   )
 }
@@ -64,301 +48,250 @@ const payloadOf = (s: Signal) => {
   }
 }
 
-// ---------- drawer ----------
-function SignalDrawer({ id, onClose }: { id: string; onClose: () => void }) {
-  const s = useEngine((st) => st.signals[id])
-  const w = useDesk((st) => wfOf(st.wf, id))
-  const acts = useDesk((st) => st.acts)
-  const [modal, setModal] = useState<null | 'brief' | 'payload' | { mail: Contact }>(null)
-  const [sending, setSending] = useState(false)
+// ---------- one signal: its actions, popups and blocks, shared by all three designs ----------
+function useSignal(s: Signal | undefined) {
+  const w = useDesk((st) => (s ? wfOf(st.wf, s.id) : NEW_WF))
+  const [modal, setModal] = useState<null | 'brief' | 'crm' | { mail: Contact }>(null)
   const [draft, setDraft] = useState({ subject: '', body: '' })
-  if (!s) return null
-  const co = companyById.get(s.companyId)!
-  const people = s.contactIds.map((i) => contactById.get(i)!)
-  const group = ARCHETYPES[s.vertical]
+  if (!s) return { w, actions: null, modals: null, mail: () => {} }
   const sent = briefAt(s, w)
-  const mine = acts.filter((a) => a.signalId === id).sort((a, b) => b.t - a.t)
-
-  const doBrief = () => { setSending(true); const ms = sendBrief(s); window.setTimeout(() => setSending(false), Math.min(ms, 1600)) }
-  const openMail = (c: Contact) => { setDraft(outreach(s, c)); setModal({ mail: c }) }
-
-  return (
+  const mail = (c: Contact) => { setDraft(outreach(s, c)); setModal({ mail: c }) }
+  const first = s.contactIds.map((i) => contactById.get(i)!).find((c) => c.email)
+  const co = companyById.get(s.companyId)!
+  const actions = (
+    <div className="acts">
+      {w.status === 'new' ? <button className="btn primary" onClick={() => claim(s)}>Claim</button> : w.status === 'dismissed' ? <button className="btn" onClick={() => reopen(s)}>Reopen</button> : <button className="btn primary" disabled={!first} onClick={() => first && mail(first)}>{I.mail}Write email</button>}
+      <button className="btn" onClick={() => { if (!w.crmPushedAt) pushCrm(s); setModal('crm') }}>{w.crmPushedAt ? 'In CRM' : 'Add to CRM'}</button>
+      <button className="btn" onClick={() => { if (!sent) sendBrief(s); setModal('brief') }}>{sent ? 'View brief' : 'Send me the brief'}</button>
+      {w.status !== 'dismissed' && <button className="lnk" onClick={() => dismiss(s)}>Dismiss</button>}
+    </div>
+  )
+  const modals = (
     <>
-      <div className="sheet-h"><span>Signal datasheet</span><span>{s.id}</span></div>
-      <header className="dr-h">
-        <div>
-          <span className="eyebrow">{vLabel(s.vertical)} · {tLabel(s.trigger)} · {s.id}</span>
-          <h2>{co.name}</h2>
-          <p className="dr-sub">{co.sub} · {s.city}, {s.state}</p>
-        </div>
-        <div className={`bigscore b-${s.band}`}><b>{s.score}</b><BandTag band={s.band} solid /></div>
-        <button className="ibtn dr-x" onClick={onClose} aria-label="Close">{I.x}</button>
-      </header>
-
-      <div className="dr-actions">
-        {w.status === 'new' && <button className="btn primary" onClick={() => claim(s)}>{I.check}Claim signal</button>}
-        {w.status !== 'new' && <span className={`st st-${w.status}`}>{w.status}{w.owner ? ` · ${w.owner}` : ''}</span>}
-        <button className="btn" onClick={() => (sent ? setModal('brief') : doBrief())} disabled={sending}>{I.mail}{sending ? 'Sending…' : sent ? 'View brief' : 'Send sample brief'}</button>
-        <button className="btn" onClick={() => { pushCrm(s); setModal('payload') }}>{I.db}{w.crmPushedAt ? 'View CRM payload' : 'Push to CRM'}</button>
-        <span className="grow" />
-        {w.status === 'dismissed' ? <button className="btn ghost" onClick={() => reopen(s)}>Reopen</button> : <button className="btn ghost" onClick={() => dismiss(s)}>Dismiss</button>}
-      </div>
-      {(sent || w.crmPushedAt) && (
-        <div className="dr-receipts">
-          {sent && <span>{I.check} Brief delivered {fmtClock(sent)}{w.briefMs ? ` · ${(w.briefMs / 1000).toFixed(1)} s` : s.autoBriefAt ? ' · auto, hot signal' : ''} · <button className="lnk" onClick={() => setModal('brief')}>view brief</button></span>}
-          {w.crmPushedAt && <span>{I.check} In CRM since {fmtClock(w.crmPushedAt)}</span>}
-        </div>
-      )}
-
-      <div className="dr-body">
-        <section>
-          <Label right={`published ${fmtAge(s.publishedAt)} ago`}>Why now</Label>
-          <p className="lead">{s.whyNow}</p>
-          <div className="facts">
-            {s.mw && <span><b>{s.mw} MW</b>IT load</span>}
-            {s.capexCr && <span><b>₹{s.capexCr.toLocaleString('en-IN')} cr</b>stated value</span>}
-            {s.acres && <span><b>{s.acres} acres</b>site</span>}
-            <span><b>{s.itemIds.length}</b>source{s.itemIds.length > 1 ? 's' : ''}</span>
-            {s.fit.map((f) => (<span key={f} className="tag">{FIT_LABEL[f]}</span>))}
-          </div>
-        </section>
-
-        <section>
-          <Label right={s.product}>Suggested angle</Label>
-          <p>{s.angle}</p>
-        </section>
-
-        <section>
-          <Label right={`${people.filter((p) => p.emailStatus === 'verified').length} of ${people.length} verified`}>Buyer’s group</Label>
-          <div className="people">
-            {group.map((a) => {
-              const p = people.find((x) => x.arch === a.key)
-              if (!p) return (<div key={a.key} className="person none"><div><b>{a.label}</b><span>not requested or no credit left</span></div></div>)
-              return (
-                <div key={a.key} className="person">
-                  <span className="av">{p.name.split(' ').map((x) => x[0]).join('')}</span>
-                  <div className="pmain">
-                    <b>{p.name}</b><span>{p.title}</span>
-                    <span className="prole">{a.label} · {p.seniority} · {p.tenureY} y in role</span>
-                  </div>
-                  <div className="pcontact mono">
-                    <span>{p.email ?? 'email not found'}</span>
-                    <span className={`es es-${p.emailStatus.replace(' ', '-')}`}><i>{p.emailStatus} · {p.confidence}%</i> {p.phone ?? 'no direct line'}</span>
-                  </div>
-                  <div className="pact">
-                    <button className="ibtn" title="Write email" disabled={!p.email} onClick={() => openMail(p)}>{I.mail}</button>
-                    <button className="ibtn" title="Log a call" disabled={!p.phone} onClick={() => logTouch(s, p.id, 'call', `Call logged with ${p.name}`)}>{I.phone}</button>
-                    <span className="ibtn" title={p.linkedin}>{I.link}</span>
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </section>
-
-        <section>
-          <Label right="every point is traceable">Score breakdown</Label>
-          <Breakdown id={s.id} />
-        </section>
-
-        <section>
-          <Label right={co.domain}>Company snapshot</Label>
-          <p>{co.blurb}</p>
-          <KV rows={[['Legal name', co.legal], ['Headquarters', `${co.city}, ${co.state}`], ['Employees', co.emp], ['Revenue band', co.rev], ['Founded', co.founded]]} />
-        </section>
-
-        <section>
-          <Label right={`${s.itemIds.length} merged into one signal`}>Source citations</Label>
-          {s.itemIds.map((iid) => {
-            const it = itemById.get(iid)!
-            return (
-              <div key={iid} className="cite">
-                <div className="cite-h"><span className="wsrc">{it.src}</span><b>{sourceById.get(it.src)!.name}</b><span className="mono">{it.ageH < 36 ? `${Math.round(it.ageH)} h` : `${Math.round(it.ageH / 24)} d`} ago</span></div>
-                <p className="cite-t">{it.title}</p>
-                <p className="cite-b">{it.body}</p>
-              </div>
-            )
-          })}
-        </section>
-
-        {mine.length > 0 && (
-          <section>
-            <Label>Activity on this signal</Label>
-            <ul className="tl">{mine.map((a) => (<li key={a.id}><span className="mono">{fmtClock(a.t)}</span><b>{a.actor}</b><span>{a.text}</span></li>))}</ul>
-          </section>
-        )}
-      </div>
-
-      {modal === 'brief' && <Modal title="Sales brief — as delivered to the inbox" onClose={() => setModal(null)} width={640}><Brief s={s} /></Modal>}
-      {modal === 'payload' && (
-        <Modal title="CRM sync" onClose={() => setModal(null)} width={640}>
-          <div className="http"><b>POST</b> /hooks/crm/upsert <span className="ok">200 OK</span><span className="mono">demo listener · no external call</span></div>
-          <pre className="json tall">{JSON.stringify(payloadOf(s), null, 2)}</pre>
-          <div className="modal-f"><span className="note">1 account, {s.contactIds.length} contacts and 1 opportunity are now in the CRM section.</span><a className="btn primary" href="#/crm/deals" onClick={() => setModal(null)}>Open in CRM {I.arrow}</a></div>
+      {modal === 'brief' && <Modal title="Sales brief" onClose={() => setModal(null)}><Brief s={s} /></Modal>}
+      {modal === 'crm' && (
+        <Modal title="Added to the CRM" onClose={() => setModal(null)} width={520}>
+          <div className="modal-b"><p>{co.name} is in the CRM with {s.contactIds.length} contacts and one new deal.</p>
+            <details><summary>Show the data sent (JSON)</summary><pre>{JSON.stringify(payloadOf(s), null, 2)}</pre></details>
+            <p className="note">In this demo it goes to the built-in CRM, not an outside service.</p></div>
+          <div className="modal-f"><button className="btn" onClick={() => setModal(null)}>Stay here</button><a className="btn primary" href="#/crm/deals" onClick={() => setModal(null)}>Open in CRM</a></div>
         </Modal>
       )}
       {modal && typeof modal === 'object' && (
-        <Modal title={`Email to ${modal.mail.name}`} onClose={() => setModal(null)} width={600}>
-          <div className="compose">
-            <div className="cmeta"><span>To</span>{modal.mail.email}<i className={`es es-${modal.mail.emailStatus.replace(' ', '-')}`}>{modal.mail.emailStatus}</i></div>
-            <div className="cmeta"><span>Subject</span><input value={draft.subject} onChange={(e) => setDraft({ ...draft, subject: e.target.value })} /></div>
-            <textarea value={draft.body} onChange={(e) => setDraft({ ...draft, body: e.target.value })} rows={12} />
+        <Modal title={`Email ${modal.mail.name}`} onClose={() => setModal(null)}>
+          <div className="modal-b compose">
+            <p>To {modal.mail.email} <EmailStatus s={modal.mail.emailStatus} /></p>
+            <label>Subject<input value={draft.subject} onChange={(e) => setDraft({ ...draft, subject: e.target.value })} /></label>
+            <label>Message<textarea rows={11} value={draft.body} onChange={(e) => setDraft({ ...draft, body: e.target.value })} /></label>
           </div>
-          <div className="modal-f"><span className="note">Draft built from the signal. Edit before sending.</span>
-            <button className="btn primary" onClick={() => { logTouch(s, modal.mail.id, 'email', `Email sent to ${modal.mail.name} — “${draft.subject}”`); setModal(null) }}>{I.send}Send and log</button>
-          </div>
+          <div className="modal-f"><span className="note grow">Demo: the email is logged, not really sent.</span><button className="btn primary" onClick={() => { logTouch(s, modal.mail.id, 'email', `Email sent to ${modal.mail.name}: “${draft.subject}”`); setModal(null) }}>Send and log</button></div>
         </Modal>
       )}
     </>
   )
+  return { w, actions, modals, mail }
 }
 
-// ---------- read-only engine view ----------
-function ParamsReadOnly({ cfg, rev }: { cfg: Config; rev: number }) {
+const sizeOf = (s: Signal) => [s.mw && `${s.mw} MW`, s.capexCr && `₹${s.capexCr.toLocaleString('en-IN')} cr`, s.acres && `${s.acres} acres`].filter(Boolean).join(', ')
+const Why = ({ s }: { s: Signal }) => (<section><h3>Why now</h3><p className="lead">{s.whyNow}</p></section>)
+const Angle = ({ s }: { s: Signal }) => (<section><h3>What to say</h3><p>{s.angle}</p><p className="note">Lead product: {s.product}</p></section>)
+
+function People({ s, mail }: { s: Signal; mail: (c: Contact) => void }) {
+  const acts = useDesk((st) => st.acts)
+  const people = s.contactIds.map((i) => contactById.get(i)!)
+  if (!people.length) return <div className="empty"><b>No contacts yet</b><span>{s.phase === 'enriching' ? 'Looking them up now.' : 'The contact limit for this scan was used up.'}</span></div>
   return (
-    <div className="ro">
-      <KV rows={[
-        ['Verticals', VERTICALS.filter((v) => cfg.verticals[v.key]).map((v) => v.label).join(' · ')],
-        ['Signal types', TRIGGERS.filter((t) => cfg.triggers[t.key]).map((t) => t.label).join(' · ')],
-        ['States', `${cfg.regions.length} in scope`],
-        ['Priority corridors', cfg.corridors.join(' · ')],
-        ['Keywords', cfg.include.join(', ')],
-        ['Negative keywords', cfg.exclude.join(', ')],
-        ['Freshness window', `${cfg.freshnessDays} days`],
-        ['Bands', `hot ≥ ${cfg.hot} · warm ≥ ${cfg.warm} · delivery floor ${cfg.minDeliver}`],
-        ['Ruleset', `r${rev}`],
-      ]} />
-    </div>
+    <ul className="people">
+      {people.map((p) => {
+        const last = acts.filter((a) => a.contactId === p.id && a.signalId === s.id).sort((a, b) => b.t - a.t)[0]
+        return (
+          <li key={p.id}><Avatar name={p.name} />
+            <div className="who"><b>{p.name}</b><small>{p.title}</small></div>
+            <div className="reach"><span>{p.email ?? 'No email found'} {p.email && <EmailStatus s={p.emailStatus} />}</span><small>{p.phone ?? 'No direct phone'}{last && `. Last ${last.type} ${fmtAge(last.t)} ago`}</small></div>
+            <button className="ibtn" aria-label={`Email ${p.name}`} title="Write email" disabled={!p.email} onClick={() => mail(p)}>{I.mail}</button>
+            <button className="ibtn" aria-label={`Log a call with ${p.name}`} title="Log a call" disabled={!p.phone} onClick={() => logTouch(s, p.id, 'call', `Call logged with ${p.name}`)}>{I.phone}</button>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+const Cites = ({ s }: { s: Signal }) => (
+  <ul className="cites">{s.itemIds.map((i) => { const it = itemById.get(i)!; return (<li key={i}><b>{it.title}</b><small>{sourceById.get(it.src)!.name}, {ago(it.ageH)}</small><p>{it.body}</p></li>) })}</ul>
+)
+function Activity({ s }: { s: Signal }) {
+  const acts = useDesk((st) => st.acts)
+  const rows = [...acts.filter((a) => a.signalId === s.id).map((a) => ({ t: a.t, who: a.actor, text: a.text })), ...(s.autoBriefAt ? [{ t: s.autoBriefAt, who: 'Upstream', text: 'Brief emailed automatically' }] : []), { t: s.detectedAt, who: 'Upstream', text: `Signal found, score ${s.score}` }].sort((a, b) => b.t - a.t)
+  return <ul className="tl">{rows.map((r, i) => (<li key={i}><b>{r.text}</b><small>{r.who}, {fmtClock(r.t).slice(0, 5)}</small></li>))}</ul>
+}
+function Facts({ s }: { s: Signal }) {
+  const co = companyById.get(s.companyId)!
+  return <KV rows={[['Signal', tLabel(s.trigger)], ['Location', `${s.city}, ${s.state}`], ['Project size', sizeOf(s) || 'Not stated'], ['Customer type', vLabel(s.vertical)], ['Employees', co.emp ?? '—'], ['Revenue', co.rev ?? '—'], ['Website', co.domain ?? '—']]} />
+}
+
+/** the strongest reasons behind the score, in plain words */
+function Reasons({ s }: { s: Signal }) {
+  const top = s.breakdown.filter((p) => p.pts > 0).sort((a, b) => b.pts - a.pts).slice(0, 4)
+  return <ul className="reasons">{top.map((p) => { const [k, v] = partText(p); return (<li key={p.label}>{I.check}<span>{k}<small>{v}</small></span><b>+{p.pts}</b></li>) })}</ul>
+}
+
+type Tab = 'overview' | 'contacts' | 'score' | 'sources' | 'activity'
+function Record({ s, wide }: { s: Signal; wide?: boolean }) {
+  const { w, actions, modals, mail } = useSignal(s)
+  const [tab, setTab] = useState<Tab>('overview')
+  const co = companyById.get(s.companyId)!
+  return (
+    <article className="record">
+      <header className="rec-h"><Avatar name={co.name} co big /><div><h1>{co.name} <Score score={s.score} band={s.band} /></h1><p>{co.sub}. {s.city}, {s.state} <Status s={w.status} /></p></div>{actions}</header>
+      <Tabs label="Company details" value={tab} onChange={setTab} items={[{ key: 'overview', label: 'Overview' }, { key: 'contacts', label: 'Contacts', n: s.contactIds.length }, { key: 'score', label: 'Score' }, { key: 'sources', label: 'Sources', n: s.itemIds.length }, { key: 'activity', label: 'Activity' }]} />
+      {tab === 'overview' && (wide
+        ? <div className="ov2"><div className="box"><h3>Details</h3><Facts s={s} /></div><div><div className="box"><Why s={s} /><Angle s={s} /></div><div className="box"><h3>Why it scored {s.score}</h3><Reasons s={s} /></div><div className="box people-box"><h3>Who to contact</h3><People s={s} mail={mail} /></div></div></div>
+        : <div className="ov1"><div><div className="box"><Why s={s} /><Angle s={s} /></div><div className="box people-box"><h3>Who to contact</h3><People s={s} mail={mail} /></div></div><div><div className="box"><h3>Details</h3><Facts s={s} /></div><div className="box"><h3>Why it scored {s.score}</h3><Reasons s={s} /></div></div></div>)}
+      {tab === 'contacts' && <div className="box flush"><People s={s} mail={mail} /></div>}
+      {tab === 'score' && <div className="box"><p>Every point comes from a rule the delivery team can change.</p><Breakdown id={s.id} /></div>}
+      {tab === 'sources' && <div className="box"><Cites s={s} /></div>}
+      {tab === 'activity' && <div className="box"><Activity s={s} /></div>}
+      {modals}
+    </article>
   )
 }
 
-function EngineStrip() {
+// ---------- the scan, read-only for sales ----------
+function ScanBanner() {
   const run = useEngine((s) => s.run)
+  const hot = useEngine((s) => Object.values(s.signals).filter((x) => x.delivered && x.band === 'hot').length)
+  const n = useEngine((s) => Object.values(s.signals).filter((x) => x.delivered).length)
   const cfg = useDesk((s) => s.cfg)
-  const rev = useDesk((s) => s.cfgRev)
   const [open, setOpen] = useState(false)
-  const [params, setParams] = useState(false)
-  const running = run.status === 'running'
-  useEffect(() => { if (running) setOpen(true) }, [running])
-  const lastLine = run.log[run.log.length - 1]
+  const on = (o: Record<string, boolean>, l: { key: string; label: string }[]) => l.filter((x) => o[x.key]).map((x) => x.label).join(', ')
   return (
-    <div className={`estrip${running ? ' running' : ''}`}>
-      <div className="estrip-h">
-        <Lamp state={run.status} />
-        <div className="estate">
-          <b>{running ? `Scan #${run.id} in progress` : run.id ? `Scan #${run.id} finished ${fmtClock(run.endedAt)}` : 'Engine idle'}</b>
-          <span>{run.id ? (lastLine ? lastLine.text : '') : 'Waiting for the delivery team to start a scan. New signals will appear below on their own.'}</span>
-        </div>
-        <FunnelStrip compact />
-        <div className="elock">
-          <span>{I.lock} View only</span>
-          <button className="lnk" onClick={() => setParams(true)}>parameters r{run.id ? run.cfgRev : rev}</button>
-          <button className="lnk" onClick={() => setOpen(!open)}>{open ? 'hide pipeline' : 'show pipeline'}</button>
-        </div>
+    <>
+      <div className="banner" role="status">
+        {run.status === 'running' ? <><i className="spin" /><span>A scan is running. {n} signals so far.</span></> : run.id ? <span>The last scan found <b>{hot} hot</b> signals out of {n}.</span> : <span>No scan yet. Signals appear here on their own once delivery starts one.</span>}
+        <button className="lnk" onClick={() => setOpen(true)}>{run.status === 'running' ? 'Watch the scan' : 'View scan'}</button>
       </div>
-      {open && <div className="estrip-fd"><FlowDiagram /></div>}
-      {open && (
-        <div className="estrip-b">
-          <div className="pane grow"><Label right="live · read only">Wire</Label><Wire limit={7} /></div>
-          <div className="pane"><Label right="engine log">Console</Label><Console lines={60} /></div>
+      <Drawer label="Scan" open={open} onClose={() => setOpen(false)}>
+        <header className="dr-h"><div><h2>Scan</h2><p className="ro">{I.lock} View only. The delivery team controls the search.</p></div><Close onClick={() => setOpen(false)} /></header>
+        <div className="dr-b"><ScanProgress />
+          {run.order.length > 0 && <section><h3>Latest articles</h3><FeedRows ids={[...run.order].reverse().slice(0, 8)} /></section>}
+          <section><h3>Search settings</h3><KV rows={[['Customer types', on(cfg.verticals, VERTICALS)], ['Buying signals', on(cfg.triggers, TRIGGERS)], ['States', `${cfg.regions.length} selected`], ['Published in', `Last ${cfg.freshnessDays} days`], ['Hot from', cfg.hot], ['Warm from', cfg.warm], ['Keywords', cfg.include.join(', ')], ['Skipped words', cfg.exclude.join(', ')]]} /></section>
         </div>
-      )}
-      {params && <Modal title={<>{I.lock} Search parameters — set by the delivery team</>} onClose={() => setParams(false)}><ParamsReadOnly cfg={cfg} rev={rev} /><div className="modal-f"><span className="note">Sales can read these but not change them. Ask delivery to adjust keywords, regions or thresholds.</span></div></Modal>}
+      </Drawer>
+    </>
+  )
+}
+
+/** ninety days of signals for one company; bigger dots scored higher */
+function Past({ s }: { s: Signal }) {
+  const hist = useDesk((st) => st.hist)
+  const cfg = useDesk((st) => st.cfg)
+  const now = Date.now()
+  const dots = [...hist.filter((h) => h.companyId === s.companyId).map((h) => ({ t: h.detectedAt, score: h.score, band: bandOf(h.score, cfg) })), { t: s.detectedAt, score: s.score, band: s.band }]
+  const x = (t: number) => 8 + Math.max(0, 1 - (now - t) / (91 * 86_400_000)) * 144
+  return <svg className="past" viewBox="0 0 160 24" role="img" aria-label={`${dots.length} signals in 90 days`}><path d="M2 12h156" />{dots.map((d, i) => (<circle key={i} cx={x(d.t)} cy={12} r={2.5 + d.score / 22} className={d.band}><title>{`${fmtDateY(d.t)}, score ${d.score}`}</title></circle>))}</svg>
+}
+
+function OpenRow({ s }: { s: Signal }) {
+  const { actions, modals, mail } = useSignal(s)
+  return (
+    <div className="openrow">{actions}
+      <div className="cols"><div><Why s={s} /><Angle s={s} /><details><summary>How it scored {s.score}</summary><Breakdown id={s.id} /></details><details><summary>Sources ({s.itemIds.length})</summary><Cites s={s} /></details><details><summary>Activity</summary><Activity s={s} /></details></div><section><h3>Who to contact</h3><People s={s} mail={mail} /></section></div>
+      {modals}
     </div>
   )
 }
 
 // ---------- page ----------
-export function Sales() {
+type Which = 'all' | 'hot' | 'warm' | 'cold' | 'mine'
+const go = (id = '') => { window.location.hash = id ? `#/sales/${encodeURIComponent(id)}` : '#/sales' }
+
+export function Sales({ id, design }: { id: string; design: 1 | 2 | 3 }) {
   const signals = useEngine((s) => s.signals)
-  const run = useEngine((s) => s.run)
+  const runId = useEngine((s) => s.run.id)
   const wf = useDesk((s) => s.wf)
   const now = useNow(30_000)
-  const [band, setBand] = useState<'all' | Band>('all')
+  const [which, setWhich] = useState<Which>('all')
   const [status, setStatus] = useState('open')
   const [vert, setVert] = useState('all')
   const [q, setQ] = useState('')
-  const [cold, setCold] = useState(false)
-  const [open, setOpen] = useState<string | null>(null)
-  const mountedAt = useRef(Date.now())
+  const mounted = useRef(Date.now())
 
   const all = useMemo(() => Object.values(signals).filter((s) => s.phase !== 'scoring'), [signals])
-  const visible = all.filter((s) => cold || s.delivered || s.phase === 'enriching')
-  const rows = visible
-    .filter((s) => band === 'all' || s.band === band)
-    .filter((s) => { const st = wfOf(wf, s.id).status; return status === 'all' || (status === 'open' ? st !== 'dismissed' : st === status) })
+  const base = all
+    .filter((s) => { const st = wfOf(wf, s.id).status; return status === 'open' ? st !== 'dismissed' : st === status })
     .filter((s) => vert === 'all' || s.vertical === vert)
     .filter((s) => !q || `${companyById.get(s.companyId)!.name} ${s.city} ${s.whyNow}`.toLowerCase().includes(q.toLowerCase()))
     .sort((a, b) => b.score - a.score || b.detectedAt - a.detectedAt)
-  const count = (b: Band) => visible.filter((s) => s.band === b).length
-  const mineN = visible.filter((s) => wfOf(wf, s.id).owner === ME.name).length
+  const pick = (k: Which) => base.filter((s) => (k === 'cold' ? s.band === 'cold' : s.delivered || s.phase === 'enriching') && (k === 'all' || k === 'cold' || (k === 'mine' ? wfOf(wf, s.id).owner === ME.name : s.band === k)))
+  const rows = pick(which)
+  const { view, pager } = usePage(rows, `${which}${status}${vert}${q}${runId}`)
+  const cur = signals[id]
+  const tabs = <Tabs label="Show signals" value={which} onChange={(k) => { setWhich(k); if (design === 1 && id) go() }} items={([['all', 'All'], ['hot', 'Hot'], ['warm', 'Warm'], ['cold', 'Cold, not sent'], ['mine', 'Mine']] as [Which, string][]).map(([key, label]) => ({ key, label, n: pick(key).length }))} />
+  const filters = (
+    <>
+      <select aria-label="Status" value={status} onChange={(e) => setStatus(e.target.value)}><option value="open">Open signals</option><option value="new">New only</option><option value="claimed">Claimed</option><option value="converted">Won</option><option value="dismissed">Dismissed</option></select>
+      <select aria-label="Customer type" value={vert} onChange={(e) => setVert(e.target.value)}><option value="all">All customer types</option>{VERTICALS.map((v) => (<option key={v.key} value={v.key}>{v.label}</option>))}</select>
+    </>
+  )
+  const search = <Search value={q} onChange={setQ} label="Search companies" />
+  const empty = <div className="empty"><b>{all.length ? 'Nothing matches' : 'No signals yet'}</b><span>{all.length ? 'Try another tab or clear the search.' : 'They appear here on their own while a scan runs.'}</span></div>
+  const isNew = (s: Signal) => (s.detectedAt > mounted.current - 1500 ? ' arr' : '')
+  const verified = (s: Signal) => s.contactIds.filter((i) => contactById.get(i)!.emailStatus === 'verified').length
 
-  return (
-    <div className="sales">
-      <EngineStrip />
-      <div className="sales-h">
-        <div>
-          <span className="eyebrow">Sales desk · {ME.name}</span>
-          <h1>Signals{run.id ? <small> from scan #{run.id}</small> : null}</h1>
-        </div>
-        <div className="tally">
-          <div className="b-hot"><b>{count('hot')}</b><span>hot</span></div>
-          <div className="b-warm"><b>{count('warm')}</b><span>warm</span></div>
-          <div className="b-cold"><b>{count('cold')}</b><span>cold</span></div>
-          <div><b>{mineN}</b><span>claimed by me</span></div>
-        </div>
-      </div>
-
-      <div className="filters">
-        <div className="seg">
-          {(['all', 'hot', 'warm', 'cold'] as const).map((b) => (<button key={b} className={band === b ? 'on' : ''} onClick={() => setBand(b)}>{b}{b !== 'all' && <i>{count(b)}</i>}</button>))}
-        </div>
-        <select value={status} onChange={(e) => setStatus(e.target.value)}>
-          <option value="open">Open (not dismissed)</option><option value="new">New</option><option value="claimed">Claimed</option><option value="converted">Converted</option><option value="dismissed">Dismissed</option><option value="all">All statuses</option>
-        </select>
-        <select value={vert} onChange={(e) => setVert(e.target.value)}>
-          <option value="all">All verticals</option>{VERTICALS.map((v) => (<option key={v.key} value={v.key}>{v.label}</option>))}
-        </select>
-        <input className="search" placeholder="Search account, city, reason" value={q} onChange={(e) => setQ(e.target.value)} />
-        <label className="chk"><input type="checkbox" checked={cold} onChange={(e) => setCold(e.target.checked)} />show stored cold signals</label>
-        <span className="grow" /><span className="mono dim">{rows.length} shown</span>
-      </div>
-
-      <div className="tblwrap">
-        <table className="tbl sig">
-          <thead><tr><th style={{ width: 92 }}>Score</th><th style={{ width: 70 }}>Intent</th><th>Account</th><th>Signal</th><th>Why now</th><th style={{ width: 56 }}>Age</th><th style={{ width: 118 }}>Contacts</th><th style={{ width: 150 }}>Status</th></tr></thead>
-          <tbody>
-            {rows.map((s) => {
-              const co = companyById.get(s.companyId)!
-              const w = wfOf(wf, s.id)
-              const ver = s.contactIds.filter((i) => contactById.get(i)!.emailStatus === 'verified').length
-              return (
-                <tr key={s.id} className={`r-${s.band}${w.status === 'dismissed' ? ' off' : ''}${s.detectedAt > mountedAt.current - 1500 ? ' arr' : ''}`} onClick={() => setOpen(s.id)}>
-                  <td><ScoreCell score={s.score} band={s.band} /></td>
-                  <td><BandTag band={s.band} /></td>
-                  <td><b>{co.name}</b><span className="sub">{vShort(s.vertical)} · {s.city}</span></td>
-                  <td>{tLabel(s.trigger)}<span className="sub">{[s.mw && `${s.mw} MW`, s.capexCr && `₹${s.capexCr.toLocaleString('en-IN')} cr`, s.itemIds.length > 1 && `${s.itemIds.length} sources`].filter(Boolean).join(' · ') || sourceById.get(itemById.get(s.primaryId)!.src)!.name}</span></td>
-                  <td className="why">{s.whyNow}</td>
-                  <td className="mono">{fmtAge(s.publishedAt, now)}</td>
-                  <td className="mono nw">{s.phase === 'enriching' ? <span className="pending">enriching…</span> : <>{ver}<span className="dim">/{s.contactIds.length} verified</span></>}</td>
-                  <td>
-                    <span className={`st st-${w.status}`}>{w.status}</span>
-                    <span className="marks">{briefAt(s, w) && <i title="Brief sent">{I.mail}</i>}{w.crmPushedAt && <i title="In CRM">{I.db}</i>}{w.touched && <i title="Outreach logged">{I.send}</i>}</span>
-                  </td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
-        {rows.length === 0 && (
-          <div className="empty">
-            {all.length === 0 ? (<><b>No signals yet.</b><span>This table fills by itself while the engine runs. Nothing needs to be refreshed.</span></>) : (<><b>Nothing matches these filters.</b><span>Clear a filter to see more.</span></>)}
-          </div>
+  if (design === 1) return (
+    <div className="split">
+      <aside className="panel list"><h1>Signals</h1>{search}{filters}
+        <h2>Hottest companies</h2>
+        <nav aria-label="Companies"><a href="#/sales" className={cur ? '' : 'on'}><span className="allic">{I.signals}</span><span>All signals</span></a>
+          {rows.map((s) => { const n = companyById.get(s.companyId)!.name; return (<a key={s.id} href={`#/sales/${encodeURIComponent(s.id)}`} className={id === s.id ? 'on' : ''}><Avatar name={n} co /><span>{n}<small>{tLabel(s.trigger)}</small></span><b className={`dot ${s.band}`}>{s.score}</b></a>) })}
+        </nav>
+      </aside>
+      <main className="page"><ScanBanner />
+        {cur ? <><a className="back" href="#/sales">{I.left}All signals</a><Record key={cur.id} s={cur} /></> : (
+          <>{tabs}<div className="card">{rows.length ? (
+            <><table className="tbl"><thead><tr><th>Company</th><th>Why now</th><th>Score</th><th>Contacts</th><th>Status</th></tr></thead><tbody>
+              {view.map((s) => { const co = companyById.get(s.companyId)!; return (
+                <tr key={s.id} className={`click${isNew(s)}`} onClick={() => go(s.id)}>
+                  <td className="c-co"><Avatar name={co.name} co /><div><a className="name" href={`#/sales/${encodeURIComponent(s.id)}`} onClick={(e) => e.stopPropagation()}>{co.name}</a><small>{s.city}, {fmtAge(s.publishedAt, now)} ago</small></div></td>
+                  <td className="c-why">{s.whyNow}</td><td><Score score={s.score} band={s.band} /></td>
+                  <td className="nw">{s.phase === 'enriching' ? <span className="oc live"><i className="spin" />Finding</span> : <>{s.contactIds.length}<small>{verified(s)} verified</small></>}</td><td><Status s={wfOf(wf, s.id).status} /></td>
+                </tr>) })}
+            </tbody></table>{pager}</>) : empty}</div></>
         )}
-      </div>
-
-      <Drawer open={!!open} onClose={() => setOpen(null)} width={680}>{open && <SignalDrawer id={open} onClose={() => setOpen(null)} />}</Drawer>
+      </main>
     </div>
   )
-}
 
+  if (design === 2) {
+    const shown = cur ?? rows[0]
+    return (
+      <main className="page fixed"><div className="page-h"><h1>Signals</h1><ScanBanner /></div>
+        <div className="toolbar">{tabs}<span className="grow" />{search}{filters}</div>
+        <div className="master">
+          <div className="card leads" role="list">{rows.length ? rows.map((s) => { const co = companyById.get(s.companyId)!; return (
+            <a role="listitem" key={s.id} href={`#/sales/${encodeURIComponent(s.id)}`} className={`${shown?.id === s.id ? 'on' : ''}${isNew(s)}`}><Avatar name={co.name} /><span><b>{co.name}</b><small>{tLabel(s.trigger)}, {s.city}</small></span><i className={`ring ${s.band}`}>{s.score}</i><time>{fmtAge(s.publishedAt, now)}</time></a>) }) : empty}</div>
+          <div className="card rec">{shown ? <Record key={shown.id} s={shown} wide /> : <div className="empty"><b>Select a company</b><span>Its details open here.</span></div>}</div>
+        </div>
+      </main>
+    )
+  }
+
+  return (
+    <main className="page"><div className="page-h"><h1>Signals</h1><ScanBanner /></div>
+      <div className="card"><div className="toolbar">{tabs}<span className="grow" />{search}{filters}</div>
+        {rows.length ? <><table className="tbl big"><thead><tr><th>Company</th><th className="c-temp">Intent</th><th>Next step</th><th className="c-past">Last 90 days</th><th>Status</th><th><span className="sr">Open</span></th></tr></thead>
+          {view.map((s) => { const co = companyById.get(s.companyId)!; const w = wfOf(wf, s.id); const open = id === s.id; const first = s.contactIds.map((i) => contactById.get(i)!).find((c) => c.emailStatus === 'verified'); return (
+            <tbody key={s.id} className={open ? 'open' : ''}>
+              <tr className={`click${isNew(s)}`} onClick={() => go(open ? '' : s.id)}>
+                <td className="c-co"><Avatar name={co.name} co /><div><button className="name" aria-expanded={open}>{co.name}</button><small>{vLabel(s.vertical)}, {s.city}</small></div></td>
+                <td className="c-temp"><b className={`temp ${s.band}`}>{s.score}</b><small>{s.band}</small></td>
+                <td className="c-why">{s.phase === 'enriching' ? <span className="oc live"><i className="spin" />Finding contacts</span> : <>{w.crmPushedAt ? 'Move the deal forward in the CRM' : w.touched ? 'Add to the CRM' : first ? <>Email <b>{first.name}</b>, {first.title}</> : 'Call the company'}<small>{tLabel(s.trigger)}{sizeOf(s) && `, ${sizeOf(s)}`}</small></>}</td>
+                <td className="c-past"><Past s={s} /></td><td><Status s={w.status} /></td><td className={`chev${open ? ' up' : ''}`}>{I.down}</td>
+              </tr>
+              {open && <tr className="det"><td colSpan={6}><OpenRow s={s} /></td></tr>}
+            </tbody>) })}
+        </table>{pager}</> : empty}
+      </div>
+    </main>
+  )
+}

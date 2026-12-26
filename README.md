@@ -21,7 +21,9 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5177`. Press **Run live scan** on the Delivery tab. Open `#/sales` in a second window of the same browser to watch the sales desk fill while the scan runs.
+Open `http://localhost:5177`. Press **Start scan** on the Delivery tab. Open `#/sales` in a second window of the same browser to watch the sales desk fill while the scan runs.
+
+The same app comes in three layouts: `/?design=1` (side list), `/?design=2` (split view) and `/?design=3` (one table). The CRM is the same in all three.
 
 Other commands:
 
@@ -56,7 +58,7 @@ With the default settings one scan takes 64 items to 25 delivered signals: 64 fe
 - Vite, React 18, TypeScript, zustand. No backend, no chart or icon library.
 - State lives in two stores saved to `localStorage` and synced across tabs, so Delivery and Sales can run on two screens.
 - `src/engine/rules.ts` — filters and scoring. `src/engine/scan.ts` — the timed pipeline run.
-- `src/sections/` — the three sections. `src/ui/` — shared components.
+- `src/sections/` — the three sections; Delivery and Sales each hold the three layouts. `src/ui/` — shared components.
 - `scripts/generate-dataset.mjs` — the dataset generator.
 
 ## Presenting it

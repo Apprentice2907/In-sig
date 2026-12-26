@@ -1,14 +1,18 @@
 # Rex Edge Signal Engine — status
-Updated: 2026-12-24 · Phase: building · ~70% of the Phase 1 demo
+Updated: 2026-12-26 · Phase: building · ~70% of the Phase 1 demo
 **Goal:** Live demo of the Upstream B2B intent signal engine for Rex Edge (PRD dated 5 Dec 2026), to win the pilot.
 
 ## Now
-- Three-section demo runs locally on a synthetic dataset: Delivery, Sales desk, CRM.
-- Tested: two-window sync, email composer, deal stage moves; DEMO-SCRIPT.md rehearsed end to end at 1440 px. Layout holds down to ~1024 px.
+- Three-section demo runs locally and on Vercel, on a synthetic dataset: Delivery, Sales desk, CRM.
+- Tested: two-window sync, email composer, deal stage moves; all sales flows pass in all 3 white designs; new DEMO-SCRIPT.md not rehearsed end to end. Layout holds down to ~1024 px.
 - Git: branch `main` pushed to github.com/Apprentice2907/In-sig (public).
 
+## Live
+- https://rex-signal-engine.vercel.app (Vercel production, project `rex-signal-engine`). White designs at `/?design=1|2|3`, deployed 2026-12-26. Update: `vercel deploy --prod`.
+
 ## Next
-- Rehearse `DEMO-SCRIPT.md` end to end in the schematic look at 1440 px; fix any mismatch. (Redesign + `concepts/` pushed in `f467cf0`.)
+- User runs `DATASET-PROMPT.md` and brings back the 5 JSON parts; merge into `src/data/dataset.json`, check 5 hot / 20 warm / 5 cold.
+- All 3 white designs kept as standalone links (`/?design=1|2|3`). Redesign with preloaded v1 data is live and committed.
 
 ## Pending
 - Real sources, a real LLM call and Apollo.io are not connected; all are simulated from `src/data/dataset.json`.
@@ -16,11 +20,9 @@ Updated: 2026-12-24 · Phase: building · ~70% of the Phase 1 demo
 - Client review of scoring weights and intent thresholds (hot 70, warm 45, delivery floor 45).
 - Mouse drag of a deal card not confirmed by hand (automation cannot do a native drag); the per-card stage dropdown is confirmed.
 
-## Blockers
-- none
-
 ## Feedback (latest corrections from the user)
 - UI must not look AI-made; client is technical.
+- 2026-12-26: schematic rejected (too AI, too complex, sharp corners, colours off user habit). Wants white theme, simple, easy to navigate, like UserGems / Brixi / 6sense; CRM same as HubSpot.
 - Sales sees the pipeline but cannot change parameters; only Delivery can.
 
 ## Decisions (what · why)
@@ -28,11 +30,10 @@ Updated: 2026-12-24 · Phase: building · ~70% of the Phase 1 demo
 - Two persisted stores (engine, desk) synced by the storage event · Delivery and Sales can run on two screens.
 - Scores come from an additive rubric with editable weights, not a model opinion · every point is traceable for a technical buyer.
 - Companies, people and articles are invented; registers are named only as source types · no fake news about real firms.
-- UI is an engineering drawing set: live flow diagram (`src/ui/flow.tsx`), title block, datasheet drawers; Bahnschrift with Plex fallback · user picked "plant schematic" from five previews.
+- White UI in three layouts on shared logic; colour by habit: red hot, amber warm, grey cold · CRM copies HubSpot's structure under our own name, no logo.
 
 ## Pointers
-- UI directions: `concepts/` (5 static previews + gallery; uncommitted).
-- Presenting: `DEMO-SCRIPT.md` (12-minute click-by-click walkthrough).
+- Presenting: `DEMO-SCRIPT.md` · new data: `DATASET-PROMPT.md`.
 - Run: `npm run dev` (port 5177) or preview config `rex-signal-engine` in `D:\KamiLabs\.claude\launch.json`.
 - Dataset: `npm run dataset` regenerates `src/data/dataset.json` from `scripts/generate-dataset.mjs` (seed 316).
-- Pipeline logic: `src/engine/rules.ts` (filters, scoring), `src/engine/scan.ts` (timed run).
+- Pipeline logic: `src/engine/rules.ts` (filters, scoring), `src/engine/scan.ts` (timed run; `prefill()` fills first visit, Reset empties).

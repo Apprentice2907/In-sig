@@ -10,7 +10,7 @@ import type { Activity, Config, Deal, DealStage, HistSignal, Run, Signal, Workfl
 
 // ---------------- engine store ----------------
 export const emptyRun = (): Run => ({ id: 0, status: 'idle', startedAt: 0, endedAt: 0, sources: {}, items: {}, order: [], log: [], credits: 0, tokens: 0, cfgRev: 0 })
-interface EngineState { run: Run; signals: Record<string, Signal>; speed: number }
+interface EngineState { run: Run; signals: Record<string, Signal>; speed: number; /** the first-visit data was loaded; a reset must stay empty */ seeded?: boolean }
 export const useEngine = create<EngineState>()(
   persist(() => ({ run: emptyRun(), signals: {}, speed: 1 }) as EngineState, { name: 'rex-engine-v3' }),
 )
@@ -131,7 +131,19 @@ export const moveDeal = (dealId: string, stage: DealStage) =>
     }
   })
 
+export const logActivity = (companyId: string, type: 'note' | 'email' | 'call', text: string) =>
+  useDesk.setState((s) => ({ acts: [...s.acts, act({ type, companyId, actor: ME.name, text })] }))
+
+export const addDeal = (companyId: string, name: string, amountL: number, stage: DealStage) => {
+  const co = companyById.get(companyId)!
+  const id = nid('d')
+  useDesk.setState((s) => ({
+    deals: [...s.deals, { id, companyId, company: co.name, vertical: co.v, name, stage, amountL, owner: ME.name, createdAt: Date.now(), closeAt: Date.now() + 75 * DAY }],
+    acts: [...s.acts, act({ type: 'stage', companyId, dealId: id, actor: ME.name, text: `Deal created · ${name}` })],
+  }))
+}
+
 export const resetDemo = () => {
-  useEngine.setState({ run: emptyRun(), signals: {}, speed: 1 })
+  useEngine.setState({ run: emptyRun(), signals: {}, speed: 1, seeded: true })
   useDesk.setState(seed())
 }

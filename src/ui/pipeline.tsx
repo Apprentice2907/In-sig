@@ -1,200 +1,123 @@
-import { useEffect, useMemo, useRef } from 'react'
-import { companyById, itemById, sourceById, POLL_ORDER, FIT_LABEL } from '../data'
+import { useMemo } from 'react'
+import { FIT_LABEL, POLL_ORDER, companyById, itemById, sourceById } from '../data'
 import { fmtClock } from '../engine/rules'
 import { funnel } from '../engine/scan'
 import { useDesk, useEngine } from '../store'
-import type { FeedItem, ItemRun, ItemStage } from '../types'
-import { BandTag, Highlight, KV, Label } from './bits'
+import type { FeedItem, ItemRun, ItemStage, ScorePart } from '../types'
+import { Close, Highlight, I, KV, Score } from './bits'
 
-export const STAGES: { key: ItemStage; label: string; verb: string }[] = [
-  { key: 'fetched', label: 'Fetch', verb: 'fetched' },
-  { key: 'rules', label: 'Rules', verb: 'rule check' },
-  { key: 'model', label: 'Model', verb: 'model reading' },
-  { key: 'dedupe', label: 'Dedupe', verb: 'deduping' },
-  { key: 'score', label: 'Score', verb: 'scoring' },
-  { key: 'group', label: 'Group', verb: 'mapping roles' },
-  { key: 'enrich', label: 'Enrich', verb: 'enriching' },
-  { key: 'delivered', label: 'Deliver', verb: 'delivering' },
-]
-const idx = (s: ItemStage) => STAGES.findIndex((x) => x.key === s)
+const ORDER: ItemStage[] = ['fetched', 'rules', 'model', 'dedupe', 'score', 'group', 'enrich', 'delivered']
+const NEXT: Record<ItemStage, string> = { fetched: 'Checking your filters', rules: 'Reading the article', model: 'Checking for duplicates', dedupe: 'Scoring', score: 'Choosing who to contact', group: 'Finding emails', enrich: 'Sending to sales', delivered: 'Done' }
+export const cap = (s = '') => s.charAt(0).toUpperCase() + s.slice(1)
+export const ago = (h: number) => (h < 36 ? `${Math.round(h)} hours ago` : `${Math.round(h / 24)} days ago`)
 
-export function FunnelStrip({ compact }: { compact?: boolean }) {
+/** what the engine is doing now, and how many items are left after each step */
+export function ScanProgress({ children }: { children?: React.ReactNode }) {
   const run = useEngine((s) => s.run)
   const signals = useEngine((s) => s.signals)
   const f = useMemo(() => funnel(run, signals), [run, signals])
-  const cells = [
-    { k: 'Fetched', n: f.fetched, of: f.total, note: `${Object.keys(run.sources).length || POLL_ORDER.length} sources` },
-    { k: 'Passed rules', n: f.rulesPass, of: f.fetched, note: f.droppedRules ? `−${f.droppedRules} by rules` : 'keyword · region · age' },
-    { k: 'Passed model', n: f.modelPass, of: f.rulesPass, note: f.droppedModel ? `−${f.droppedModel} not a signal` : 'relevance + extraction' },
-    { k: 'Unique events', n: f.unique, of: f.modelPass, note: f.merged ? `${f.merged} duplicates merged` : 'cross-source dedupe' },
-    { k: 'Enriched', n: f.enriched, of: f.unique, note: `${run.credits} credits used` },
-    { k: 'To sales desk', n: f.delivered, of: f.enriched, note: f.stored ? `${f.stored} stored cold` : 'above delivery floor', accent: true },
+  const running = run.status === 'running'
+  const src = POLL_ORDER.find((s) => run.sources[s]?.status === 'poll')
+  const settled = Object.values(run.items).filter((i) => i.outcome !== 'live').length
+  const pct = !run.id ? 0 : running ? Math.min(99, (settled / (f.total || 1)) * 100) : 100
+  const steps = [
+    { n: f.fetched, k: 'Articles read' }, { n: f.rulesPass, k: 'Match your filters' }, { n: f.modelPass, k: 'Real buying signals' },
+    { n: f.unique, k: 'After removing duplicates' }, { n: f.delivered, k: 'Sent to sales' },
   ]
   return (
-    <div className={`funnel${compact ? ' compact' : ''}`}>
-      {cells.map((c, i) => (
-        <div key={c.k} className={`fcell${c.accent ? ' accent' : ''}`}>
-          <span className="fk">{String(i + 1).padStart(2, '0')} {c.k}</span>
-          <b className="fn">{c.n}</b>
-          <span className="fbar"><span style={{ width: `${c.of ? Math.min(100, (c.n / c.of) * 100) : 0}%` }} /></span>
-          {!compact && <span className="fnote">{c.note}</span>}
-        </div>
-      ))}
-    </div>
+    <section className="scan" aria-label="Scan progress">
+      <div className="scan-h">
+        <b role="status">{running ? <><i className="spin" />{src ? `Reading ${sourceById.get(src)!.name}` : 'Finishing the last items'}</> : run.id ? <><span className="okc">{I.check}</span>Scan finished at {fmtClock(run.endedAt).slice(0, 5)}</> : 'No scan yet'}</b>
+        {children}
+      </div>
+      <div className="bar"><i style={{ width: `${pct}%` }} /></div>
+      <ol className="steps">{steps.map((s) => (<li key={s.k}><b>{s.n}</b><span>{s.k}</span></li>))}</ol>
+    </section>
   )
 }
 
-export function Track({ ir }: { ir: ItemRun }) {
-  const at = idx(ir.stage)
-  return (
-    <span className={`track o-${ir.outcome}`} title={STAGES.map((s) => s.label).join(' → ')}>
-      {STAGES.map((s, i) => {
-        let c = ''
-        if (ir.outcome === 'drop') c = i < at ? 'on' : i === at ? 'bad' : ''
-        else if (ir.outcome === 'merged') c = i < at ? 'on' : i === at ? 'mrg' : ''
-        else if (ir.outcome === 'live') c = i < at ? 'on' : i === at ? 'now' : ''
-        else c = 'on'
-        return <i key={s.key} className={c} />
-      })}
-    </span>
-  )
+export function Outcome({ ir }: { ir: ItemRun }) {
+  const sig = useEngine((s) => (ir.signalId ? s.signals[ir.signalId] : undefined))
+  if (ir.outcome === 'live') return <span className="oc live"><i className="spin" />{NEXT[ir.stage]}</span>
+  if (ir.outcome === 'drop') return <span className="oc">{cap(ir.reason)}</span>
+  if (ir.outcome === 'merged') return <span className="oc">Duplicate, merged</span>
+  return sig ? <span className="oc"><Score score={sig.score} band={sig.band} />{ir.outcome === 'stored' && 'Saved, not sent'}</span> : null
 }
 
-export function Verdict({ ir }: { ir: ItemRun }) {
-  const signals = useEngine((s) => s.signals)
-  if (ir.outcome === 'live') return <span className="vd live">{STAGES[Math.min(idx(ir.stage) + 1, 7)].verb}…</span>
-  if (ir.outcome === 'drop') return <span className="vd drop">{ir.reason}</span>
-  if (ir.outcome === 'merged') return <span className="vd merged">merged · {ir.reason}</span>
-  const sig = ir.signalId ? signals[ir.signalId] : undefined
-  if (!sig) return null
-  return (
-    <span className={`vd ${ir.outcome}`}>
-      <b className="mono">{sig.score}</b> <BandTag band={sig.band} /> {ir.outcome === 'stored' ? <em>stored, not sent</em> : <em>→ sales desk</em>}
-    </span>
-  )
-}
-
-export function Wire({ limit, onPick, picked }: { limit?: number; onPick?: (id: string) => void; picked?: string | null }) {
+export function FeedRows({ ids, onPick }: { ids: string[]; onPick?: (id: string) => void }) {
   const run = useEngine((s) => s.run)
   const cfg = useDesk((s) => s.cfg)
-  const ids = useMemo(() => { const r = [...run.order].reverse(); return limit ? r.slice(0, limit) : r }, [run.order, limit])
-  if (!ids.length) return <div className="wire-empty">No items yet. The wire fills as sources are polled.</div>
   return (
-    <div className="wire">
-      {ids.map((id) => {
-        const it = itemById.get(id)!
-        const ir = run.items[id]
-        if (!ir) return null
-        return (
-          <button key={id} className={`wrow o-${ir.outcome}${picked === id ? ' picked' : ''}`} onClick={() => onPick?.(id)} disabled={!onPick}>
-            <span className="wsrc">{it.src}</span>
-            <span className={`wkind k-${it.kind}`}>{it.kind}</span>
-            <span className="wtitle"><Highlight text={it.title} words={ir.matched ?? []} neg={ir.outcome === 'drop' && ir.stage === 'rules' ? cfg.exclude : []} /></span>
-            <Track ir={ir} />
-            <Verdict ir={ir} />
-          </button>
-        )
-      })}
-    </div>
-  )
-}
-
-export function Console({ lines = 400 }: { lines?: number }) {
-  const log = useEngine((s) => s.run.log)
-  const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => { if (ref.current) ref.current.scrollTop = ref.current.scrollHeight }, [log.length])
-  return (
-    <div className="console" ref={ref}>
-      {log.length === 0 && <div className="cl dim"><span className="ct">--:--:--</span><span className="cg">IDLE</span><span>engine waiting for a scan</span></div>}
-      {log.slice(-lines).map((l, i) => (
-        <div key={i} className={`cl ${l.tone ?? ''}`}>
-          <span className="ct">{fmtClock(l.t)}</span><span className="cg">{l.tag}</span><span>{l.text}</span>
-        </div>
-      ))}
-    </div>
+    <table className="tbl feed">
+      <thead><tr><th>Article</th><th className="c-src">Source</th><th className="c-res">Result</th></tr></thead>
+      <tbody>
+        {ids.map((id) => {
+          const it = itemById.get(id)!
+          const ir = run.items[id]
+          if (!ir) return null
+          const title = <Highlight text={it.title} words={ir.matched ?? []} neg={ir.outcome === 'drop' && ir.stage === 'rules' ? cfg.exclude : []} />
+          return (
+            <tr key={id} className={`${onPick ? 'click ' : ''}o-${ir.outcome}`} onClick={() => onPick?.(id)}>
+              <td>{onPick ? <button className="name">{title}</button> : <span className="name">{title}</span>}</td>
+              <td className="c-src">{sourceById.get(it.src)!.name}<small>{ago(it.ageH)}</small></td>
+              <td className="c-res"><Outcome ir={ir} /></td>
+            </tr>
+          )
+        })}
+      </tbody>
+    </table>
   )
 }
 
 /** what the model returned for one item, as the JSON the pipeline stores */
-export const extractionOf = (it: FeedItem) => {
+const extractionOf = (it: FeedItem) => {
   const a = it.a
   if (!a.rel) return { relevant: false, reason: a.why }
   return {
-    relevant: true,
-    company: companyById.get(a.co!)?.legal ?? a.co,
-    project_location: a.city,
-    vertical: a.vertical,
-    trigger_type: a.trigger,
-    event_key: a.event,
-    facts: { mw: a.mw ?? null, capex_cr: a.capexCr ?? null, acres: a.acres ?? null },
-    fit_terms: (a.fit ?? []).map((f) => FIT_LABEL[f]),
-    stage: a.stage,
+    relevant: true, company: companyById.get(a.co!)?.legal ?? a.co, project_location: a.city, vertical: a.vertical, trigger_type: a.trigger, event_key: a.event,
+    facts: { mw: a.mw ?? null, capex_cr: a.capexCr ?? null, acres: a.acres ?? null }, fit_terms: (a.fit ?? []).map((f) => FIT_LABEL[f]), stage: a.stage,
   }
 }
 
-export function Inspector({ id }: { id: string }) {
+export function Inspector({ id, onClose }: { id: string; onClose: () => void }) {
   const it = itemById.get(id)!
   const ir = useEngine((s) => s.run.items[id])
   const sig = useEngine((s) => (ir?.signalId ? s.signals[ir.signalId] : undefined))
   const cfg = useDesk((s) => s.cfg)
-  const src = sourceById.get(it.src)!
   if (!ir) return null
-  const reachedModel = idx(ir.stage) >= 2
+  const read = ORDER.indexOf(ir.stage) >= 2
   return (
-    <div className="insp">
-      <div className="sheet-h"><span>Item inspection</span><span>{id}</span></div>
-      <header className="dr-h">
-        <div>
-          <span className="eyebrow">{src.name} · {it.kind} · {it.id}</span>
-          <h2>{it.title}</h2>
-        </div>
-      </header>
-      <div className="dr-body">
-        <section>
-          <Label right={`published ${it.ageH < 36 ? `${Math.round(it.ageH)} h` : `${Math.round(it.ageH / 24)} d`} ago`}>Raw item</Label>
-          <p className="raw"><Highlight text={it.body} words={ir.matched ?? cfg.include} neg={cfg.exclude} /></p>
-          {it.fields && <KV rows={it.fields.map(([k, v]) => [k, v])} />}
+    <>
+      <header className="dr-h"><div><h2>{it.title}</h2><p>{sourceById.get(it.src)!.name}, {ago(it.ageH)}</p></div><Close onClick={onClose} /></header>
+      <div className="dr-b">
+        <div className="verdict"><span>Result</span><Outcome ir={ir} /></div>
+        <section><h3>Article</h3><p><Highlight text={it.body} words={ir.matched ?? cfg.include} neg={cfg.exclude} /></p>{it.fields && <KV rows={it.fields.map(([k, v]) => [k, v])} />}</section>
+        <section><h3>Filter checks</h3>
+          <ul className="checks">{(ir.checks ?? []).map((c) => (<li key={c.name} className={c.ok ? 'ok' : 'bad'}>{c.ok ? I.check : I.x}<b>{cap(c.name)}</b><span>{c.detail}</span></li>))}</ul>
         </section>
-        <section>
-          <Label right="deterministic · no model cost">Step 1 · rule checks</Label>
-          <ul className="checks">
-            {(ir.checks ?? []).map((c) => (
-              <li key={c.name} className={c.ok ? 'ok' : 'bad'}><i>{c.ok ? 'PASS' : 'FAIL'}</i><b>{c.name}</b><span>{c.detail}</span></li>
-            ))}
-            {!ir.checks && <li className="dim"><span>waiting…</span></li>}
-          </ul>
-        </section>
-        <section>
-          <Label right="structured JSON schema">Step 2 · model extraction</Label>
-          {reachedModel ? <pre className="json">{JSON.stringify(extractionOf(it), null, 2)}</pre> : <p className="note">{ir.outcome === 'drop' ? 'Never sent to the model: stopped by a rule check, so it cost nothing.' : 'Queued for the model.'}</p>}
-        </section>
-        {ir.outcome === 'merged' && <section><Label>Step 3 · dedupe</Label><p className="note">Merged into <b className="mono">{ir.signalId}</b>: {ir.reason}. It adds a corroborating source to that signal’s score and no second brief is sent.</p></section>}
-        {sig && ir.outcome !== 'merged' && sig.breakdown.length > 0 && (
-          <section>
-            <Label right={<><b className="mono">{sig.score}</b> / 100</>}>Step 4 · score</Label>
-            <Breakdown id={sig.id} />
-          </section>
-        )}
+        {sig && ir.outcome !== 'merged' && sig.breakdown.length > 0 && <section><h3>Score</h3><Breakdown id={sig.id} /></section>}
+        {ir.outcome === 'merged' && <section><h3>Duplicate</h3><p>This is the {ir.reason}. It counts as one more source for that signal, and sales is not told twice.</p></section>}
+        <section>{read ? <details><summary>What the AI extracted (JSON)</summary><pre>{JSON.stringify(extractionOf(it), null, 2)}</pre></details> : ir.outcome === 'drop' && <p className="note">Stopped by your filters, so it was never sent to the AI and cost nothing.</p>}</section>
       </div>
-    </div>
+    </>
   )
 }
 
+const PART: Record<string, string> = { 'Trigger type': 'Type of signal', 'Vertical priority': 'Customer type', 'Priority corridor': 'Priority city', 'Product fit terms': 'Product fit', 'Project scale': 'Project size', Freshness: 'How recent', Corroboration: 'Extra sources', 'Account stacking': 'Other signals at this company', 'Stage penalty': 'Already public or awarded' }
+const NOTE: Record<string, string> = { land: 'Land deal', expansion: 'New facility or expansion', hiring: 'Hiring', partner: 'Partner deal', tender: 'Tender', DC: 'Data centers', CDU: 'CDU manufacturers', EPC: 'EPC firms', OG: 'Oil, gas & process', DEF: 'Defense' }
+export const partText = (p: ScorePart): [string, string] => [PART[p.label] ?? p.label, NOTE[p.note] ?? cap(p.note)]
 export function Breakdown({ id }: { id: string }) {
   const sig = useEngine((s) => s.signals[id])
   if (!sig) return null
-  const max = Math.max(...sig.breakdown.map((p) => Math.abs(p.pts)), 1)
   return (
-    <div className="bd">
-      {sig.breakdown.map((p, i) => (
-        <div key={i} className={`bdrow${p.pts < 0 ? ' neg' : p.pts === 0 ? ' zero' : ''}`}>
-          <span className="bdl">{p.label}</span>
-          <span className="bdbar"><span style={{ width: `${(Math.abs(p.pts) / max) * 100}%` }} /></span>
-          <b className="mono">{p.pts > 0 ? '+' : ''}{p.pts}</b>
-          <span className="bdn">{p.note}</span>
-        </div>
-      ))}
-      <div className="bdrow total"><span className="bdl">Intent score</span><span /><b className="mono">{sig.score}</b><span className="bdn"><BandTag band={sig.band} /></span></div>
-    </div>
+    <table className="bd"><tbody>
+      {sig.breakdown.map((p, i) => (<tr key={i} className={p.pts < 0 ? 'neg' : p.pts === 0 ? 'zero' : ''}><td>{partText(p)[0]}<small>{partText(p)[1]}</small></td><td>{p.pts > 0 ? '+' : p.pts < 0 ? '−' : ''}{Math.abs(p.pts)}</td></tr>))}
+      <tr className="total"><td>Total score</td><td><Score score={sig.score} band={sig.band} /></td></tr>
+    </tbody></table>
   )
+}
+
+export function TechLog() {
+  const log = useEngine((s) => s.run.log)
+  return <pre className="log">{log.length ? log.map((l) => `${fmtClock(l.t)}  ${l.tag.padEnd(8)} ${l.text}`).join('\n') : 'The log fills while a scan runs.'}</pre>
 }

@@ -1,4 +1,4 @@
-import { FEED, POLL_ORDER, companyById, itemById, sourceById, tLabel, vShort } from '../data'
+import { FEED, POLL_ORDER, companyById, itemById, sourceById, tLabel, vLabel, vShort } from '../data'
 import { useDesk, useEngine } from '../store'
 import type { Config, FeedItem, FitTag, ItemRun, LogLine, Run, Signal } from '../types'
 import { bandOf, enrich, groupFor, itemText, ruleCheck, scoreSignal } from './rules'
@@ -79,8 +79,8 @@ function stepModel(it: FeedItem) {
   setRun((r) => ({ tokens: r.tokens + tokens }))
   const a = it.a
   if (!a.rel) return drop(it, 'model', a.why ?? 'not a buying signal')
-  if (!cfg.verticals[a.vertical!]) return drop(it, 'model', `vertical ${vShort(a.vertical!)} not in ICP`)
-  if (!cfg.triggers[a.trigger!]) return drop(it, 'model', `trigger “${tLabel(a.trigger!)}” switched off`)
+  if (!cfg.verticals[a.vertical!]) return drop(it, 'model', `${vLabel(a.vertical!)} is switched off`)
+  if (!cfg.triggers[a.trigger!]) return drop(it, 'model', `${tLabel(a.trigger!)} is switched off`)
   setItem(it.id, { stage: 'model' })
   log('EXTRACT', `${companyById.get(a.co!)!.name} · ${a.city} · ${vShort(a.vertical!)} · ${a.trigger}  (${tokens} tok)`)
   after(300 + jitter(80), () => stepDedupe(it))
@@ -180,8 +180,8 @@ function finish() {
 
 export const isScanning = () => timer !== undefined
 
-export function startScan() {
-  if (timer !== undefined) return
+/** Queue every step of a scan. The caller decides how fast the queue runs. */
+function queueScan() {
   const desk = useDesk.getState()
   cfg = desk.cfg
   const prev = useEngine.getState().run
@@ -207,7 +207,34 @@ export function startScan() {
     })
     t += 620 + items.length * 130
   }
+}
+
+export function startScan() {
+  if (timer !== undefined) return
+  queueScan()
   timer = window.setInterval(tick, 40)
+}
+
+/** First visit: run the same scan at once, so every screen opens with the demo data in it. */
+export function prefill() {
+  const st = useEngine.getState()
+  if (st.seeded || st.run.id !== 0) return
+  // hundreds of small updates: save them once at the end, not one by one
+  const { storage } = useEngine.persist.getOptions()
+  useEngine.persist.setOptions({ storage: { getItem: () => null, setItem: () => {}, removeItem: () => {} } })
+  try {
+    queueScan()
+    while (queue.length) {
+      const next = queue.reduce((a, b) => (b.at < a.at ? b : a))
+      queue.splice(queue.indexOf(next), 1)
+      vnow = next.at
+      next.fn()
+    }
+    finish()
+  } finally {
+    useEngine.persist.setOptions({ storage })
+  }
+  useEngine.setState({ seeded: true })
 }
 
 /** A run left "running" by a closed tab would otherwise hang forever. */

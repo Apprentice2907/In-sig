@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Upstream: three white designs</title>
+<style>body{margin:0;padding:28px;font:15px/1.5 'Segoe UI',sans-serif;color:#1d2733}h1{font-size:24px;margin:0 0 4px}p{margin:0 0 22px}section{margin-bottom:34px}h2{font-size:18px;margin:0 0 10px}a{color:#1f5fcf;font-weight:600;margin-left:14px;font-size:15px}.r{display:grid;grid-template-columns:1fr 1fr;gap:18px}.f{position:relative;aspect-ratio:1440/900;overflow:hidden;border:1px solid #d5dbe1;border-radius:10px}iframe{position:absolute;inset:0;width:1440px;height:900px;border:0;transform-origin:0 0}</style>
+<h1>Three white designs</h1><p>Delivery on the left, Sales desk on the right. All three share the same data and the same CRM.</p><div id="o"></div>
+<script>
+const o=document.getElementById('o');[['Side list',1],['Split view',2],['One table',3]].forEach(([n,d])=>{o.insertAdjacentHTML('beforeend',`<section><h2>${d}. ${n}<a href="/?design=${d}#/delivery" target="_blank">Open full size</a></h2><div class="r">${['delivery','sales'].map(p=>`<div class="f"><iframe title="${n} ${p}" src="/?design=${d}#/${p}"></iframe></div>`).join('')}</div></section>`)});
+const fit=()=>document.querySelectorAll('.f').forEach(f=>f.firstChild.style.transform=`scale(${f.clientWidth/1440})`);fit();addEventListener('resize',fit)
+</script></html>

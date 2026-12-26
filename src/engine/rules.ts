@@ -35,13 +35,13 @@ export function ruleCheck(it: FeedItem, cfg: Config): { pass: boolean; checks: R
   const regionOk = it.geo === null || cfg.regions.includes(it.geo)
   checks.push({ name: 'region', ok: regionOk, detail: it.geo === null ? 'no location in text · deferred to model' : regionOk ? `${it.geo} · in scope` : `${it.geo} · out of scope` })
   const neg = cfg.exclude.filter((k) => kwRegex(k).test(text))
-  checks.push({ name: 'negative keywords', ok: neg.length === 0, detail: neg.length ? `hit: ${neg.join(', ')}` : `0 of ${cfg.exclude.length} hit` })
+  checks.push({ name: 'skipped words', ok: neg.length === 0, detail: neg.length ? `hit: ${neg.join(', ')}` : `0 of ${cfg.exclude.length} hit` })
   const matched = cfg.include.filter((k) => kwRegex(k).test(text))
-  checks.push({ name: 'ICP keywords', ok: matched.length > 0, detail: matched.length ? matched.slice(0, 5).join(', ') : `0 of ${cfg.include.length} matched` })
+  checks.push({ name: 'customer keywords', ok: matched.length > 0, detail: matched.length ? matched.slice(0, 5).join(', ') : `0 of ${cfg.include.length} matched` })
   const failed = checks.find((c) => !c.ok)
   let reason: string | undefined
   if (failed) {
-    reason = failed.name === 'freshness' ? `older than ${cfg.freshnessDays}-day window` : failed.name === 'region' ? `region out of scope (${it.geo})` : failed.name === 'negative keywords' ? `negative keyword “${neg[0]}”` : 'no ICP keyword matched'
+    reason = failed.name === 'freshness' ? `older than ${cfg.freshnessDays} days` : failed.name === 'region' ? `outside your states (${it.geo})` : failed.name === 'skipped words' ? `skipped word “${neg[0]}”` : 'no keyword matched'
   }
   return { pass: !failed, checks, matched, reason }
 }
